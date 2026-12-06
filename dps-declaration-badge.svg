@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="40" viewBox="0 0 250 40" role="img" aria-label="Product Org OS: implements the Decision Provenance Standard (self-declared)">
+<title>Product Org OS: implements the Decision Provenance Standard (self-declared)</title>
+<desc>Decision Provenance Standard: self-declaration
+Product: Product Org OS
+Standard: Decision Provenance Standard v1.3, reading edition rev. 11 (https://decisionprovenancestandard.org/dps-v1.3-rev11-core.html)
+Claim: this product implements the Decision Provenance Standard, self-declared on 2026-12-06
+Where this declaration can be read: https://github.com/yohayetsion/product-org-os
+Stands behind it: Yohay Etsion, Managing Director, Etsion Brands Ltd
+This is a self-declaration for the product named here. The Standard's Steward does not certify it, including when the Steward made the product.</desc>
+<metadata>
+<dps:declaration xmlns:dps="https://decisionprovenancestandard.org/ns/declaration/v1" format="dps-declaration/v1">{&quot;format&quot;:&quot;dps-declaration/v1&quot;,&quot;kind&quot;:&quot;product&quot;,&quot;name&quot;:&quot;Product Org OS&quot;,&quot;declaration_page&quot;:&quot;https://github.com/yohayetsion/product-org-os&quot;,&quot;standard_version&quot;:&quot;v1.3-rev11&quot;,&quot;date&quot;:&quot;2026-12-06&quot;,&quot;statement&quot;:&quot;This is a self-declaration for the product named here. The Standard's Steward does not certify it, including when the Steward made the product.&quot;,&quot;affirmed_by&quot;:{&quot;name&quot;:&quot;Yohay Etsion&quot;,&quot;role&quot;:&quot;Managing Director, Etsion Brands Ltd&quot;}}</dps:declaration>
+</metadata>
+<rect x="0.5" y="0.5" width="249" height="39" rx="6" fill="#11202E" stroke="#8FA8C0" stroke-width="1"/>
+<rect x="8" y="8" width="24" height="24" rx="4.5" fill="#3A5A78"/>
+<rect x="14.75" y="14" width="10.5" height="2.25" rx="1.1" fill="#FFFFFF"/>
+<rect x="14.75" y="18.9" width="10.5" height="2.25" rx="1.1" fill="#FFFFFF"/>
+<rect x="14.75" y="23.75" width="6.75" height="2.25" rx="1.1" fill="#8FA8C0"/>
+<g font-family="Verdana, 'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="700">
+<text x="40" y="17" font-size="7.5" fill="#B8CADB" textLength="118" lengthAdjust="spacingAndGlyphs">IMPLEMENTS · SELF-DECLARED</text>
+<text x="40" y="31" font-size="12" fill="#FFFFFF" textLength="200" lengthAdjust="spacingAndGlyphs">Decision Provenance Standard™</text>
+</g>
+</svg>

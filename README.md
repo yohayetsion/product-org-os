@@ -4,6 +4,19 @@
 
 Product Org OS is a free, MIT-licensed set of product roles, repeatable workflows, and professional knowledge for people who use coding agents to run product work. It helps the agent move from a vague request to a reviewed deliverable while keeping important decisions with a named human owner.
 
+<a href="https://decisionprovenancestandard.org/"><img src="dps-declaration-badge.svg" alt="Product Org OS: implements the Decision Provenance Standard (self-declared)" width="250" height="40"></a>
+<details>
+<summary>Our declaration</summary>
+<p>Decision Provenance Standard: self-declaration<br>
+Product: Product Org OS<br>
+Standard: Decision Provenance Standard v1.3, reading edition rev. 11 (https://decisionprovenancestandard.org/dps-v1.3-rev11-core.html)<br>
+Claim: this product implements the Decision Provenance Standard, self-declared on 2026-12-06<br>
+Where this declaration can be read: https://github.com/yohayetsion/product-org-os<br>
+Stands behind it: Yohay Etsion, Managing Director, Etsion Brands Ltd<br>
+This is a self-declaration for the product named here. The Standard&#39;s Steward does not certify it, including when the Steward made the product.</p>
+</details>
+<p><a href="https://decisionprovenancestandard.org/">Decision Provenance Standard</a></p>
+
 Version 6.2.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, the official Product Org OS logo, and the installation and release documents at the repository root.
 
 ## What it gives you
