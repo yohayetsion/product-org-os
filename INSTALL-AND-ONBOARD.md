@@ -1,4 +1,4 @@
-# Install and Onboard Product Org OS 6.3.0
+# Install and Onboard Product Org OS 6.4.0
 
 ## Who this guide is for
 
@@ -228,6 +228,13 @@ Audit this launch plan before I approve it. Separate factual gaps, unresolved de
 ```
 
 The coding agent should translate these into the appropriate workflow. The user does not need to memorize slash commands.
+
+## Optional features: local knowledge packs and cloud runs
+
+The installer copies both features into `.pbaw/` and projects their rules onto `.claude/rules/`. Both stay off: the installer does not create `pbaw-local/`, and it leaves an existing `pbaw-local/` folder byte for byte unchanged (the receipt's `pbaw_local_tree_sha256`).
+
+- **Local knowledge packs** (`.claude/rules/local-knowledge-packs.md`): the user lists their own files in `pbaw-local/local-packs.md`. Check the table with `python .pbaw/tools/local-packs-check.py`. Local knowledge packs work in Claude Code; Codex does not read them yet.
+- **Cloud runs** (`.claude/rules/cloud-runs.md`): need the user's own Anthropic API key and the `anthropic` Python package. Only the user switches them on: run `python .pbaw/tools/cloud/pbaw_cloud.py setup`, show the user the text it prints about what leaves the computer, and let the user put the key in `pbaw-local/anthropic-cloud.key`, fill in `never_cloud` and set `"enabled": true`. Never write the key, read it back or switch cloud runs on for the user.
 
 ## Upgrade from an earlier version
 

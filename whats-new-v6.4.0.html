@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's New in v6.4.0 | Product Org OS</title>
+    <meta name="description" content="6.4.0 adds two optional features, both off until you switch them on: your own brand and product knowledge for the roles you choose, and research jobs that can run on Anthropic's cloud agents on your own account.">
+    <link rel="canonical" href="https://yohayetsion.github.io/product-org-os/whats-new-v6.4.0.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Product Org OS">
+    <meta property="og:title" content="What's New in v6.4.0 | Product Org OS">
+    <meta property="og:description" content="6.4.0 adds two optional features, both off until you switch them on: your own brand and product knowledge for the roles you choose, and research jobs that can run on Anthropic's cloud agents on your own account.">
+    <meta property="og:url" content="https://yohayetsion.github.io/product-org-os/whats-new-v6.4.0.html">
+    <meta property="og:image" content="https://yohayetsion.github.io/product-org-os/og/whats-new-6.4.0.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="What's New in v6.4.0 | Product Org OS. Your own knowledge, for the roles you choose. Research on cloud agents, only if you switch it on.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What's New in v6.4.0 | Product Org OS">
+    <meta name="twitter:description" content="6.4.0 adds two optional features, both off until you switch them on: your own brand and product knowledge for the roles you choose, and research jobs that can run on Anthropic's cloud agents on your own account.">
+    <meta name="twitter:image" content="https://yohayetsion.github.io/product-org-os/og/whats-new-6.4.0.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='hexGradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23E94560'/%3E%3Cstop offset='100%25' stop-color='%234ECCA3'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='3' result='coloredBlur'/%3E%3CfeMerge%3E%3CfeMergeNode in='coloredBlur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cpolygon points='100,10 178,55 178,145 100,190 22,145 22,55' fill='none' stroke='url(%23hexGradient)' stroke-width='2' filter='url(%23glow)'/%3E%3Cline x1='100' y1='10' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='178' y1='55' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='178' y1='145' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='100' y1='190' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='22' y1='145' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='22' y1='55' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='100' cy='10' r='8' fill='%234A90D9' filter='url(%23glow)'/%3E%3Ccircle cx='178' cy='55' r='8' fill='%239B59B6' filter='url(%23glow)'/%3E%3Ccircle cx='178' cy='145' r='8' fill='%234ECCA3' filter='url(%23glow)'/%3E%3Ccircle cx='100' cy='190' r='8' fill='%23FFC93C' filter='url(%23glow)'/%3E%3Ccircle cx='22' cy='145' r='8' fill='%2327AE60' filter='url(%23glow)'/%3E%3Ccircle cx='22' cy='55' r='8' fill='%23E94560' filter='url(%23glow)'/%3E%3Ccircle cx='100' cy='100' r='12' fill='url(%23hexGradient)' filter='url(%23glow)'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --secondary: #4ecca3;
+            --accent: #0f3460;
+            --bg: #0f0f1a;
+            --bg-card: #16213e;
+            --bg-elevated: #0f3460;
+            --text: #ffffff;
+            --text-muted: #c8c8d0;
+            --text-dim: #8a8a9a;
+            --border: #2a2a4e;
+            --gradient-1: linear-gradient(135deg, #e94560 0%, #c73e54 100%);
+            --gradient-2: linear-gradient(135deg, #4ecca3 0%, #38b593 100%);
+            --gradient-3: linear-gradient(135deg, #ffc93c 0%, #f5a623 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-logo-text {
+            background: linear-gradient(90deg, #E94560, #4ECCA3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-logo-icon { width: 28px; height: 28px; }
+
+        .nav-back {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-back:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 10rem 1.5rem 5rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(78, 204, 163, 0.08);
+            border: 1px solid rgba(78, 204, 163, 0.2);
+            border-radius: 999px;
+            padding: 0.4rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .version-badge .dot {
+            width: 8px; height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #E94560, #4ECCA3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 1rem;
+            line-height: 1.7;
+        }
+
+        .hero-tagline {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        /* Stats */
+        .stats-bar {
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.6), rgba(22, 33, 62, 0.8));
+            border-top: 1px solid rgba(78, 204, 163, 0.2);
+            border-bottom: 1px solid rgba(78, 204, 163, 0.2);
+            padding: 2.5rem 1.5rem;
+        }
+
+        .stats-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            min-width: 120px;
+            padding: 0.75rem 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        /* Feature Sections */
+        .feature-section {
+            padding: 4rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-section .feature-inner {
+            background: linear-gradient(135deg, rgba(30, 45, 80, 0.8), rgba(20, 60, 100, 0.4));
+            border: 1px solid rgba(78, 204, 163, 0.15);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .feature-inner {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .feature-section:nth-child(even) .feature-inner {
+            direction: rtl;
+        }
+
+        .feature-section:nth-child(even) .feature-inner > * {
+            direction: ltr;
+        }
+
+        .feature-icon-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feature-icon-box {
+            width: 280px;
+            height: 280px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.08), rgba(78, 204, 163, 0.08));
+        }
+
+        .feature-icon-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .feature-icon-box .icon-emoji {
+            font-size: 4rem;
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+        }
+
+        .feature-icon-box .icon-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .feature-content h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+            color: #ffffff;
+        }
+
+        .feature-content h2 .highlight {
+            background: linear-gradient(90deg, #E94560, #4ECCA3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-content .lead {
+            font-size: 1.05rem;
+            color: #e0e0e8;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #d8d8e0;
+        }
+
+        .bullet {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .bullet-primary { background: rgba(233, 69, 96, 0.15); color: var(--primary); }
+        .bullet-secondary { background: rgba(78, 204, 163, 0.15); color: var(--secondary); }
+
+        .feature-tag {
+            display: inline-block;
+            margin-top: 1.25rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(78, 204, 163, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(78, 204, 163, 0.2);
+        }
+
+        /* Code Examples */
+        .code-example {
+            background: #0d0d1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .code-example .code-comment {
+            color: var(--text-dim);
+        }
+
+        .code-example .code-key {
+            color: var(--primary);
+        }
+
+        .code-example .code-value {
+            color: var(--secondary);
+        }
+
+        /* Gradient Dividers */
+        .gradient-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 0 auto;
+            max-width: 800px;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 6rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg) 50%, var(--bg-card) 100%);
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-install {
+            background: #0d0d1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .cta-install .prompt {
+            color: var(--secondary);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+        }
+
+        .cta-install code {
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .cta-install .copy-btn {
+            background: rgba(78, 204, 163, 0.12);
+            border: 1px solid rgba(78, 204, 163, 0.3);
+            color: var(--secondary);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .cta-install .copy-btn:hover {
+            background: rgba(78, 204, 163, 0.2);
+        }
+
+        .cta-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .cta-btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(233, 69, 96, 0.3);
+        }
+
+        .cta-btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: transparent;
+        }
+
+        .cta-btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Changelog Details */
+        .changelog-details {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            text-align: left;
+        }
+
+        .changelog-details summary {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.2s;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .changelog-details summary::-webkit-details-marker { display: none; }
+
+        .changelog-details summary::before {
+            content: '\25B6';
+            font-size: 0.65rem;
+            transition: transform 0.2s;
+        }
+
+        .changelog-details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .changelog-details summary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .changelog-details .changelog-content {
+            padding: 1rem 1rem 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .changelog-details .changelog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Version history link */
+        .version-history {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .version-history a {
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-dim);
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .version-history a:hover {
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .feature-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .feature-section:nth-child(even) .feature-inner {
+                direction: ltr;
+            }
+
+            .feature-icon-box {
+                width: 200px;
+                height: 200px;
+            }
+
+            .feature-icon-box .icon-emoji {
+                font-size: 3rem;
+            }
+
+            .feature-list li {
+                justify-content: center;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid { gap: 0.75rem; }
+            .stat-item { min-width: 100px; padding: 0.6rem 0.75rem; }
+            .stat-value { font-size: 1.5rem; }
+            .stat-label { font-size: 0.7rem; }
+            .feature-section { padding: 4rem 1rem; }
+            .cta-install { padding: 1rem 1.25rem; }
+            .cta-install code { font-size: 0.8rem; }
+        }
+
+        /* ===== 6.3.0 page additions ===== */
+        .hero { padding: 8rem 1.5rem 3rem; }
+        .hero h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); }
+        .groups { max-width: 880px; margin: 0 auto; padding: 1rem 1.5rem 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .group { background: var(--bg-card); border: 1px solid rgba(78, 204, 163, 0.15); border-radius: 16px; padding: 2rem 2.25rem; }
+        .group h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.9rem; }
+        .group p { font-size: 1rem; color: #e0e0e8; margin-bottom: 1rem; line-height: 1.65; }
+        .group .feature-list { margin-bottom: 1rem; }
+        .group .feature-list li { font-size: 0.95rem; }
+        .group > :last-child { margin-bottom: 0; }
+        .group code { font-family: 'Courier New', monospace; font-size: 0.9em; color: var(--secondary); background: #0d0d1a; border: 1px solid var(--border); border-radius: 4px; padding: 0.05rem 0.35rem; }
+        .group-headline { border-color: rgba(233, 69, 96, 0.35); background: linear-gradient(135deg, #1c2a4b, #182e4f); }
+        .bullet-neutral { background: rgba(200, 200, 208, 0.12); color: var(--text-muted); }
+        .group-inactive { background: transparent; border-style: dashed; border-color: #4a4a6e; }
+        .group-inactive h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+        .group .code-example { white-space: pre-wrap; word-break: break-word; margin: 0 0 1.25rem; }
+        .known-issue { border-left: 4px solid #ffc93c; border-radius: 8px; background: rgba(255, 201, 60, 0.06); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+        .group .known-issue p { margin: 0; }
+        .known-issue strong { color: #ffc93c; }
+        .group a { color: var(--secondary); text-decoration: none; border-bottom: 1px solid var(--secondary); }
+        .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+        .group .actions a.cta-btn { border-bottom: none; }
+        .group .actions a.cta-btn-primary { background: var(--primary-dark); color: #ffffff; } /* white on #c73e54 = 4.95:1; the 6.2.0 gradient starts at #e94560 (3.83:1) */
+        .actions button.cta-btn { border: none; cursor: pointer; font-family: inherit; }
+        .cta-btn-copy { background: linear-gradient(90deg, #E94560, #4ECCA3); color: #0d0d1a; font-weight: 700; }
+        .earlier { max-width: 880px; margin: 0 auto; padding: 0 1.5rem 4rem; text-align: center; }
+        .earlier h2 { font-size: 1rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+        .earlier a { color: var(--text-muted); text-decoration: none; border-bottom: 1px solid var(--text-muted); font-size: 0.95rem; }
+        .earlier a:hover { color: var(--secondary); border-color: var(--secondary); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
+        @media (max-width: 600px) { .group { padding: 1.5rem 1.25rem; } .hero { padding: 7rem 1rem 2rem; } }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .version-badge .dot { animation: none; } html { scroll-behavior: auto; } }
+        /* ===== 6.4.0 page additions ===== */
+        .group h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; color: #ffffff; }
+        .group ul.plain { margin: 0 0 1rem 1.25rem; color: #d8d8e0; font-size: 0.95rem; line-height: 1.6; }
+        .group ol.steps { margin: 0 0 1rem 1.5rem; color: #d8d8e0; font-size: 0.95rem; line-height: 1.6; }
+        .group ol.steps li, .group ul.plain li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
+        .privacy-panel { border: 1px solid rgba(78, 204, 163, 0.35); border-left: 4px solid var(--secondary); border-radius: 10px; background: #0f1a33; padding: 1.5rem 1.5rem 0.5rem; margin: 1.5rem 0 0; }
+        .privacy-panel .feature-list { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="navHexGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E94560"/>
+                            <stop offset="100%" stop-color="#4ECCA3"/>
+                        </linearGradient>
+                        <filter id="navGlow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="none" stroke="url(#navHexGradient)" stroke-width="2" filter="url(#navGlow)"/>
+                    <line x1="100" y1="10" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="178" y1="55" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="178" y1="145" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="100" y1="190" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="22" y1="145" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="22" y1="55" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <circle cx="100" cy="10" r="8" fill="#4A90D9" filter="url(#navGlow)"/>
+                    <circle cx="178" cy="55" r="8" fill="#9B59B6" filter="url(#navGlow)"/>
+                    <circle cx="178" cy="145" r="8" fill="#4ECCA3" filter="url(#navGlow)"/>
+                    <circle cx="100" cy="190" r="8" fill="#FFC93C" filter="url(#navGlow)"/>
+                    <circle cx="22" cy="145" r="8" fill="#27AE60" filter="url(#navGlow)"/>
+                    <circle cx="22" cy="55" r="8" fill="#E94560" filter="url(#navGlow)"/>
+                    <circle cx="100" cy="100" r="12" fill="url(#navHexGradient)" filter="url(#navGlow)"/>
+                </svg>
+                <span class="nav-logo-text">Product Org OS</span>
+            </a>
+            <a href="index.html" class="nav-back">&larr; Back to Main</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="version-badge reveal">
+            <span class="dot"></span>
+            v6.4.0 Release
+        </div>
+        <h1 class="reveal reveal-delay-1">Your own knowledge, for the roles you choose.<br><span class="gradient-text">Research on cloud agents, only if you switch it on.</span></h1>
+        <p class="hero-subtitle reveal reveal-delay-2">Version 6.4.0 adds two optional features. With local knowledge packs, the roles you choose read your own brand and product facts. With cloud runs, <code style="font-family: 'Courier New', monospace; color: var(--secondary);">/pbaw</code> can send a research or analysis job to Anthropic's cloud agents and collect the result later. Both are installed but stay off until you switch them on. While both are off, <code style="font-family: 'Courier New', monospace; color: var(--secondary);">/pbaw</code> runs exactly as in 6.3.0.</p>
+        <p class="hero-tagline reveal reveal-delay-3">11 product roles &middot; 125 methods and controls &middot; 114 knowledge files &middot; four governed workflows</p>
+    </section>
+
+    <main class="groups">
+            <section class="group group-headline" id="local-knowledge-packs">
+                <h2>Local knowledge packs: your own facts, for the roles you choose</h2>
+                <p>Product roles know product work. They do not know your brand voice, your product facts or your suppliers. Now you can give them that.</p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>List your own files</strong> in one table, <code>pbaw-local/local-packs.md</code>: which file, which brand, which roles read it, and whether they read it on every run or only for that brand&#39;s work</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>The files stay in your project</strong>, outside the package</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>You can see what was read.</strong> Each role lists the local packs it read on its own "Local packs" line</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>A checker reads your table and changes nothing.</strong> <code>python .pbaw/tools/local-packs-check.py</code> confirms the files exist inside your project and the roles are installed, and prints each pack&#39;s size</span></li>
+                </ul>
+                <p>Local knowledge packs work in Claude Code; Codex does not read them yet.</p>
+                <p><strong>Your facts, not new rules.</strong> On facts about your brand, such as voice, names and audience, your pack wins over the package&#39;s general knowledge. It never relaxes a rule, a review or a required structure, and a decision record wins over it. Local packs are not for legal, HR, compliance or privacy roles, and they must hold no secrets, keys or customer personal data.</p>
+                <p><strong>If you switch cloud runs on,</strong> a local pack that applies to a cloud job is pasted into it and leaves your computer with it (see <a href="#what-leaves">"What leaves your computer"</a> below).</p>
+                <p><strong>To switch it off,</strong> rename the table.</p>
+            </section>
+
+            <section class="group" id="cloud-runs">
+                <h2>Cloud runs: research jobs on Anthropic&#39;s cloud agents, off until you switch them on</h2>
+                <p>A market scan, a competitor brief or an analysis does not have to tie up your own session. When you switch cloud runs on, <code>/pbaw</code> can send a prepared research or analysis job to Anthropic&#39;s cloud agents. The job runs there. You collect the result later, in the same session or the next one, and it is presented the same way as work done on your computer.</p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Only new documents go to the cloud.</strong> Work that edits your existing files, or needs email, a browser or local scripts, always runs on your computer. A cloud run can only return new files.</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Hiring work stays on your computer.</strong> Work with candidate or employee data, such as résumés, interview notes or pay data about named people, and any work with the hiring skills, runs on your computer. The tool does not check for this itself: to be sure, put words such as candidate names or "resume" on your never-cloud list.</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>If a cloud run is refused or fails,</strong> the same prepared job runs on your computer</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>No web access</strong> for a cloud run unless you list the sites it may reach</span></li>
+                </ul>
+                <p><strong>Off until you switch it on.</strong> A new install has no cloud settings, and cloud runs send nothing while they are off. No option skips the check that cloud runs are on. Upgrading does not switch them on.</p>
+                <p><strong>What you need:</strong></p>
+                <ul class="plain">
+                    <li>your own Anthropic API key</li>
+                    <li>the <code>anthropic</code> Python package</li>
+                    <li>cloud runs cost money on your Anthropic account</li>
+                </ul>
+                <p><strong>To switch them on,</strong> from your project folder:</p>
+                <ol class="steps">
+                    <li>Run <code>python .pbaw/tools/cloud/pbaw_cloud.py setup</code>. It writes your settings with cloud runs off and prints what leaves your computer when they are on. Read that text.</li>
+                    <li>Put your API key in <code>pbaw-local/anthropic-cloud.key</code>. Add any words, names, folder names and role names that must never leave your computer to <code>never_cloud</code>.</li>
+                    <li>Set <code>"enabled": true</code> in <code>pbaw-local/cloud-runs.json</code>, then run <code>setup</code> again.</li>
+                </ol>
+                <p><strong>To switch them off,</strong> set <code>"enabled": false</code> or delete <code>pbaw-local/cloud-runs.json</code>. Keep <code>pbaw-local/</code> out of version control: it holds your key.</p>
+
+                <div class="privacy-panel" id="what-leaves">
+                    <h3>What leaves your computer when cloud runs are on</h3>
+                    <ul class="feature-list">
+                        <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>The whole prepared job:</strong> the role&#39;s instructions, the context taken from your own records, the knowledge pasted into it, and the task</span></li>
+                        <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Its job name and role name</strong></span></li>
+                        <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Every file you attach</strong> to that job, and any files you choose to upload for all jobs</span></li>
+                        <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Any extra instructions file</strong> you choose to add to every job</span></li>
+                        <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Your local knowledge packs that apply to the job.</strong> They are pasted into it and leave your computer with it. To keep a pack out of cloud runs, put a word from it on your never-cloud list.</span></li>
+                        <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>A website key you choose to give it</strong>: stored in Anthropic&#39;s key store so a run can reach that one site.</span></li>
+                    </ul>
+                    <p>These go to Anthropic&#39;s cloud agents under your own Anthropic account and its terms. If you let a job reach a website, the cloud agent can send parts of them, for example search words, to that site under its terms. A job&#39;s brief, messages and files stay in your Anthropic account until the tool collects the result and deletes them there. Files you upload for all jobs, and website keys, stay in your Anthropic account until you delete them there. A job that is never collected, or whose collection fails, stays there. Switching cloud runs off does not delete jobs already sent: run <code>fetch</code> to collect and delete them. How long Anthropic keeps data after it is deleted is set by its terms.</p>
+                    <p><strong>Other people&#39;s personal data.</strong> Jobs often carry it: names, email addresses, quotes in feedback records, client and prospect notes. A cloud run passes it to Anthropic to process for you. Before you switch cloud runs on, check three things: that your Anthropic account&#39;s terms cover this (a data-processing agreement, and where the data is processed), that your own privacy notices allow it, and, if the data belongs to your clients, that your contracts with them allow it. Otherwise keep it out of cloud jobs and put those names on your never-cloud list.</p>
+                    <p><strong>The never-cloud list is a word match only.</strong> It refuses a job when one of your words appears, as written, in the job&#39;s brief, its name or an attached text file. It does not catch the same thing said another way, or words inside PDF, Word or other non-text files.</p>
+                    <p><strong>Never sent:</strong> your other files, and your key files as files. Your Anthropic key is used only to sign in to your account.</p>
+                </div>
+            </section>
+
+            <section class="group" id="upgrade" style="border-color: rgba(78, 204, 163, 0.35);">
+                <h2>Upgrade to 6.4.0</h2>
+                <p><strong>How to get it.</strong> Download Product Org OS v6.4.0, replace your local copy with it, and re-run the installer from the new copy. Or paste this into your coding agent:</p>
+                <div class="code-example" id="agentPrompt">Read INSTALL-AND-ONBOARD.md in my new Product Org OS 6.4.0 folder and follow "Upgrade from an earlier version". Preview first, back up, then upgrade my project and verify it. Do not switch on cloud runs or local knowledge packs.</div>
+                <p><strong>What an upgrade changes:</strong></p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Both new features are installed and stay off. The installer does not create <code>pbaw-local/</code>.</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>If you already have a <code>pbaw-local/</code> folder, it stays byte for byte the same, and the installer records its fingerprint</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Your own records in <code>context/</code> stay byte for byte the same</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>The installer replaces its own files and lists every file it removed. Keep your own files outside its folders (<code>.pbaw/</code> and <code>.claude/skills/pbaw/</code>).</span></li>
+                </ul>
+                <p><strong>Full list of changes:</strong> <a href="CHANGELOG.md">CHANGELOG.md</a> &middot; How to switch each feature on: <a href="README.md">README, "Optional features"</a> &middot; <a href="INSTALL-AND-ONBOARD.md">Installation guide</a></p>
+                <div class="actions">
+                    <a class="cta-btn cta-btn-primary" href="https://github.com/yohayetsion/product-org-os/archive/refs/tags/v6.4.0.zip">Download v6.4.0 ZIP</a>
+                    <button type="button" id="copyPromptBtn" class="cta-btn cta-btn-copy" onclick="copyAgentPrompt(this)">Copy prompt</button>
+                </div>
+            </section>
+    </main>
+
+    <section class="earlier">
+        <h2>Earlier releases</h2>
+        <a href="whats-new-v6.3.0.html">What changed in 6.3.0 &rarr;</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built by <a href="https://github.com/yohayetsion" target="_blank" rel="noopener">Yohay Etsion</a> &middot; 2025-2026</p>
+    </footer>
+
+    <!-- Scroll Reveal -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function copyAgentPrompt(btn) {
+            const text = document.getElementById('agentPrompt').innerText.trim();
+            const done = () => { const o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = o; }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    </script>
+
+</body>
+</html>
