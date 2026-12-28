@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's New in v6.3.0 | Product Org OS</title>
+    <meta name="description" content="6.3.0 makes your product agents more honest and their work easier to check: they give their own pick and say where they disagree with you, they prove a change did something, and you get two ready-made starters for your biggest calls.">
+    <link rel="canonical" href="https://yohayetsion.github.io/product-org-os/whats-new-v6.3.0.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Product Org OS">
+    <meta property="og:title" content="What's New in v6.3.0 | Product Org OS">
+    <meta property="og:description" content="6.3.0 makes your product agents more honest and their work easier to check: they give their own pick and say where they disagree with you, they prove a change did something, and you get two ready-made starters for your biggest calls.">
+    <meta property="og:url" content="https://yohayetsion.github.io/product-org-os/whats-new-v6.3.0.html">
+    <meta property="og:image" content="https://yohayetsion.github.io/product-org-os/og/whats-new-6.3.0.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="What's New in v6.3.0 | Product Org OS. Agents that tell you where they disagree. Checks that prove the work.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What's New in v6.3.0 | Product Org OS">
+    <meta name="twitter:description" content="6.3.0 makes your product agents more honest and their work easier to check: they give their own pick and say where they disagree with you, they prove a change did something, and you get two ready-made starters for your biggest calls.">
+    <meta name="twitter:image" content="https://yohayetsion.github.io/product-org-os/og/whats-new-6.3.0.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='hexGradient' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23E94560'/%3E%3Cstop offset='100%25' stop-color='%234ECCA3'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='3' result='coloredBlur'/%3E%3CfeMerge%3E%3CfeMergeNode in='coloredBlur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cpolygon points='100,10 178,55 178,145 100,190 22,145 22,55' fill='none' stroke='url(%23hexGradient)' stroke-width='2' filter='url(%23glow)'/%3E%3Cline x1='100' y1='10' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='178' y1='55' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='178' y1='145' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='100' y1='190' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='22' y1='145' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Cline x1='22' y1='55' x2='100' y2='100' stroke='url(%23hexGradient)' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='100' cy='10' r='8' fill='%234A90D9' filter='url(%23glow)'/%3E%3Ccircle cx='178' cy='55' r='8' fill='%239B59B6' filter='url(%23glow)'/%3E%3Ccircle cx='178' cy='145' r='8' fill='%234ECCA3' filter='url(%23glow)'/%3E%3Ccircle cx='100' cy='190' r='8' fill='%23FFC93C' filter='url(%23glow)'/%3E%3Ccircle cx='22' cy='145' r='8' fill='%2327AE60' filter='url(%23glow)'/%3E%3Ccircle cx='22' cy='55' r='8' fill='%23E94560' filter='url(%23glow)'/%3E%3Ccircle cx='100' cy='100' r='12' fill='url(%23hexGradient)' filter='url(%23glow)'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --secondary: #4ecca3;
+            --accent: #0f3460;
+            --bg: #0f0f1a;
+            --bg-card: #16213e;
+            --bg-elevated: #0f3460;
+            --text: #ffffff;
+            --text-muted: #c8c8d0;
+            --text-dim: #8a8a9a;
+            --border: #2a2a4e;
+            --gradient-1: linear-gradient(135deg, #e94560 0%, #c73e54 100%);
+            --gradient-2: linear-gradient(135deg, #4ecca3 0%, #38b593 100%);
+            --gradient-3: linear-gradient(135deg, #ffc93c 0%, #f5a623 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-logo-text {
+            background: linear-gradient(90deg, #E94560, #4ECCA3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-logo-icon { width: 28px; height: 28px; }
+
+        .nav-back {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-back:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 10rem 1.5rem 5rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(78, 204, 163, 0.08);
+            border: 1px solid rgba(78, 204, 163, 0.2);
+            border-radius: 999px;
+            padding: 0.4rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .version-badge .dot {
+            width: 8px; height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #E94560, #4ECCA3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 1rem;
+            line-height: 1.7;
+        }
+
+        .hero-tagline {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        /* Stats */
+        .stats-bar {
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.6), rgba(22, 33, 62, 0.8));
+            border-top: 1px solid rgba(78, 204, 163, 0.2);
+            border-bottom: 1px solid rgba(78, 204, 163, 0.2);
+            padding: 2.5rem 1.5rem;
+        }
+
+        .stats-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            min-width: 120px;
+            padding: 0.75rem 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        /* Feature Sections */
+        .feature-section {
+            padding: 4rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-section .feature-inner {
+            background: linear-gradient(135deg, rgba(30, 45, 80, 0.8), rgba(20, 60, 100, 0.4));
+            border: 1px solid rgba(78, 204, 163, 0.15);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .feature-inner {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .feature-section:nth-child(even) .feature-inner {
+            direction: rtl;
+        }
+
+        .feature-section:nth-child(even) .feature-inner > * {
+            direction: ltr;
+        }
+
+        .feature-icon-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feature-icon-box {
+            width: 280px;
+            height: 280px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.08), rgba(78, 204, 163, 0.08));
+        }
+
+        .feature-icon-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .feature-icon-box .icon-emoji {
+            font-size: 4rem;
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+        }
+
+        .feature-icon-box .icon-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .feature-content h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+            color: #ffffff;
+        }
+
+        .feature-content h2 .highlight {
+            background: linear-gradient(90deg, #E94560, #4ECCA3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-content .lead {
+            font-size: 1.05rem;
+            color: #e0e0e8;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #d8d8e0;
+        }
+
+        .bullet {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .bullet-primary { background: rgba(233, 69, 96, 0.15); color: var(--primary); }
+        .bullet-secondary { background: rgba(78, 204, 163, 0.15); color: var(--secondary); }
+
+        .feature-tag {
+            display: inline-block;
+            margin-top: 1.25rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(78, 204, 163, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(78, 204, 163, 0.2);
+        }
+
+        /* Code Examples */
+        .code-example {
+            background: #0d0d1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .code-example .code-comment {
+            color: var(--text-dim);
+        }
+
+        .code-example .code-key {
+            color: var(--primary);
+        }
+
+        .code-example .code-value {
+            color: var(--secondary);
+        }
+
+        /* Gradient Dividers */
+        .gradient-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 0 auto;
+            max-width: 800px;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 6rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg) 50%, var(--bg-card) 100%);
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-install {
+            background: #0d0d1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .cta-install .prompt {
+            color: var(--secondary);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+        }
+
+        .cta-install code {
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .cta-install .copy-btn {
+            background: rgba(78, 204, 163, 0.12);
+            border: 1px solid rgba(78, 204, 163, 0.3);
+            color: var(--secondary);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .cta-install .copy-btn:hover {
+            background: rgba(78, 204, 163, 0.2);
+        }
+
+        .cta-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .cta-btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(233, 69, 96, 0.3);
+        }
+
+        .cta-btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: transparent;
+        }
+
+        .cta-btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Changelog Details */
+        .changelog-details {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            text-align: left;
+        }
+
+        .changelog-details summary {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.2s;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .changelog-details summary::-webkit-details-marker { display: none; }
+
+        .changelog-details summary::before {
+            content: '\25B6';
+            font-size: 0.65rem;
+            transition: transform 0.2s;
+        }
+
+        .changelog-details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .changelog-details summary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .changelog-details .changelog-content {
+            padding: 1rem 1rem 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .changelog-details .changelog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Version history link */
+        .version-history {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .version-history a {
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-dim);
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .version-history a:hover {
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .feature-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .feature-section:nth-child(even) .feature-inner {
+                direction: ltr;
+            }
+
+            .feature-icon-box {
+                width: 200px;
+                height: 200px;
+            }
+
+            .feature-icon-box .icon-emoji {
+                font-size: 3rem;
+            }
+
+            .feature-list li {
+                justify-content: center;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid { gap: 0.75rem; }
+            .stat-item { min-width: 100px; padding: 0.6rem 0.75rem; }
+            .stat-value { font-size: 1.5rem; }
+            .stat-label { font-size: 0.7rem; }
+            .feature-section { padding: 4rem 1rem; }
+            .cta-install { padding: 1rem 1.25rem; }
+            .cta-install code { font-size: 0.8rem; }
+        }
+
+        /* ===== 6.3.0 page additions ===== */
+        .hero { padding: 8rem 1.5rem 3rem; }
+        .hero h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); }
+        .groups { max-width: 880px; margin: 0 auto; padding: 1rem 1.5rem 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .group { background: var(--bg-card); border: 1px solid rgba(78, 204, 163, 0.15); border-radius: 16px; padding: 2rem 2.25rem; }
+        .group h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.9rem; }
+        .group p { font-size: 1rem; color: #e0e0e8; margin-bottom: 1rem; line-height: 1.65; }
+        .group .feature-list { margin-bottom: 1rem; }
+        .group .feature-list li { font-size: 0.95rem; }
+        .group > :last-child { margin-bottom: 0; }
+        .group code { font-family: 'Courier New', monospace; font-size: 0.9em; color: var(--secondary); background: #0d0d1a; border: 1px solid var(--border); border-radius: 4px; padding: 0.05rem 0.35rem; }
+        .group-headline { border-color: rgba(233, 69, 96, 0.35); background: linear-gradient(135deg, #1c2a4b, #182e4f); }
+        .bullet-neutral { background: rgba(200, 200, 208, 0.12); color: var(--text-muted); }
+        .group-inactive { background: transparent; border-style: dashed; border-color: #4a4a6e; }
+        .group-inactive h2 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+        .group .code-example { white-space: pre-wrap; word-break: break-word; margin: 0 0 1.25rem; }
+        .known-issue { border-left: 4px solid #ffc93c; border-radius: 8px; background: rgba(255, 201, 60, 0.06); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+        .group .known-issue p { margin: 0; }
+        .known-issue strong { color: #ffc93c; }
+        .group a { color: var(--secondary); text-decoration: none; border-bottom: 1px solid var(--secondary); }
+        .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+        .group .actions a.cta-btn { border-bottom: none; }
+        .group .actions a.cta-btn-primary { background: var(--primary-dark); color: #ffffff; } /* white on #c73e54 = 4.95:1; the 6.2.0 gradient starts at #e94560 (3.83:1) */
+        .actions button.cta-btn { border: none; cursor: pointer; font-family: inherit; }
+        .cta-btn-copy { background: linear-gradient(90deg, #E94560, #4ECCA3); color: #0d0d1a; font-weight: 700; }
+        .earlier { max-width: 880px; margin: 0 auto; padding: 0 1.5rem 4rem; text-align: center; }
+        .earlier h2 { font-size: 1rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+        .earlier a { color: var(--text-muted); text-decoration: none; border-bottom: 1px solid var(--text-muted); font-size: 0.95rem; }
+        .earlier a:hover { color: var(--secondary); border-color: var(--secondary); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
+        @media (max-width: 600px) { .group { padding: 1.5rem 1.25rem; } .hero { padding: 7rem 1rem 2rem; } }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .version-badge .dot { animation: none; } html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="navHexGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E94560"/>
+                            <stop offset="100%" stop-color="#4ECCA3"/>
+                        </linearGradient>
+                        <filter id="navGlow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="none" stroke="url(#navHexGradient)" stroke-width="2" filter="url(#navGlow)"/>
+                    <line x1="100" y1="10" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="178" y1="55" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="178" y1="145" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="100" y1="190" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="22" y1="145" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <line x1="22" y1="55" x2="100" y2="100" stroke="url(#navHexGradient)" stroke-width="1" opacity="0.5"/>
+                    <circle cx="100" cy="10" r="8" fill="#4A90D9" filter="url(#navGlow)"/>
+                    <circle cx="178" cy="55" r="8" fill="#9B59B6" filter="url(#navGlow)"/>
+                    <circle cx="178" cy="145" r="8" fill="#4ECCA3" filter="url(#navGlow)"/>
+                    <circle cx="100" cy="190" r="8" fill="#FFC93C" filter="url(#navGlow)"/>
+                    <circle cx="22" cy="145" r="8" fill="#27AE60" filter="url(#navGlow)"/>
+                    <circle cx="22" cy="55" r="8" fill="#E94560" filter="url(#navGlow)"/>
+                    <circle cx="100" cy="100" r="12" fill="url(#navHexGradient)" filter="url(#navGlow)"/>
+                </svg>
+                <span class="nav-logo-text">Product Org OS</span>
+            </a>
+            <a href="index.html" class="nav-back">&larr; Back to Main</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="version-badge reveal">
+            <span class="dot"></span>
+            v6.3.0 Release
+        </div>
+        <h1 class="reveal reveal-delay-1">Agents that tell you where they disagree.<br><span class="gradient-text">Checks that prove the work.</span></h1>
+        <p class="hero-subtitle reveal reveal-delay-2">Product Org OS is the free, open-source edition of the licensed ProductBeacon AI Agentic Workforce. Version 6.3.0 keeps what you use today, except the old Charter templates, which the new starters replace. It makes the product team more useful in two ways. When you share your own view, an agent now gives its own pick first and tells you where it disagrees. And <code style="font-family: 'Courier New', monospace; color: var(--secondary);">/plan</code> and <code style="font-family: 'Courier New', monospace; color: var(--secondary);">/audit</code> now ask for proof that a change did something, not only that it ran.</p>
+        <p class="hero-tagline reveal reveal-delay-3">11 product roles &middot; 125 methods and controls &middot; 114 knowledge files &middot; four governed workflows</p>
+    </section>
+
+    <main class="groups">
+            <section class="group group-headline" id="independent-judgment">
+                <h2>An agent that weighs your view, not echoes it</h2>
+                <p>When you tell an agent what you think, it treats your view as one input. It makes its own analysis, states its own pick first, then weighs yours against it. Every answer ends with "Where I disagree with you:", or "nowhere" with the reason. If its pick changes from one round to the next, it names the new fact that changed it. Your preference alone does not count as a new fact.</p>
+                <p>Your instructions and your limits are still followed as instructions and limits.</p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Its own recommendation first, then your view</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Every disagreement stated plainly</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>A changed pick names the fact that changed it</span></li>
+                </ul>
+            </section>
+
+            <section class="group" id="proof-checks">
+                <h2>Proof that a change did something</h2>
+                <p>"It ran" is not the same as "it worked". <code>/plan</code> and <code>/audit</code> now build four proof checks into the work:</p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Write down the starting point</strong> before a step runs, so "did this break anything?" has an answer</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Make a check fail on purpose</strong> first, so you know it can fail</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Undo and run it again</strong> before anyone says a problem "was already there"</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Ask "would this still pass if the change did nothing?"</strong> If yes, the check only shows the step ran</span></li>
+                </ul>
+            </section>
+
+            <section class="group" id="charter-starters">
+                <h2>Two ready-made starters for your biggest calls</h2>
+                <p>Two Charter starters set the ground rules for decisions you own:</p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-neutral">&bull;</span><span><strong>Strategic bets:</strong> start, keep, change course, park or stop a bet, against the stop line written when it started.</span></li>
+                    <li><span class="bullet bullet-neutral">&bull;</span><span><strong>Launch readiness:</strong> whether a release, offer or deliverable goes out.</span></li>
+                </ul>
+                <p>Each starter is off until you adopt it, and nothing changes for anyone who does not. You fill in the values marked for you, sign it, and it becomes your own Charter in your own records. A later version of the starter never rewrites a Charter you adopted.</p>
+                <p>The starters replace the older Charter templates, which are removed in this release. <code>/decision-charter</code> and <code>/collaboration-check</code> are updated to match.</p>
+            </section>
+
+            <section class="group" id="knowledge">
+                <h2>Knowledge brought up to date</h2>
+                <p>Two knowledge reviews, in October and December, refresh what the roles know about fast-moving subjects:</p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Agent tools and connections (MCP) and how to govern them</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>How agents run, and how to keep them secure</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Agents that buy and sell for people (agentic commerce), with a note to check new protocols before you cite them</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Testing AI output: one benchmark score is not proof of safety</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Being found in AI answers (SEO for AI answers)</span></li>
+                </ul>
+                <p>Regulation dates are current too. EU AI Act dates now follow the amending law, Regulation (EU) 2026/1744: the Annex III high-risk rules apply from 2 December 2027. The UK data regulator is now named the Information Commission.</p>
+            </section>
+
+            <section class="group" id="install-run">
+                <h2>Easier to install, upgrade and run</h2>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Safer upgrades:</strong> the backup option now also copies the installed <code>.pbaw</code> folder, and an upgrade lists every file it removed, one per line</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>A check that refuses an empty project</strong>, so you do not verify the wrong folder</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Shorter always-loaded rules:</strong> background text moved word for word into companion reference files, so less is loaded on every run and nothing is lost</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Presentations no longer stall</strong> on a large deck</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span><strong>Agent reports left in files are counted</strong> by the report checker and telemetry</span></li>
+                </ul>
+            </section>
+
+            <section class="group" id="standard">
+                <h2>Decision Provenance Standard reference files</h2>
+                <p>The package's reference files for the Decision Provenance Standard are updated to release 5.2.0, aligned to version 1.3 of the Standard. They now carry their own licence and release notes.</p>
+            </section>
+
+            <section class="group" id="hiring">
+                <h2>Also in this release: hiring skills (used to hire product managers)</h2>
+                <p>For product leaders who hire product managers: the HR AI Bias Controls pack is now public, and the four hiring skills use it. The resume summarizer never shows protected words, and the compensation benchmark and interview guide ask for your jurisdiction first. These skills draft and sort; a qualified person reviews every output before anyone acts on it.</p>
+            </section>
+
+            <section class="group group-inactive" id="not-active">
+                <h2>Not active in 6.3.0</h2>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-neutral">&#x25CB;</span><span><strong>Groundwork only:</strong> one short correction about how a role works can now be saved in a feedback note. In this version no agent is given it.</span></li>
+                </ul>
+            </section>
+
+            <section class="group" id="upgrade" style="border-color: rgba(78, 204, 163, 0.35);">
+                <h2>Upgrade to 6.3.0</h2>
+                <p><strong>How to get it.</strong> Download Product Org OS v6.3.0, replace your local copy with it, and re-run the installer from the new copy. Or paste this into your coding agent:</p>
+                <div class="code-example" id="agentPrompt">Read INSTALL-AND-ONBOARD.md in my new Product Org OS 6.3.0 folder and follow "Upgrade from an earlier version". Preview first, back up, then upgrade my project and verify it.</div>
+                <p><strong>What an upgrade changes:</strong></p>
+                <ul class="feature-list">
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Your own records in <code>context/</code> stay byte for byte the same. The installer checks this and records it.</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>The installer replaces its own files and lists every file it removed. Keep your own files outside its folders (<code>.pbaw/</code> and <code>.claude/skills/pbaw/</code>).</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>The old Charter templates are removed. A Charter you already adopted lives in your own records and is not touched.</span></li>
+                    <li><span class="bullet bullet-secondary">&#x2713;</span><span>Product Org OS does not ship a remote memory service. What your agent reads goes to the AI provider you use, under your account with them, unless you run a model on your own machine.</span></li>
+                </ul>
+                <div class="known-issue" role="note"><p><strong>Known issue.</strong> One knowledge file still calls California's automated-decision rules pending; they are adopted. A later release corrects it.</p></div>
+                <p><strong>Full list of changes:</strong> <a href="https://github.com/yohayetsion/product-org-os/blob/v6.3.0/CHANGELOG.md">CHANGELOG.md</a> &middot; <a href="INSTALL-AND-ONBOARD.md">Installation guide</a></p>
+                <div class="actions">
+                    <a class="cta-btn cta-btn-primary" href="https://github.com/yohayetsion/product-org-os/archive/refs/tags/v6.3.0.zip">Download v6.3.0 ZIP</a>
+                    <button type="button" id="copyPromptBtn" class="cta-btn cta-btn-copy" onclick="copyAgentPrompt(this)">Copy prompt</button>
+                </div>
+            </section>
+    </main>
+
+    <section class="earlier">
+        <h2>Earlier releases</h2>
+        <a href="whats-new-v6.html">What changed in 6.2.0 &rarr;</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built by <a href="https://github.com/yohayetsion" target="_blank" rel="noopener">Yohay Etsion</a> &middot; 2025-2026</p>
+    </footer>
+
+    <!-- Scroll Reveal -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function copyAgentPrompt(btn) {
+            const text = document.getElementById('agentPrompt').innerText.trim();
+            const done = () => { const o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = o; }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    </script>
+
+</body>
+</html>

@@ -4,7 +4,20 @@
 
 Product Org OS is a free, MIT-licensed set of product roles, repeatable workflows, and professional knowledge for people who use coding agents to run product work. It helps the agent move from a vague request to a reviewed deliverable while keeping important decisions with a named human owner.
 
-Version 6.2.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, the official Product Org OS logo, and the installation and release documents at the repository root.
+<a href="https://decisionprovenancestandard.org/"><img src="dps-declaration-badge.svg" alt="Product Org OS: implements the Decision Provenance Standard (self-declared)" width="250" height="40"></a>
+<details>
+<summary>Our declaration</summary>
+<p>Decision Provenance Standard: self-declaration<br>
+Product: Product Org OS<br>
+Standard: Decision Provenance Standard v1.3, reading edition rev. 11 (https://decisionprovenancestandard.org/dps-v1.3-rev11-core.html)<br>
+Claim: this product implements the Decision Provenance Standard, self-declared on 2026-12-06<br>
+Where this declaration can be read: https://github.com/yohayetsion/product-org-os<br>
+Stands behind it: Yohay Etsion, Managing Director, Etsion Brands Ltd<br>
+This is a self-declaration for the product named here. The Standard&#39;s Steward does not certify it, including when the Steward made the product.</p>
+</details>
+<p><a href="https://decisionprovenancestandard.org/">Decision Provenance Standard</a></p>
+
+Version 6.3.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, the official Product Org OS logo, and the installation and release documents at the repository root.
 
 ## What it gives you
 
@@ -116,7 +129,7 @@ The verified public inventory of product methods and supporting controls is list
 - operations and outcomes: operating calendars, QBRs, product health, outcome reviews, customer value traces, and value realization reports;
 - control and learning: planning, specialist assignment, audit, verification, feedback capture, context recall, and context harvest.
 
-The complete measured list is in [COMPONENT-MANIFEST.md](https://github.com/yohayetsion/product-org-os/blob/v6.2.0/COMPONENT-MANIFEST.md). Direct command availability varies by coding-agent host; the files remain available as operating instructions.
+The complete measured list is in [COMPONENT-MANIFEST.md](./COMPONENT-MANIFEST.md). Direct command availability varies by coding-agent host; the files remain available as operating instructions.
 
 ### Knowledge packs
 
@@ -193,7 +206,7 @@ disagreements and give me one synthesis organized around the decision I need to 
 - The public landing page and release page build on the proven version 5 visual and information architecture while using current, verified content.
 - Private specialist teams, customer material, and private memory remain outside the public package.
 
-See [What's new in Product Org OS 6](./whats-new-v6.html) for the full release story and [CHANGELOG.md](https://github.com/yohayetsion/product-org-os/blob/v6.2.0/CHANGELOG.md) for patch-level details.
+See [What's new in Product Org OS 6](./whats-new-v6.html) for the full release story and [CHANGELOG.md](./CHANGELOG.md) for patch-level details.
 
 ## Supported use
 
@@ -205,15 +218,15 @@ See [What's new in Product Org OS 6](./whats-new-v6.html) for the full release s
 
 ## What is not included
 
-This repository contains the public product organization. It does not include ProductBeacon's private specialist teams or customer material. The installer creates an empty local `context/` structure for your own decisions and history; no user memory ships in the repository and no telemetry destination is configured.
+This repository contains the public product organization. It does not include ProductBeacon's private specialist teams or customer material. The installer creates an empty local `context/` structure for your own decisions, feedback and history; no user memory ships in the repository and no telemetry destination is configured. What an agent reads there, including other people's words, goes to the AI provider you use. If your project folder is synced or committed to a repository, that service holds a copy too.
 
 ## Documentation
 
 - [Install and onboard](./INSTALL-AND-ONBOARD.md): the complete setup path for a coding agent
 - [Agent guide](./agent-guide.md): how the system fits together and how to operate it
-- [Component manifest](https://github.com/yohayetsion/product-org-os/blob/v6.2.0/COMPONENT-MANIFEST.md): measured package contents
+- [Component manifest](./COMPONENT-MANIFEST.md): measured package contents
 - [What's new in version 6](./whats-new-v6.html): the release story
-- [Changelog](https://github.com/yohayetsion/product-org-os/blob/v6.2.0/CHANGELOG.md): release history
+- [Changelog](./CHANGELOG.md): release history
 
 ## License
 

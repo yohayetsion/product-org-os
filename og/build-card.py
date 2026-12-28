@@ -1,5 +1,5 @@
 """
-Social-preview card for the Product Org OS website (1200x630, og/product-org-os.png).
+Social-preview card for the Product Org OS website (1200x630, og/product-org-os-v6.3.0.png).
 
 Rendered with Playwright headless Chromium from an inline HTML template that
 uses the site's own tokens (bg #1a1a2e, primary #e94560, secondary #4ecca3,
@@ -13,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
-OUT = ROOT / "og" / "product-org-os.png"
+OUT = ROOT / "og" / "product-org-os-v6.3.0.png"
 ICON = ROOT / "brand-assets" / "product-org-os-icon.png"
 
 icon_uri = "data:image/png;base64," + base64.b64encode(ICON.read_bytes()).decode("ascii")
@@ -53,13 +53,13 @@ h1 .os {{ color:#e94560; }}
     <div class="stats">
       <div class="stat"><b>11</b><span>product roles</span></div>
       <div class="stat"><b>125</b><span>methods &amp; controls</span></div>
-      <div class="stat"><b>117</b><span>knowledge files</span></div>
+      <div class="stat"><b>114</b><span>knowledge files</span></div>
       <div class="stat"><b>4</b><span>governed workflows</span></div>
     </div>
   </div>
   <div class="footer">
     <div class="byline">Based on Vision to Value, by Yohay Etsion<span class="byline-meta">yohayetsion.github.io/product-org-os</span></div>
-    <div class="tag">FREE · OPEN SOURCE · v6.2.0</div>
+    <div class="tag">FREE · OPEN SOURCE · v6.3.0</div>
   </div>
 </body></html>"""
 
