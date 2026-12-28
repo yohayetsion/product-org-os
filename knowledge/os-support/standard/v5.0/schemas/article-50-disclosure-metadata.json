@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yohayetsion.github.io/product-org-os/schemas/v5.0/article-50-disclosure-metadata.json",
-  "title": "Article 50 Disclosure Metadata Block",
-  "description": "Vision to Value Standard — Article 50 disclosure metadata block. The five Standard §4.6.2 required fields are declaring_authority, ai_system_identity, jurisdictional_applicability, content_type_tag, generation_timestamp. The schema additionally carries disclosure_text_pointer and attached_at as permitted substrate fields (serving §6.2.3 attachment-moment audit) plus optional mode_1_edge_case_flag, last_reviewed_at, disclosure_provenance. The schema structures inputs the declaring authority needs to discharge the Article 50 disclosure obligation. The schema does not satisfy, ensure, or certify Article 50 conformance; those verbs belong to the regulator.",
+  "$id": "https://decisionprovenancestandard.org/schemas/v5.0/article-50-disclosure-metadata.json",
+  "title": "Disclosure Block (Standard §4.6)",
+  "description": "Decision Provenance Standard — the disclosure block. The five Standard §4.6.2 required fields are declaring_authority, ai_system_identity, jurisdictional_applicability, content_type_tag, generation_timestamp. The schema also accepts optional extra fields: disclosure_text_pointer and attached_at (serving the §6.2.3 attachment-moment audit), mode_1_edge_case_flag, last_reviewed_at and disclosure_provenance. The schema describes the fields of the disclosure block defined in Standard §4.6.2. Whether Article 50, or any other disclosure law, applies to an artifact is for the deployer to determine. The schema does not satisfy, ensure, or certify any regulatory obligation.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,22 +10,23 @@
     "ai_system_identity",
     "jurisdictional_applicability",
     "content_type_tag",
-    "generation_timestamp",
-    "disclosure_text_pointer",
-    "attached_at"
+    "generation_timestamp"
   ],
   "properties": {
     "declaring_authority": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["full_name", "role_title", "employer", "capacity"],
+      "anyOf": [
+        {"required": ["full_name"]},
+        {"required": ["employer"]}
+      ],
       "properties": {
         "full_name": {"type": "string", "description": "Legal name as on employment record"},
         "role_title": {"type": "string", "description": "Role title at attestation moment"},
         "employer": {"type": "string", "description": "Legal entity employing the declaring authority"},
         "capacity": {"type": "string", "enum": ["employee", "contractor", "officer", "director"]}
       },
-      "description": "The named human responsible for discharging the Article 50 disclosure obligation. Not the AI system; not the Charter; not the organization at large. The obligation belongs to a person."
+      "description": "The person who prepares the disclosure and the organization they act for (Standard §2.2.12, §4.6.2). A value that names only the person (full_name) or only the organization (employer) is valid; new records should name both. Not the AI system; not the Charter."
     },
     "ai_system_identity": {
       "type": "object",
@@ -39,7 +40,7 @@
         "model_card_pointer": {
           "type": "string",
           "format": "uri-reference",
-          "description": "URL or path to the operator's model card; substrate counsel uses to verify Article 50 disclosure adequacy."
+          "description": "URL or path to the operator's model card."
         }
       }
     },
@@ -48,18 +49,24 @@
       "minItems": 1,
       "items": {
         "type": "string",
-        "enum": ["US-FED", "US-DE", "UK", "EU", "IL", "OTHER"]
+        "anyOf": [
+          {"enum": ["US-FED", "US-DE", "UK", "EU", "IL", "OTHER", "eu", "us-federal", "us-delaware", "uk", "israel"]},
+          {"pattern": "^other:.+$"}
+        ]
       },
-      "description": "Per 0.5.D extraterritorial-reach scoping. Article 50 reaches outputs delivered to EU natural persons regardless of operator location; this field is structured input to that determination, not the determination itself."
+      "description": "Records where the artifact is intended to circulate, in the text's values eu, us-federal, us-delaware, uk, israel or other:<jurisdiction> (Standard §4.6.2). The earlier spellings US-FED, US-DE, UK, EU, IL and OTHER remain valid. It is an input to the deployer's own determination of which laws apply, not that determination itself."
     },
     "content_type_tag": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "string",
-        "enum": ["decision-summary", "recommendation", "decision-aid", "draft", "classification", "synthetic-media", "other"]
+        "anyOf": [
+          {"enum": ["decision-summary", "recommendation", "decision-aid", "draft", "classification", "synthetic-media", "other"]},
+          {"pattern": "^other:.+$"}
+        ]
       },
-      "description": "Standard §4.6.2 field #4. Controlled vocabulary tagging the type of AI-generated content the disclosure block covers. `other` permits an open type with detail recorded out-of-band. Survives the §4.6.3 4-of-5 anonymization rule."
+      "description": "Standard §4.6.2 field #4. Controlled vocabulary tagging the type of AI-generated content the disclosure block covers. `other:<type>` names an open type (the text's spelling); the earlier bare `other`, with detail recorded out-of-band, remains valid. Survives the §4.6.3 4-of-5 anonymization rule."
     },
     "generation_timestamp": {
       "type": "string",
@@ -72,17 +79,17 @@
     },
     "disclosure_text_pointer": {
       "type": "string",
-      "description": "Reference to the actual disclosure text the declaring authority approved. The schema does not generate disclosure text; it points to text the declaring authority signed off on."
+      "description": "Optional. Reference to the actual disclosure text the declaring authority approved. The schema does not generate disclosure text; it points to text the declaring authority signed off on."
     },
     "attached_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When the disclosure block attached to the Charter or decision record (ISO 8601 UTC)."
+      "description": "Optional. When the disclosure block attached to the Charter or decision record (ISO 8601 UTC)."
     },
     "last_reviewed_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When the declaring authority last reviewed and reaffirmed the disclosure. Drives Privacy Counsel re-review cadence per Section 4."
+      "description": "When the declaring authority last reviewed and reaffirmed the disclosure. One way to show the block was reviewed within the Charter's cadence (Standard §7.4.1)."
     },
     "disclosure_provenance": {
       "type": "object",

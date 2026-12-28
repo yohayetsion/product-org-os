@@ -18,7 +18,7 @@ OPS=frozenset({"audit","context-harvest","pbaw","plan"})
 MARKER=".pbaw-managed.json"; GEN="setup-skills.py"; JOURNAL=".setup-skills-journal.json"
 RUNTIME_DIRS=("agents","skills","knowledge","rules","tools","harness")
 CLASS_ROOT={"agent":"agents","capability":"skills","team-route":"skills","knowledge":"knowledge","rule":"rules","tool":"tools"}
-RUNTIME_MANIFEST="runtime-manifest.json"; LEDGER="install-manifest.json"; RECEIPT="sync-receipt.json"
+LOCAL="pbaw-local"; RUNTIME_MANIFEST="runtime-manifest.json"; LEDGER="install-manifest.json"; RECEIPT="sync-receipt.json"
 HOSTS=(".claude/skills",".agents/skills",".claude/rules",".claude/rules-reference")
 LEGACY_SCHEMA="pbaw-legacy-managed/v1"; LEDGER_SCHEMA=3
 
@@ -63,6 +63,10 @@ def _hash(path,skip_marker=False,skip=()):
         d.update(p.relative_to(path).as_posix().encode()); d.update(bytes([0]))
         d.update(hashlib.sha256(p.read_bytes()).digest())
     return d.hexdigest()
+def _files(root): return {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} if root.is_dir() else set()
+def _names(p,base):  # fix 6: a removed folder is named file by file, a removed file by itself
+    rel=Path(os.path.relpath(p,base)).as_posix()
+    return [rel+"/"+f for f in sorted(_files(p))] if p.is_dir() else [rel]
 def _sha(data): return hashlib.sha256(data).hexdigest()
 def _jb(v): return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+"\n").encode()
 def _write(path,data):
@@ -245,7 +249,8 @@ def recover_incomplete_transaction(c):
     c.journal.unlink(missing_ok=True)
 
 def _snapshot(c,unmanaged):
-    snap={"hosts":{},"pbaw_tree_sha256":_hash(c.pbaw,skip=(RECEIPT,)),"context_tree_sha256":_hash(c.p("context"))}
+    snap={"hosts":{},"pbaw_tree_sha256":_hash(c.pbaw,skip=(RECEIPT,)),"context_tree_sha256":_hash(c.p("context")),
+          "pbaw_local_tree_sha256":_hash(c.p(LOCAL))}  # row 9: the workspace's own pbaw-local/, beside context/
     for key in HOSTS:
         root=c.host(key); items=sorted(x.name for x in root.iterdir()) if root.is_dir() else []
         snap["hosts"][key]={"tree_sha256":_hash(root),"listing":items,
@@ -312,11 +317,13 @@ def sync_workspace(c,*,fail_at=None,preview=False,backup_to=None):
         plan=[]
         def want(kind,target,source,existed=None):
             plan.append({"kind":kind,"target":target,"source":source,"existed":target.exists() if existed is None else existed})
+        listed=set(old.get("runtime_files",{})); removed=[]; removed_unlisted=[]  # fix 6 (plan B M53): name every file an upgrade removes
         for key in (".claude/skills",".agents/skills"):
             managed,legacy_dirs,_=dirs[key]; root=c.host(key)
             for op in sorted(OPS):
                 target=root/op
                 if _hash(target)!=_hash(hosts[(key,op)]): want("operator",target,hosts[(key,op)])
+                removed+=["%s/%s/%s"%(key,op,rel) for rel in sorted(_files(target)-_files(hosts[(key,op)]))]  # the swap drops these (round 2, QB-1)
             for n,p in sorted(managed.items()):
                 if n not in OPS: want("stale",p,None)
             for p in legacy_dirs:
@@ -327,6 +334,8 @@ def sync_workspace(c,*,fail_at=None,preview=False,backup_to=None):
             if staged.exists():
                 if _hash(target)!=_hash(staged): want("runtime",target,staged)
             elif target.exists(): want("runtime-remove",target,None)
+            for rel in sorted(_files(target)-_files(staged)):
+                (removed if root+"/"+rel in listed else removed_unlisted).append(".pbaw/"+root+"/"+rel)
         for key,product in rule_sets.items():
             root=c.host(key); managed_files,legacy_files,_=files[key]; sdir=stage/"files"/key.replace("/","_")
             for name in sorted(product):
@@ -345,7 +354,7 @@ def sync_workspace(c,*,fail_at=None,preview=False,backup_to=None):
         backup_map=None
         if backup_root is not None:
             backup_map={}
-            for key in HOSTS:
+            for key in HOSTS+(".pbaw",):  # fix 2 (plan 1.3): .pbaw is backed up with the host roots
                 root=c.host(key)
                 if root.exists():
                     dst=backup_root/key.replace("/","_"); shutil.copytree(root,dst,symlinks=True)
@@ -373,14 +382,17 @@ def sync_workspace(c,*,fail_at=None,preview=False,backup_to=None):
                 os.replace(tmp,target); _fault(fail_at,"manifest-replace"); op["applied"]=True
                 _write(c.journal,_jb({"schema_version":1,"state":"incomplete","operations":operations}))
                 report["updated" if o["existed"] else "copied"]+=1; continue
+            gone=[] if source is not None or kind=="runtime-remove" else _names(target,c.base_dir)  # read before the move (round 2, QB-2)
             apply(prepare(target,source,kind),source)
             if kind=="legacy": _fault(fail_at,"legacy-remove")
-            if source is None: report["deleted"]+=1
+            if source is None: removed+=gone  # a runtime root's files are already listed one by one
             else: report["updated" if o["existed"] else "copied"]+=1
+        report["removed"]=sorted(removed); report["removed_unlisted"]=removed_unlisted
+        report["deleted"]=len(removed)+len(removed_unlisted)
         c.journal.unlink(missing_ok=True)
         # ---- the persisted receipt (outside the journal: evidence, not state) ----
         post=_snapshot(c,unmanaged)
-        preserved=all(pre["hosts"][k]["unmanaged"]==post["hosts"][k]["unmanaged"] for k in HOSTS) and pre["context_tree_sha256"]==post["context_tree_sha256"]
+        preserved=all(pre["hosts"][k]["unmanaged"]==post["hosts"][k]["unmanaged"] for k in HOSTS) and pre["context_tree_sha256"]==post["context_tree_sha256"] and pre["pbaw_local_tree_sha256"]==post["pbaw_local_tree_sha256"]
         receipt={"schema":"pbaw-sync-receipt/v1","generator":GEN,"completed_at":datetime.now().isoformat(),
                  "project_root":str(c.base_dir),"source":{"root":str(c.source),"runtime_manifest_sha256":s["manifest_sha256"]},
                  "installed_manifest_sha256":_sha(mb_runtime),"ledger_content_hash":gh,"target_map_sha256":core["target_map_sha256"],
@@ -392,7 +404,7 @@ def sync_workspace(c,*,fail_at=None,preview=False,backup_to=None):
                  "pre":pre,"post":{**post,"pbaw_map":target_map},"unmanaged_and_context_preserved":preserved,
                  "backup":backup_map,"operations":[{"kind":o["kind"],"target":str(o["target"]),"existed":o["existed"]} for o in plan],"report":report}
         _write(c.receipt,_jb(receipt))
-        if not preserved: raise RuntimeError("unmanaged or context bytes changed during sync; see "+str(c.receipt))
+        if not preserved: raise RuntimeError("unmanaged, context or pbaw-local bytes changed during sync; see "+str(c.receipt))
         return report
     except Exception:
         if c.journal.exists(): recover_incomplete_transaction(c)
@@ -441,12 +453,12 @@ def uninstall_workspace(c,*,fail_at=None):
         c.journal.unlink(missing_ok=True)
         if c.pbaw.is_dir() and not any(c.pbaw.iterdir()): c.pbaw.rmdir()
         post=_snapshot(c,unmanaged)
-        preserved=all(pre["hosts"][k]["unmanaged"]==post["hosts"][k]["unmanaged"] for k in HOSTS) and pre["context_tree_sha256"]==post["context_tree_sha256"]
+        preserved=all(pre["hosts"][k]["unmanaged"]==post["hosts"][k]["unmanaged"] for k in HOSTS) and pre["context_tree_sha256"]==post["context_tree_sha256"] and pre["pbaw_local_tree_sha256"]==post["pbaw_local_tree_sha256"]
         receipt={"schema":"pbaw-uninstall-receipt/v1","generator":GEN,"completed_at":datetime.now().isoformat(),"project_root":str(c.base_dir),
                  "removed":[{"kind":k,"target":str(t)} for k,t in plan],"frozen_unmanaged":{k:sorted(unmanaged.get(k,{})) for k in HOSTS},
                  "pre":pre,"post":post,"unmanaged_and_context_preserved":preserved,"report":report}
         _write(c.p(".pbaw-uninstall-receipt.json"),_jb(receipt))
-        if not preserved: raise RuntimeError("unmanaged or context bytes changed during uninstall")
+        if not preserved: raise RuntimeError("unmanaged, context or pbaw-local bytes changed during uninstall")
         return report
     except Exception:
         if c.journal.exists(): recover_incomplete_transaction(c)
@@ -476,8 +488,8 @@ def _argument_parser():
     parser=argparse.ArgumentParser(description="Transactional PBAW installer (project a v6 flat source onto one project root)")
     parser.add_argument("--check",action="store_true",help="validate the source and the installed manifest without writing")
     parser.add_argument("--preview",action="store_true",help="stage, print the operation list, roll back; writes nothing live")
-    parser.add_argument("--backup-to",metavar="DIR",help="durable copy of both host roots and the rules folders into an ABSENT directory before the sync")
-    parser.add_argument("--source",metavar="DIR",help="the flat source root (default: the project root)")
+    parser.add_argument("--backup-to",metavar="DIR",help="durable copy of both host roots, the rules folders and .pbaw into an ABSENT directory before the sync")
+    parser.add_argument("--source",metavar="DIR",help="the flat source root (default: <project>/source)")
     parser.add_argument("--project-root",metavar="DIR",help="the project root (default: this file's directory)")
     parser.add_argument("--legacy-managed",metavar="JSON",help="declared legacy-managed directories/files to shrink once (never inferred)")
     parser.add_argument("action",nargs="?",choices=("sync","uninstall"),help="explicitly run the sync, or remove exactly what this tool manages")
@@ -494,7 +506,20 @@ def main(argv=None):
     legacy=load_legacy_managed(args.legacy_managed) if args.legacy_managed else None
     c=WorkspaceConfig(base,default_allowlist(source),source=source,legacy_managed=legacy)
     if args.check:
-        installed=build_runtime_manifest(c)
+        s=_sources(c); installed=s["installed"]; problems=[]  # fix 4 (plan 1.3): the install is checked too
+        try: current=json.loads(c.runtime_manifest.read_text(encoding="utf-8")) if c.runtime_manifest.is_file() else None
+        except ValueError: current=False
+        if current is None: problems.append("installed runtime manifest is absent: "+str(c.runtime_manifest))
+        elif current!=installed: problems.append("installed runtime manifest differs from the source projection")
+        try: ledger=json.loads(c.manifest.read_text(encoding="utf-8")) if c.manifest.is_file() else None
+        except ValueError: ledger={}
+        if ledger is None: problems.append("install ledger is absent: "+str(c.manifest))
+        elif ledger.get("source_manifest_sha256")!=s["manifest_sha256"]:
+            problems.append("install ledger names source manifest %s, not %s"%(ledger.get("source_manifest_sha256"),s["manifest_sha256"]))
+        if problems:
+            print("Check: FAILED"); print("Source:",c.source); print("Target:",c.pbaw)
+            for p in problems: print("  "+p)
+            return 1
         print("Check: OK"); print("Source:",c.source); print("Target:",c.claude_skills)
         print("Entries:",len(installed["entries"]),"Overlays:",len(installed["overlays"])); return 0
     if args.preview:
@@ -507,5 +532,8 @@ def main(argv=None):
         r=uninstall_workspace(c); print("Deleted:",r["deleted"]); print("Receipt:",c.p(".pbaw-uninstall-receipt.json")); return 0
     print("setup-skills.py - transactional PBAW sync"); print("Source:",c.source); print("Target:",c.claude_skills)
     r=sync_workspace(c,backup_to=args.backup_to)
-    print("Copied:",r["copied"],"Updated:",r["updated"],"Deleted:",r["deleted"]); print("Manifest:",c.manifest); print("Receipt:",c.receipt); return 0
+    print("Copied:",r["copied"],"Updated:",r["updated"],"Deleted:",r["deleted"])
+    for name in r["removed"]: print("  Removed:",name)
+    for name in r["removed_unlisted"]: print("  Removed (not in the install ledger):",name)
+    print("Manifest:",c.manifest); print("Receipt:",c.receipt); return 0
 if __name__=="__main__": sys.exit(main())

@@ -1,6 +1,6 @@
 # Operating Product Org OS
 
-This repository is Product Org OS 6.2.0: a public product organization for coding agents. It includes 11 product roles, their methods and controls, the knowledge packs they load, operating rules, and four governed workflows; the measured contents are in `COMPONENT-MANIFEST.md`.
+This repository is Product Org OS 6.3.0: a public product organization for coding agents. It includes 11 product roles, their methods and controls, the knowledge packs they load, operating rules, and four governed workflows; the measured contents are in `COMPONENT-MANIFEST.md`.
 
 Product Org OS is the open-source edition of the licensed ProductBeacon AI Agentic Workforce. It includes the PBAW harness and product team. Here, PBAW means the process for selecting a Product Org OS role, loading its instructions, knowledge, and relevant context, running the task, and reporting the evidence. Explain the method in ordinary language before using the acronym with a first-time user.
 
@@ -36,7 +36,7 @@ For a first-time user, verify and explain:
 | Repeatable methods | The skills under `.pbaw/skills/`, listed in `COMPONENT-MANIFEST.md` |
 | Professional reference | The knowledge packs under `.pbaw/knowledge/`; every declared public-role dependency is included |
 | Governed operation | `plan`, `pbaw`, `audit`, and `context-harvest` |
-| Local memory | Empty user-owned context scaffold until the user creates or accepts records |
+| Local memory | Empty and user-owned at install. It fills as you work: agents save feedback notes, document references, assumptions, learnings and draft decisions on their own and tell you. A decision counts as accepted only when you accept it |
 
 Describe capabilities before internal names. State that direct visibility varies by host. Do not present repository counts as a claim that every directory becomes a direct slash command.
 

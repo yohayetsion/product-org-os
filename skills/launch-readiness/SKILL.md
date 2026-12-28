@@ -105,6 +105,8 @@ Assess **Launch Readiness** for a product or feature.
 | Infrastructure ready | 🟢/🟡/🔴 | [Notes] |
 | Monitoring in place | 🟢/🟡/🔴 | [Notes] |
 | Rollback plan ready | 🟢/🟡/🔴 | [Notes] |
+| AI agents only: the system records what each agent did (trace), checks its work against set success criteria, tracks the pass rate, and alerts when failed tasks, tasks waiting for approval, or tasks handed to a person go above a set level. A person reading the output is not this check on its own | 🟢/🟡/🔴 | [Notes] |
+| AI agents only: each agent runs under its own identity (not a person's account or a shared key), with permissions set per tool, including which tool actions need a person's approval | 🟢/🟡/🔴 | [Notes] |
 
 ## QA Readiness
 

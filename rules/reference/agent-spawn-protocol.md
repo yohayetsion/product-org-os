@@ -34,3 +34,26 @@ How ROI is produced and shown instead:
 - **Aggregation and presentation are the dashboard's and the weekly email's job**, never the agent's or the synthesizer's. Coverage (priced spawns / receipts) is stated wherever hours are shown.
 - **Hours only.** There is no dollar value figure, no rate table, and no $/hr anywhere in the value chain.
 - **Sensitive framing** on any displayed hours follows `.claude/rules/roi-display.md` → Sensitive Skill ROI Framing ("drafting and triage", never "review") — that control is unchanged and binds the dashboard, the weekly email, and any user-facing surface.
+
+---
+
+<!-- from agent-spawn-protocol · REFERENCE-MOVE · B22 option B, release B (J1 ask 12): What Gets Logged -->
+
+### What Gets Logged
+
+- **ROI**: computed by the telemetry pipeline from the affirmed activity table (per §3) — receipts append to `context/roi/audit-receipts.jsonl`; agents emit no ROI section (legacy context ROI entries are history)
+- **Interaction**: Appended to `context/interactions/YYYY/YYYY-MM-DD.md`
+- **Session summary**: Updated in `context/interactions/current-session.md`
+- **Documents**: Detected file paths (incl. `[Outputs]` MD + presentation) appended to `context/documents/registry.md`
+- **DR events**: Drafted/updated DRs from Phase 1.5 appended to `context/decisions/index.md`
+- **Context records**: Created/updated `A-`/`L-`/`FB-`/`SB-`/`DOC-` ids from the `[Outputs]`/`[Context Records]` sections (os-tracker prefers the structured sections over the blind scrape)
+- **Context injected** (PLANNED — not yet implemented in `os-tracker.py`): the `[Context Injected]` section's searched term-sets, fed ids, and load-bearing ids *should* be logged alongside the interaction so "was relevant context actually found and used by this spawn" is auditable per spawn. Until os-tracker parses `[Context Injected]` (it currently scrapes only `[Outputs]`/`[Context Records]`), this section is model-emitted telemetry only — present in the response, not yet machine-logged.
+
+
+---
+
+<!-- from agent-spawn-protocol · REFERENCE-MOVE · B22 option B, release B (J1 ask 12): Vision to Value Operating Principle -->
+
+## Vision to Value Operating Principle
+
+> "Agents without identity are just text generators. Identity creates accountability, trust, and the feeling of working with a real product organization. The Audit Block is how identity makes itself auditable."

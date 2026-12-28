@@ -1,20 +1,20 @@
 openapi: 3.1.0
 info:
-  title: Vision to Value Standard Conformance Reporter API
-  version: 1.1.0
+  title: Decision Provenance Standard Conformance Reporter API
+  version: 1.2.0
   description: |
-    POST /v2v/conformance/charter-escalation — single-write endpoint by which a
+    POST /dps/conformance/charter-escalation — single-write endpoint by which a
     deployer-side Conformance Reporter emits a Charter-level escalation event into
-    the Vision to Value Standard's escalation surface. The endpoint records process;
+    the Decision Provenance Standard's escalation surface. The endpoint records process;
     it does not certify a Charter as compliant or grade conformance level.
   contact:
-    name: Product Org OS
-    url: https://yohayetsion.github.io/product-org-os
+    name: Decision Provenance Standard
+    url: https://decisionprovenancestandard.org
 servers:
   - url: https://reporter.example.com
     description: Deployer-hosted reporter (URL configured per deployment)
 paths:
-  /v2v/conformance/charter-escalation:
+  /dps/conformance/charter-escalation:
     post:
       summary: Emit a Charter-level escalation event
       operationId: postCharterEscalation
@@ -124,6 +124,7 @@ components:
             - every_record_carries_mode_declaration
             - every_mode_2_record_has_disclosure_block
             - every_mode_1_edge_case_record_has_disclosure_block
+            - every_mode_2_record_carries_disclosure_pointer
             - disclosure_block_required_fields_populated
             - no_silent_mode_drift_in_sample
             - re_decision_triggers_firing_on_schedule

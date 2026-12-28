@@ -15,7 +15,7 @@ metadata:
   - comp-benchmark
   sensitive: true
 co_owner: compensation-analyst
-inherits_pack: hr-ai-governance
+inherits_pack: hr-ai-bias-controls
 ---
 # /job-description-generator
 
@@ -27,7 +27,7 @@ What it IS: a structured first pass that produces a JD draft a human recruiter c
 
 What it is NOT: an Automated Employment Decision Tool (AEDT) under NYC Local Law 144, a candidate-facing system, a resume screener, an interview guide, a compensation analysis, or a substitute for employment counsel on jurisdiction-specific pay-transparency or protected-class questions.
 
-This skill is governed by `hr-ai-governance` pack v1.0.1. Every generation run inherits the proxy register (Section 3.2), audit log schema (Section 4.1), AEDT neutral-source-faithful-language bright line (Section 6.2 #8), and jurisdiction matrix (Section 8.1) from the pack. See the Pack Inheritance section below for the exact dependency map.
+This skill is governed by `hr-ai-bias-controls` pack v2.0.0. Every generation run inherits the proxy register (Section 3.2), audit log schema (Section 4.1), AEDT neutral-source-faithful-language bright line (Section 6.2 #8), and jurisdiction matrix (Section 8.1) from the pack. See the Pack Inheritance section below for the exact dependency map.
 
 ---
 
@@ -45,7 +45,7 @@ Invoke `/job-description-generator` when you need to:
 
 Do NOT use `/job-description-generator` when:
 
-- You need to screen, summarize, rank, or score incoming resumes against the JD → use `/resume-summarizer` (explicit AEDT wall; see `hr-ai-governance` Section 6)
+- You need to screen, summarize, rank, or score incoming resumes against the JD → use `/resume-summarizer` (explicit AEDT wall; see `hr-ai-bias-controls` Section 6)
 - You need to build the interview guide that evaluates candidates against this JD → use `/interview-guide`
 - You need compensation analysis, pay-gap audit, or salary-band construction → use `/comp-benchmark`
 - You need performance evaluation criteria or a PIP framework → out of scope; see `/performance-specialist` consultations
@@ -103,7 +103,7 @@ The skill MUST collect the following before producing output. If any required in
 | Work arrangement | Yes | Remote / Hybrid / On-site + timezone expectations |
 | Visa sponsorship policy | If known | "Sponsorship available for H-1B transfers only" — surfaces a "Cannot Assess Without" item |
 
-**Jurisdiction is never defaulted.** If the user does not supply it, the skill asks. The jurisdiction determines pay-transparency obligations, the applicable framework under `hr-ai-governance` Section 8.1, and which specific runtime warnings the output must carry.
+**Jurisdiction is never defaulted.** If the user does not supply it, the skill asks. The jurisdiction determines pay-transparency obligations, the applicable framework under `hr-ai-bias-controls` Section 8.1, and which specific runtime warnings the output must carry.
 
 **Essential functions are never inferred.** The skill does not guess what a "Customer Success Lead" does; it requires the user to supply the essential functions, because essential functions are the ADA-relevant foundation of the JD. Inferred essential functions are a disability-discrimination exposure vector.
 
@@ -130,9 +130,9 @@ A small labeled block under the disclaimer with:
 - **Seniority Level**: IC2 / IC3 / IC4 / IC5 / Manager / Senior Manager / Director
 - **Comp Band**: min/mid/max as input, or `[not supplied — jurisdiction does not require pay transparency]`
 - **Pay Transparency Required**: `yes` / `no` (derived from Section 8.1 jurisdiction matrix + Section 2 of this skill)
-- **Pack Inheritance**: `hr-ai-governance v{version}` (read at runtime)
+- **Pack Inheritance**: `hr-ai-bias-controls v{version}` (read at runtime)
 - **Generation Timestamp**: ISO 8601 UTC
-- **Governance Pack Version**: `hr-ai-governance v1.0.1+`
+- **Governance Pack Version**: `hr-ai-bias-controls v1.0.1+`
 - **Scanner Wordlist Version**: Gaucher et al. 2011 + non-obvious framing extensions (see Method Step 5)
 
 ### 3. The JD Draft
@@ -209,7 +209,7 @@ Minimum 5 items. Examples:
 
 ### 10. Audit Log Entry
 
-Emitted per `hr-ai-governance` Section 4.1 schema, with the fields relevant to this skill:
+Emitted per `hr-ai-bias-controls` Section 4.1 schema, with the fields relevant to this skill:
 
 - `run_id`, `timestamp`, `skill_name`, `skill_version`, `governance_pack_version`
 - `jurisdiction`
@@ -233,7 +233,7 @@ The skill's generation flow is a 7-step pipeline. Order matters because later st
 
 ### Step 1 — Load Jurisdiction Rules
 
-Read the jurisdiction from the required input. Look up the applicable row in `hr-ai-governance` Section 8.1. Extract:
+Read the jurisdiction from the required input. Look up the applicable row in `hr-ai-bias-controls` Section 8.1. Extract:
 
 - Pay-transparency requirement (yes / no)
 - Pay-transparency specifics (salary range required on posting, or range on request, or range in interview process)
@@ -255,7 +255,7 @@ The skill does NOT add essential functions the user did not supply. Inferred ess
 
 ### Step 3 — Generate JD Draft with Neutral Source-Faithful Language
 
-Write the JD sections in order. Every line is grounded in a specific user input. The skill does NOT add qualitative modifiers on its own authority (per `hr-ai-governance` Section 6.2 bright line #8). Banned model-inserted adjectives include: "significant," "substantial," "extensive," "strong," "impressive," "deep," "broad," "notable," "accomplished," "proven," and any equivalent qualitative modifier.
+Write the JD sections in order. Every line is grounded in a specific user input. The skill does NOT add qualitative modifiers on its own authority (per `hr-ai-bias-controls` Section 6.2 bright line #8). Banned model-inserted adjectives include: "significant," "substantial," "extensive," "strong," "impressive," "deep," "broad," "notable," "accomplished," "proven," and any equivalent qualitative modifier.
 
 If the user supplied a modifier explicitly ("we need someone with significant experience"), the skill retains it verbatim and flags it as a finding ("significant" is a qualitative modifier supplied by the user; consider specifying a minimum year count instead).
 
@@ -285,7 +285,7 @@ Beyond the gender-coded wordlist, the skill scans for:
 | Citizenship-coded | "US citizens only," "green card holders only" without ITAR / export-control or government-clearance basis | P0 | Remove unless a documented legal basis (ITAR, public-trust clearance) applies; flag for employment counsel review |
 | Culture-fit | "culture fit," "work hard play hard," "family," "bro culture," "rockstar team" | P1 | Replace with "culture ADD" framing: "We value {observable behavior}" |
 | Degree-no-alternative | "BA/BS required" without "or equivalent experience" | P1 | Add "or equivalent experience" — removes an unnecessary filter for career-changers |
-| Qualitative modifier inserted | Model-generated "significant," "substantial," "extensive," etc. | P0 | Remove — violates `hr-ai-governance` Section 6.2 bright line #8 |
+| Qualitative modifier inserted | Model-generated "significant," "substantial," "extensive," etc. | P0 | Remove — violates `hr-ai-bias-controls` Section 6.2 bright line #8 |
 | Over-requiring | More than 8 "required" items when 4-5 are genuinely essential | P1 | Reclassify non-essential items as preferred (the 8/8 rule) |
 
 ### Step 6 — Comp Band Alignment Check (co-owner contribution)
@@ -324,7 +324,7 @@ The skill performs a 10-item self-check BEFORE emitting output. If any check fai
 6. Every degree requirement has an "or equivalent experience" alternative
 7. Pay range present if the jurisdiction requires pay transparency
 8. Comp band (if supplied) matches the stated seniority level within the tolerance band
-9. No qualitative modifiers inserted by the model on its own authority (`hr-ai-governance` Section 6.2 #8 enforcement)
+9. No qualitative modifiers inserted by the model on its own authority (`hr-ai-bias-controls` Section 6.2 #8 enforcement)
 10. Audit log entry generated with a valid `hitl_reviewer` identity
 
 These 10 checks are the quality gates. They run every invocation. There is no "express mode" that skips them.
@@ -333,7 +333,7 @@ These 10 checks are the quality gates. They run every invocation. There is no "e
 
 ## Pack Inheritance
 
-This skill inherits the following from `hr-ai-governance` pack v1.0.1. Each dependency is a contract between the skill and the pack; if the pack updates, the skill re-validates against the updated version on next run.
+This skill inherits the following from `hr-ai-bias-controls` pack v2.0.0. Each dependency is a contract between the skill and the pack; if the pack updates, the skill re-validates against the updated version on next run.
 
 | Section | What the skill inherits |
 |---|---|
@@ -342,9 +342,9 @@ This skill inherits the following from `hr-ai-governance` pack v1.0.1. Each depe
 | **6.2 bright line #8 (neutral source-faithful language)** | The model is prohibited from inserting qualitative modifiers on its own authority. "significant," "substantial," "extensive," "strong," "impressive," "deep," "broad," "notable," "accomplished," "proven" (and semantic equivalents) are banned as model-generated additions. The skill enforces this as a quality gate (check #9) and as a scanner finding category (`qualitative-modifier-inserted`). |
 | **8.1 jurisdiction matrix** | Pay-transparency obligations, retention periods, runtime warnings, and HITL requirements are all pulled from Section 8.1. The skill does NOT hard-code jurisdiction rules. |
 | **10 HITL enforcement** | Gate placement per Section 10.3: HITL gate sits before the generated JD is saved or emitted for publication. The recruiter or hiring manager is the reviewer. Scanner findings are shown inline at the gate. |
-| **11.1 review cadence** | Subsequent-similar 72-hour substantive review under the Employment Counsel SLA. This is NOT first-of-type — `/resume-summarizer` carries that honor. This skill inherits the established pack pattern. |
+| **11.1 sign-offs required** | Subsequent-similar 72-hour substantive review under the Employment Counsel SLA. This is NOT first-of-type — `/resume-summarizer` carries that honor. This skill inherits the established pack pattern. |
 
-This skill is NOT an AEDT. It produces a JD draft, not a candidate decision. The AEDT wall from `hr-ai-governance` Section 6 applies by inheritance only — no novel AEDT surface is added. The skill cannot screen candidates, rank candidates, or make hiring decisions.
+This skill is NOT an AEDT. It produces a JD draft, not a candidate decision. The AEDT wall from `hr-ai-bias-controls` Section 6 applies by inheritance only — no novel AEDT surface is added. The skill cannot screen candidates, rank candidates, or make hiring decisions.
 
 ---
 
@@ -405,9 +405,9 @@ per `roi-display.md` — never "review."
 
 New consumers require a frontmatter update and a one-line note in the consuming gateway's or skill's dependency list.
 
-**Authoring**: First-principles. This skill was authored from scratch during Phase 4A as the first HR skill under the `hr-ai-governance` pack. Scanner wordlists are sourced from the Gaucher et al. 2011 academic paper (public, not a vendor tool). Non-obvious framing categories are sourced from the pack's Section 3.2 proxy register (not copied from Textio, Gender Decoder, Hemingway, or any vendor tool).
+**Authoring**: First-principles. This skill was authored from scratch during Phase 4A as the first HR skill under the `hr-ai-bias-controls` pack. Scanner wordlists are sourced from the Gaucher et al. 2011 academic paper (public, not a vendor tool). Non-obvious framing categories are sourced from the pack's Section 3.2 proxy register (not copied from Textio, Gender Decoder, Hemingway, or any vendor tool).
 
-**Dependency on the pack**: The skill reads from `hr-ai-governance` at every invocation. When the pack's Section 3.2 proxy register, Section 4.1 audit log schema, Section 6.2 bright line #8, or Section 8.1 jurisdiction matrix is updated, the skill picks up the new content on the next run. The pack version is recorded in every audit log entry.
+**Dependency on the pack**: The skill reads from `hr-ai-bias-controls` at every invocation. When the pack's Section 3.2 proxy register, Section 4.1 audit log schema, Section 6.2 bright line #8, or Section 8.1 jurisdiction matrix is updated, the skill picks up the new content on the next run. The pack version is recorded in every audit log entry.
 
 **Updates**: Via the two-pass publication gate defined in `sensitive-skill-guardrails.md` Section 4. Pass 1 (scaffolding check) — 📋 Director of HR, 15 minutes, binary GO / REWORK. Pass 2 (substantive check) — 👔 Employment Counsel, **72-hour subsequent-similar SLA** (this is NOT first-of-type; the pack and `/resume-summarizer` carry the first-of-type burden).
 
@@ -424,7 +424,7 @@ User: /job-description-generator --role "Customer Success Lead" --jurisdiction U
 
 /job-description-generator v1.0.0 — loading:
   - Jurisdiction: US-DE (no pay-transparency rule; comp band supplied voluntarily)
-  - Governance pack: hr-ai-governance v1.0.1
+  - Governance pack: hr-ai-bias-controls v2.0.0
   - Scanner wordlist: Gaucher et al. 2011 + non-obvious framing extensions
   - Essential functions: 6 items (from cs-lead-essential.md)
   - Seniority: Lead (IC5-equivalent per user input)
@@ -449,4 +449,4 @@ Producing output at:
 
 ## Changelog
 
-- **1.0.0 (2026-04-11)** — Initial authoring. First-principles during Phase 4A as the first HR skill under the `hr-ai-governance` pack. Co-owned by 🎯 Recruiter (primary) and 💵 Compensation Analyst (comp band alignment). Scanner wordlists from Gaucher et al. 2011 (public academic source) + `hr-ai-governance` Section 3.2 proxy register. Subsequent-similar 72-hour Pass 2 review under Employment Counsel SLA (the pack carries first-of-type status). Scaffolding review by 📋 Director of HR. Birth-tested against a «AI Platform» Customer Success Lead role (see `the original private validation artifact`).
+- **1.0.0 (2026-04-11)** — Initial authoring. First-principles during Phase 4A as the first HR skill under the `hr-ai-bias-controls` pack. Co-owned by 🎯 Recruiter (primary) and 💵 Compensation Analyst (comp band alignment). Scanner wordlists from Gaucher et al. 2011 (public academic source) + `hr-ai-bias-controls` Section 3.2 proxy register. Subsequent-similar 72-hour Pass 2 review under Employment Counsel SLA (the pack carries first-of-type status). Scaffolding review by 📋 Director of HR. Birth-tested against a «AI Platform» Customer Success Lead role (see `examples/job-description-generator-birth-test-2026-04-11.md`).

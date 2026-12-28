@@ -272,9 +272,7 @@ Every new skill must be birth-tested against a real or synthetic portfolio befor
 - Cold-start variant («AI Platform» will have many <90-day customers in year 1)
 - Recalibration plan scheduled for Q3 2026
 
-The birth test output lives at: `the original private validation artifact`
-
-See the birth test file for the full segment weight matrix, the cold-start variant instantiation, the calibration confidence gaps, and the specific Q3 2026 recalibration triggers.
+The birth test output is not included in this package.
 
 ---
 

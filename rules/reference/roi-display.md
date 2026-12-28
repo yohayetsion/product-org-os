@@ -19,3 +19,11 @@ A sensitive skill produces a structured first-pass extraction of 25 resumes for 
 - **Acceptable ROI line**: "~4 hrs saved producing structured first-pass extraction input for recruiter review in 90s" — explicit about the input-to-review framing.
 
 Both acceptable forms preserve the principle that the recruiter still owns review and that review time is unchanged and required.
+
+---
+
+<!-- from roi-display · REFERENCE-MOVE · B22 option B, release B (J1 ask 12): Operating Principle -->
+
+## Operating Principle
+
+> "The workforce reports nothing about its own value. Hours are computed from the affirmed activity table and shown where aggregation belongs — the dashboard and the weekly email."

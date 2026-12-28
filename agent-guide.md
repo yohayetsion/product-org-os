@@ -164,7 +164,7 @@ Read the selected skill's `SKILL.md` completely before following it. If the envi
 
 ## Knowledge packs
 
-Version 6.2.0 ships the Product Org OS knowledge packs listed in `COMPONENT-MANIFEST.md`. They cover the core methodology and the specialist subjects named by public product roles, including:
+Version 6.3.0 ships the Product Org OS knowledge packs listed in `COMPONENT-MANIFEST.md`. They cover the core methodology and the specialist subjects named by public product roles, including:
 
 - prioritization, discovery, metrics, pricing, and stakeholder management;
 - user and market research;

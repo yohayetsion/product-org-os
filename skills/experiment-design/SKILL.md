@@ -258,7 +258,7 @@ Include the discovery maturity score in the experiment design output (see Output
 ## Analysis Plan
 
 - Method: [How results will be analyzed]
-- Reviewer: [Who reviews besides the owner]
+- Reviewer: [Who reviews besides the operator]
 - Next steps per outcome:
   - Validated -> [action]
   - Invalidated -> [action]

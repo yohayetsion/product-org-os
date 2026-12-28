@@ -69,7 +69,7 @@ If a concept is in three or more textbooks under the same name with no proprieta
 
 ## Edge Case — Anthropic Vertical Plugins
 
-Per the maintainer's 2026-05-18 stance (D5): **absorb plugin structure + attribute in technical docs; no marketing surface**.
+Per the 2026-05-18 stance (D5): **absorb plugin structure + attribute in technical docs; no marketing surface**.
 
 - **Where we adapt structure from an Anthropic plugin into a V2V knowledge pack**: attribute in the pack body (the technical doc) using the required format above.
 - **Where V2V markets itself externally**: do NOT name Anthropic plugins. The V2V positioning is its own narrative; we don't lean on plugin co-mention for marketing leverage.
@@ -79,44 +79,8 @@ Per the maintainer's 2026-05-18 stance (D5): **absorb plugin structure + attribu
 
 ## Example Attribution Block
 
-For `hr-ai-governance.md` (HR knowledge pack absorbing Anthropic HR Plugin structure):
-
-```
-**Adapted from**: Anthropic HR Plugin (released 2026-02-24, claude.com/plugins/human-resources)
-**Source licence**: per Anthropic plugin terms (no formal OSS license; publicly documented patterns)
-**V2V refinements**:
-- Added per-pack `## Findings` + `## Reviewer Checklist` + `## Cannot Assess Without` scaffolding per `sensitive-skill-guardrails.md`
-- Added FCRA structural treatment per `sensitive-skill-guardrails.md` §1.4 (Eightfold AI class action 2026-01-20)
-- Added EU AI Act high-risk HR coverage (Article 6 + Annex III)
-- Added NYC AEDT + Texas TRAIGA jurisdiction-specific obligations
-- Added ISO 42001 HR module reference
-```
-
-For a pack absorbing multiple sources (e.g., `agentic-security.md`):
-
-```
-**Adapted from**:
-  - MITRE ATLAS v5.4 (atlas.mitre.org)
-  - OWASP LLM Top 10 v2.0 (genai.owasp.org/llm-top-10/)
-  - NIST CAISI (nist.gov/ai-safety-institute)
-**Source licence**: MITRE ATLAS (CC-BY 4.0), OWASP (CC-BY-SA 4.0), NIST (public domain)
-**V2V refinements**:
-- Cross-mapped ATLAS tactics to V2V architecture review gates
-- Integrated with `/ai-control-audit` skill invocation
-- Added agentic-specific failure modes from CSA Agentic Trust Framework
-```
-
-For a pack written as original V2V prose that describes a public method:
-
-```
-**Sources consulted**: Simon Wardley, Wardley Mapping (published work under CC BY-SA 4.0)
-**Source licence**: CC BY-SA 4.0 applies to Simon Wardley's published work
-**Our determination**: describes-public-method
-**V2V refinements**: Original V2V decision workflow, application guidance, and output structure
-```
-
----
+> Moved word for word to the companion `rules-reference/source-attribution.md` (imposes nothing, relaxes nothing).
 
 ## Operating Principle
 
-> "Absorption with attribution is intellectual honesty. The V2V program is published under CC-BY 4.0 to inherit and contribute to the same commons we draw from."
+> Moved word for word to the companion `rules-reference/source-attribution.md` (imposes nothing, relaxes nothing).

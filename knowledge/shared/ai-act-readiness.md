@@ -7,13 +7,13 @@
 **Sidecar**: ``compliance-frameworks.md`` (effective-date staging, regulator status)
 **Sources**: ``compliance-frameworks.md`` (canonical EUR-Lex URLs, EDPB + AI Office guidance)
 **Sensitive**: false (this pack is reference material; user-facing outputs derived from it are sensitive — see Section 2)
-**Re-verification cadence**: quarterly (next: 2026-08-18; mandatory re-read on 2026-08-02 **GPAI** enforcement landing, AND on formal adoption / Official Journal publication of the Digital Omnibus high-risk timeline amendments — provisional agreement 2026-05-07, formal adoption expected ahead of 2026-08-02; see §15)
+**Re-verification cadence**: quarterly (next: 2026-08-18; mandatory re-read on 2026-08-02 **GPAI** enforcement landing, AND on formal adoption / Official Journal publication of the Digital Omnibus high-risk timeline amendments — adopted as Regulation (EU) 2026/1744 of 8 July 2026, OJ L, 2026/1744, 24.7.2026, in force 27 July 2026; the dates it sets checked against its text 2026-11-03; see §15)
 
 ---
 
 **Adapted from**:
 - EU AI Act (Regulation (EU) 2024/1689) — primary source, official OJEU publication
-- EU AI Act "Digital Omnibus" amendment (provisional agreement Council + Parliament + Commission, 2026-05-07; part of "Omnibus VII"; NOT yet formally adopted / published in the Official Journal as of 2026-06-06) — disaggregates the high-risk obligation timeline (see §15)
+- EU AI Act "Digital Omnibus" amendment (provisional agreement Council + Parliament + Commission, 2026-05-07; part of "Omnibus VII"; since adopted as Regulation (EU) 2026/1744 of 8 July 2026, OJ L, 2026/1744, 24.7.2026, in force 27 July 2026; see **Sources consulted** below) — disaggregates the high-risk obligation timeline (see §15)
 - GDPR (Regulation (EU) 2016/679) — primary source, official OJEU publication (for Article 22 + Article 35 overlap)
 - Anthropic claude-for-legal plugin (released 2026-05-12, github.com/anthropics/claude-for-legal) — adapted for **EU AI Act statute coverage and Article-by-Article evidence-mapping pattern**; substantively re-authored against EU statutes. **The Findings + Reviewer Checklist + Cannot Assess Without scaffolding shape is V2V's own from `sensitive-skill-guardrails.md` §3 (active since 2026-04-11), pre-dating the Anthropic plugin release — NOT inherited from claude-for-legal.**
 
@@ -36,13 +36,21 @@
 - Unified GDPR Article 35 DPIA + AI Act Article 27 FRIA scaffolding (single assessment, dual evidence)
 - Cross-mapped to existing `compliance-frameworks.md` control-to-obligation matrix (§3 of that pack) so AI control IDs trace to AI Act Articles without reauthoring
 
+**Sources consulted**: Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 ("Digital Omnibus on AI"), amending Regulation (EU) 2024/1689 — OJ L, 2026/1744, 24.7.2026 — eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744 (read 2026-11-03; in force 27 July 2026 under its Article 4)
+
+**Source licence**: EU legislation published in the Official Journal; public source, no license restriction on reference and summary
+
+**Our determination**: describes-public-method
+
+**V2V refinements**: the dates and article numbers in the header, §1, §3, §4.3, §5, §6, §10, §12.1 and the 2026-06 Delta Update are the pack's own wording of the adopted text, citing its new Article 113, Article 5(1), points (ba) and (bb), and Article 111(4); only short phrases of the dating provision and the short cross-reference in point (bb) are quoted
+
 ---
 
 ## 1. Purpose and framing
 
 ### What this pack covers
 
-The structural scaffolding for assessing a product's readiness against the **EU AI Act (Regulation (EU) 2024/1689)** — risk-tier classification, high-risk system obligations (Articles 8-15), General-Purpose AI (GPAI) model obligations (Articles 53 + 55), transparency obligations (Article 52), Fundamental Rights Impact Assessment (Article 27), conformity assessment paths (Annex VI vs Annex VII), and effective-date staging through 2028-08-02 (per the Digital Omnibus disaggregation — see §10 and §15; provisional agreement 2026-05-07, not yet formally adopted).
+The structural scaffolding for assessing a product's readiness against the **EU AI Act (Regulation (EU) 2024/1689)** — risk-tier classification, high-risk system obligations (Articles 8-15), General-Purpose AI (GPAI) model obligations (Articles 53 + 55), transparency obligations (Article 50), Fundamental Rights Impact Assessment (Article 27), conformity assessment paths (Annex VI vs Annex VII), and effective-date staging through 2028-08-02 (per the Digital Omnibus disaggregation — see §10 and §15; Regulation (EU) 2026/1744, in force 27 July 2026).
 
 The pack feeds three downstream skills with a shared reference vocabulary:
 - `/ai-regulatory-audit` — AI system governance posture across applicable frameworks, with EU AI Act as the most concrete obligation source
@@ -104,12 +112,12 @@ Publication gate (per `sensitive-skill-guardrails.md` §4): every new sensitive 
 - Personal non-professional use by natural persons
 - Free and open-source AI components (with specific conditions; see Article 2(12) — narrow carve-out, does not extend to high-risk or GPAI deployment contexts)
 
-**Landing dates (disaggregated per Digital Omnibus — provisional agreement 2026-05-07, not yet formally adopted; see §15)**:
+**Landing dates (disaggregated per Digital Omnibus — Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026, in force 27 July 2026; see §15)**:
 - **2026-08-02** — **GPAI** enforcement landing (Commission begins enforcing Articles 51-56; GPAI obligations themselves have been in force since 2025-08-02). This date is UNCHANGED by the Digital Omnibus.
-- **2027-12-02** — stand-alone **high-risk** (Annex III) obligations (Articles 8-15), governance (Title III), and most other high-risk provisions enter into application. **Moved from 2026-08-02 (16-month deferral)** by the Digital Omnibus.
+- **2027-12-02** — stand-alone **high-risk** (Annex III) obligations (Articles 8-15) enter into application: the amended text moves "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5)" (Regulation (EU) 2026/1744, new Article 113, third paragraph, point (c)(i)). **Moved from 2026-08-02 (16-month deferral)** by the Digital Omnibus. Governance (Chapter VII) is not moved: it applies from 2025-08-02 (Article 113, third paragraph, point (b), not replaced).
 - **2028-08-02** — Annex I product-embedded high-risk obligations (moved from 2027-08-02).
 
-The load-bearing dates for this pack are therefore now **two**: 2026-08-02 for GPAI, and 2027-12-02 for stand-alone high-risk Annex III systems. Treat the high-risk dates as **agreed but not yet formally published** until Official Journal publication.
+The load-bearing dates for this pack are therefore now **two**: 2026-08-02 for GPAI, and 2027-12-02 for stand-alone high-risk Annex III systems. The high-risk dates are in the published text: Regulation (EU) 2026/1744 (OJ L, 2026/1744, 24.7.2026), in force 27 July 2026.
 
 ---
 
@@ -151,14 +159,14 @@ Two routes to high-risk classification:
 
 **Article 6(3) carve-out**: Annex III systems can be classified as **not high-risk** if they do not pose significant risk of harm to health/safety/fundamental rights, and meet at least one of: narrow procedural task; improvement of result of previously completed human activity; detection of decision-making patterns without replacing/influencing human assessment; preparatory task. This carve-out **does not apply** to systems performing profiling of natural persons. Provider must document the assessment. **This determination requires EU counsel — the Article 6(3) carve-out is the most litigation-likely boundary in the entire Act.**
 
-### 4.3 Limited-risk / transparency obligations (Article 52)
+### 4.3 Limited-risk / transparency obligations (Article 50)
 
 AI systems with specific transparency obligations regardless of risk tier:
 
-- **Article 52(1)**: AI systems intended to interact directly with natural persons must inform users they are interacting with an AI (unless obvious from context, or for law enforcement under specific conditions)
-- **Article 52(2)**: Providers of AI systems generating synthetic audio/image/video/text content (including deepfakes) must ensure outputs are marked in a machine-readable format and detectable as artificially generated/manipulated
-- **Article 52(3)**: Deployers of emotion-recognition or biometric-categorization systems must inform exposed natural persons of the system's operation and process personal data in compliance with GDPR
-- **Article 52(4)**: Deployers of AI generating/manipulating image/audio/video content constituting deepfakes must disclose artificial generation (with exceptions for evidently artistic/satirical/creative work)
+- **Article 50(1)**: AI systems intended to interact directly with natural persons must inform users they are interacting with an AI (unless obvious from context, or for law enforcement under specific conditions)
+- **Article 50(2)**: Providers of AI systems generating synthetic audio/image/video/text content (including deepfakes) must ensure outputs are marked in a machine-readable format and detectable as artificially generated/manipulated
+- **Article 50(3)**: Deployers of emotion-recognition or biometric-categorization systems must inform exposed natural persons of the system's operation and process personal data in compliance with GDPR
+- **Article 50(4)**: Deployers of AI generating/manipulating image/audio/video content constituting deepfakes must disclose artificial generation (with exceptions for evidently artistic/satirical/creative work)
 
 ### 4.4 Minimal-risk (default)
 
@@ -171,7 +179,7 @@ AI systems not falling into any of the above categories carry no specific AI Act
 
 ## 5. High-risk system obligations (Articles 8-15)
 
-For systems classified high-risk under Article 6 (Annex I or Annex III), the following obligations attach. **In force from 2027-12-02** for most stand-alone (Annex III) systems — moved from 2026-08-02 by the Digital Omnibus (16-month deferral; provisional agreement 2026-05-07, not yet formally adopted); **2028-08-02** for Annex I products requiring third-party conformity assessment under sectoral product law (moved from 2027-08-02). See §10 and §15.
+For systems classified high-risk under Article 6 (Annex I or Annex III), the following obligations attach. **Apply from 2027-12-02** for stand-alone (Annex III) systems — moved from 2026-08-02 by the Digital Omnibus (16-month deferral; Regulation (EU) 2026/1744, new Article 113, third paragraph, point (c)(i)); **2028-08-02** for Annex I products requiring third-party conformity assessment under sectoral product law (moved from 2027-08-02; point (c)(ii)). See §10 and §15.
 
 ### 5.1 Article 8 — Compliance with the requirements
 
@@ -209,7 +217,7 @@ Achieve appropriate levels of accuracy, robustness, and cybersecurity, and perfo
 
 ## 6. GPAI obligations (Chapter V — Articles 51-56)
 
-General-Purpose AI (GPAI) models carry distinct obligations from high-risk systems, with a separate timeline. **In force since 2025-08-02; Commission enforcement begins 2026-08-02.** The Digital Omnibus (provisional agreement 2026-05-07) did **NOT** change the GPAI timeline — the 2026-08-02 GPAI enforcement anchor stands. Only the stand-alone high-risk (Annex III → 2027-12-02) and Annex I product-embedded high-risk (→ 2028-08-02) timelines moved. See §15.
+General-Purpose AI (GPAI) models carry distinct obligations from high-risk systems, with a separate timeline. **In force since 2025-08-02; Commission enforcement begins 2026-08-02.** The Digital Omnibus (Regulation (EU) 2026/1744) did **NOT** change the GPAI timeline — the 2026-08-02 GPAI enforcement anchor stands. Only the stand-alone high-risk (Annex III → 2027-12-02) and Annex I product-embedded high-risk (→ 2028-08-02) timelines moved. See §15.
 
 ### 6.1 Article 53 — All GPAI model providers
 
@@ -324,12 +332,12 @@ The AI Act applies progressively. Key dates:
 | **2025-02-02** | Article 5 prohibited practices in force; AI literacy obligations (Article 4) in force |
 | **2025-08-02** | GPAI obligations (Chapter V — Articles 51-56) in force; governance provisions (Title III Chapter 1-2-3) in force; penalties (Article 99-101) operational for GPAI |
 | **2026-08-02** | **GPAI enforcement begins** — Commission enforcement of GPAI obligations (Articles 51-56) starts. **UNCHANGED by the Digital Omnibus.** NOTE: high-risk Annex III obligations were originally tied to this date but have MOVED to 2027-12-02 (see below). |
-| **2026-12-02** (NEW) | **Two new prohibitions added by the Digital Omnibus** enter into force: (1) non-consensual intimate imagery generation, (2) CSAM (child sexual abuse material) generation. Also: **watermarking grace period** for systems placed on the market before 2026-08-02 extended to this date (Article 50 transparency/marking). Provisional agreement 2026-05-07, not yet formally adopted. |
-| **2027-12-02** (MOVED from 2026-08-02) | **Stand-alone high-risk system obligations (Annex III, Articles 8-15) enter into application** — 16-month deferral by the Digital Omnibus; conformity assessment obligations (Articles 43-50), post-market monitoring (Article 72), serious incident reporting (Article 73), and remaining penalties for high-risk operational from this date. Provisional agreement 2026-05-07, not yet formally adopted. |
+| **2026-12-02** (NEW) | **Two new prohibitions added by the Digital Omnibus** apply from this date: (1) non-consensual intimate imagery generation (new Article 5(1), first subparagraph, point (ba)), (2) CSAM (child sexual abuse material) generation (point (bb): material or performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU). Also: **watermarking grace period** for systems placed on the market before 2026-08-02 runs to this date (Article 50(2) transparency/marking; a new four-month transition under new Article 111(4), not an extension). Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026. |
+| **2027-12-02** (MOVED from 2026-08-02) | **Stand-alone high-risk system obligations (Annex III, Articles 8-15) enter into application** — 16-month deferral by the Digital Omnibus: "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5)" apply from this date for Annex III systems (Regulation (EU) 2026/1744, new Article 113, third paragraph, point (c)(i)). Not named in point (c): conformity assessment (Articles 43-49, Chapter III Section 5), post-market monitoring (Article 72) and serious incident reporting (Article 73), both in Chapter IX; no exception in Article 113 names them, so their formal date is the general date, 2026-08-02, as for Article 50 (Chapter IV). Penalties (Chapter XII) apply from 2025-08-02, except Article 101 (GPAI fines, 2026-08-02). When these bite for Annex III systems is a question for EU counsel (§12.1). |
 | **2028-08-02** (MOVED from 2027-08-02) | Annex I product-embedded high-risk obligations in force (medical devices, machinery, etc. — systems where AI is integrated into products already covered by sectoral product safety law requiring third-party conformity assessment). Moved by the Digital Omnibus. |
 | **Ongoing** | Codes of practice for GPAI (Article 56) — developed in 2025-2026; not statutory deadline but practical compliance milestone for GPAI providers |
 
-**Two load-bearing dates now govern this pack** (post-Digital-Omnibus disaggregation): **2026-08-02 for GPAI enforcement** (unchanged) and **2027-12-02 for stand-alone high-risk Annex III obligations** (moved). The high-risk dates are **agreed but not yet formally published** (provisional agreement 2026-05-07; formal adoption / Official Journal publication expected ahead of 2026-08-02). Verify against the Official Journal before relying on the high-risk dates as settled law. See §15.
+**Two load-bearing dates now govern this pack** (post-Digital-Omnibus disaggregation): **2026-08-02 for GPAI enforcement** (unchanged) and **2027-12-02 for stand-alone high-risk Annex III obligations** (moved). The high-risk dates are in the published text: Regulation (EU) 2026/1744 of 8 July 2026 (OJ L, 2026/1744, 24.7.2026), new Article 113, third paragraph, point (c), in force 27 July 2026. See §15.
 
 ---
 
@@ -376,7 +384,7 @@ Every V2V skill producing AI Act readiness output MUST conform to this structure
 
 ## Risk-Tier Classification
 
-[Article 5 / Article 6 + Annex I / Article 6 + Annex III / Article 52 transparency / minimal-risk — with rationale]
+[Article 5 / Article 6 + Annex I / Article 6 + Annex III / Article 50 transparency / minimal-risk — with rationale]
 [If Annex III Article 6(3) carve-out invoked — flag for EU counsel review explicitly]
 
 ## Findings
@@ -405,7 +413,7 @@ Every V2V skill producing AI Act readiness output MUST conform to this structure
 
 ## Cannot Assess Without Licensed EU Counsel
 
-- The settled effective date for stand-alone high-risk (Annex III) obligations — the Digital Omnibus moved it from 2026-08-02 to **2027-12-02** by provisional agreement (2026-05-07), but this is **agreed and not yet formally adopted / published in the Official Journal**; counsel + the OJ govern the settled date (see §15)
+- How the stand-alone high-risk (Annex III) date applies to a given system — the Digital Omnibus moved it from 2026-08-02 to **2027-12-02** (Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026, new Article 113, third paragraph, point (c)(i), for "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5)"); counsel governs how it applies, including when provisions outside those Sections (for example Articles 43-49, 72 and 73) bite (see §15)
 - Article 6(3) carve-out determinations for Annex III systems (the most litigation-likely boundary)
 - Member State implementing measure variations (national designations under Articles 70 + 74)
 - Sectoral overlay determinations (MDR, IVDR, DORA, MiFID II, UNECE — when AI system is integrated into sectorally regulated product)
@@ -432,7 +440,7 @@ Every sensitive skill consuming this pack frames ROI as **"time saved on draftin
 
 ## 2026-06 Delta Update — Digital Omnibus (as of 2026-06-06)
 
-> **Status: provisional agreement, NOT yet formally adopted.** The changes below reflect the EU AI Act "Digital Omnibus" amendment (part of "Omnibus VII"), on which the Council, Parliament, and Commission reached **provisional political agreement on 2026-05-07**. Formal adoption and Official Journal publication are expected "in the coming weeks" ahead of 2026-08-02. Until OJ publication, treat every high-risk date below as **agreed but not yet settled law** and verify against the Official Journal before relying on it. If formal adoption changes details, this section requires a future update.
+> **Status: adopted and in force.** The changes below reflect the EU AI Act "Digital Omnibus" amendment (part of "Omnibus VII"), on which the Council, Parliament, and Commission reached **provisional political agreement on 2026-05-07**. It was adopted as **Regulation (EU) 2026/1744 of 8 July 2026** ("Digital Omnibus on AI"), published in the Official Journal (OJ L, 2026/1744, 24.7.2026) and in force since **27 July 2026** (its Article 4). The dates below were checked against that text on 2026-11-03; they are fixed dates, with no trigger.
 
 This section is referenced throughout the pack as **§15** (the in-line date corrections above point here for the full rationale and sources).
 
@@ -441,18 +449,18 @@ This section is referenced throughout the pack as **§15** (the in-line date cor
 | Obligation | Old anchor | New anchor | Status |
 |---|---|---|---|
 | **GPAI obligations (Articles 51-56)** | In force since 2025-08-02; Commission enforcement begins **2026-08-02** | **UNCHANGED** — still 2026-08-02 enforcement | In force (obligations); enforcement date unchanged |
-| **Stand-alone high-risk (Annex III) obligations (Articles 8-15)** | 2026-08-02 | **2027-12-02** (16-month deferral) | Provisional |
-| **Annex I product-embedded high-risk obligations** | 2027-08-02 | **2028-08-02** | Provisional |
-| **NEW prohibition: non-consensual intimate imagery generation** | — | **2026-12-02** | Provisional |
-| **NEW prohibition: CSAM generation** | — | **2026-12-02** | Provisional |
-| **Watermarking grace period** (pre-2026-08-02 systems, Article 50 marking) | — | extended to **2026-12-02** | Provisional |
+| **Stand-alone high-risk (Annex III) obligations (Articles 8-15)** | 2026-08-02 | **2027-12-02** (16-month deferral) | Adopted: Regulation (EU) 2026/1744, new Art. 113, third para., point (c)(i) |
+| **Annex I product-embedded high-risk obligations** | 2027-08-02 | **2028-08-02** | Adopted: Regulation (EU) 2026/1744, new Art. 113, third para., point (c)(ii) |
+| **NEW prohibition: non-consensual intimate imagery generation** | — | **2026-12-02** | Adopted: Regulation (EU) 2026/1744, new Art. 5(1), first subpara., point (ba); date in new Art. 113, third para., point (a) |
+| **NEW prohibition: CSAM generation** | — | **2026-12-02** | Adopted: Regulation (EU) 2026/1744, new Art. 5(1), first subpara., point (bb); date in new Art. 113, third para., point (a) |
+| **Watermarking grace period** (pre-2026-08-02 systems, Article 50(2) marking) | — | **2026-12-02** (new four-month transition, not an extension) | Adopted: Regulation (EU) 2026/1744, new Art. 111(4) |
 
 ### The load-bearing nuance (do not collapse)
 
 The single most important correction: **the old "2026-08-02 for everything high-risk + GPAI" anchor is now wrong and must be disaggregated.**
 
 - **GPAI = 2026-08-02 enforcement, UNCHANGED.** Wherever the pack ties GPAI (Articles 51-56 / 53 / 55) to an Aug-2-2026 enforcement landing, that is still correct. Keep it.
-- **Stand-alone high-risk (Annex III) = 2027-12-02, MOVED.** Wherever the pack ties high-risk Annex III obligations (Articles 8-15, 43-50, 72, 73) to Aug-2-2026, that is now stale and has been corrected in §3, §5, §6, and §10.
+- **Stand-alone high-risk (Annex III) = 2027-12-02, MOVED.** The amended text moves "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5)" (Articles 8-15 among them) for Annex III systems (new Article 113, third paragraph, point (c)(i)). Wherever the pack ties those obligations to Aug-2-2026, that is now stale and has been corrected in §3, §5, §6, and §10. Articles 43-49 (Chapter III Section 5) and 72-73 (Chapter IX) are not in point (c), and no exception in Article 113 names them, so their formal date is the general date, 2026-08-02, as for Article 50 (Chapter IV). When Articles 43-49, 72 and 73 bite for Annex III systems is a question for EU counsel.
 - **Annex I product-embedded high-risk = 2028-08-02, MOVED** (from 2027-08-02). Corrected in §1, §5, §10.
 
 ### Two new prohibitions (2026-12-02)
@@ -461,7 +469,7 @@ The Digital Omnibus adds two new prohibited practices under the Article 5 family
 
 ### Watermarking grace period (2026-12-02)
 
-The transparency/marking obligation for synthetic content (Article 50 / Article 52(2)) now carries an extended **grace period to 2026-12-02** for AI systems placed on the market before 2026-08-02. Systems shipped after that line should not assume grandfathering.
+The transparency/marking obligation for synthetic content (Article 50(2)) now carries a **grace period to 2026-12-02** for AI systems placed on the market before 2026-08-02: a new four-month transition (Regulation (EU) 2026/1744, new Article 111(4)), not an extension of an earlier one. Systems shipped after that line should not assume grandfathering.
 
 ### Sources
 
@@ -472,7 +480,7 @@ The transparency/marking obligation for synthetic content (Article 50 / Article 
 
 ### Reviewer flag (sensitive-skill scaffolding)
 
-Because this is a **provisional agreement**, any downstream skill output that states a high-risk effective date MUST carry the caveat "agreed but not yet formally published (Digital Omnibus, provisional agreement 2026-05-07)" and defer to licensed EU counsel + the Official Journal for the settled date. This is added to the `## Cannot Assess Without` enumeration (§12.1).
+Because the amendment is now adopted and published (Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026), any downstream skill output that states a high-risk effective date MUST cite that act and its Article 113 point (2027-12-02 for Annex III systems, new Article 113, third paragraph, point (c)(i); 2028-08-02 for Annex I systems, point (c)(ii)) and defer to licensed EU counsel on how the date applies to the system assessed. This is added to the `## Cannot Assess Without` enumeration (§12.1).
 
 ---
 

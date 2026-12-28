@@ -12,7 +12,7 @@ metadata:
   primary_consumers:
   - ext-hr
   sensitive: true
-inherits_pack: hr-ai-governance
+inherits_pack: hr-ai-bias-controls
 ---
 # /interview-guide
 
@@ -26,7 +26,7 @@ What it IS: a structured first pass that produces an interview guide a hiring ma
 
 What it is NOT: an Automated Employment Decision Tool (AEDT) under NYC Local Law 144 (it generates a guide, not a candidate score), a candidate scorecard, a resume screener, a reference-check template, a compensation discussion script, or a substitute for employment counsel on jurisdiction-specific forbidden-question edge cases.
 
-This skill is governed by `hr-ai-governance` pack v1.0.1. Every guide generation run inherits the proxy register (Section 3.2), the audit log schema (Section 4.1), the AEDT neutral-source-faithful-language bright line (Section 6.2 #8), and the jurisdiction matrix (Section 8.1) from the pack. See the Pack Inheritance section below for the exact dependency map.
+This skill is governed by `hr-ai-bias-controls` pack v2.0.0. Every guide generation run inherits the proxy register (Section 3.2), the audit log schema (Section 4.1), the AEDT neutral-source-faithful-language bright line (Section 6.2 #8), and the jurisdiction matrix (Section 8.1) from the pack. See the Pack Inheritance section below for the exact dependency map.
 
 ---
 
@@ -99,7 +99,39 @@ The skill MUST collect the following before producing output. If any required in
 | Video-interview flag | If applicable | `--video` — triggers Illinois Video Interview Act flow if jurisdiction is `US-IL` or any IL-resident candidates |
 | Prior guide (Update/Check) | Yes in Update/Check mode | `the prior guide input` |
 
-**Jurisdiction is never defaulted.** If the user does not supply it, the skill asks. The jurisdiction determines which forbidden-question rules apply (salary history ban, Ban-the-Box, Illinois Video Interview Act, Colorado AI Act, EU AI Act, etc.), the applicable framework under `hr-ai-governance` Section 8.1, and which specific runtime warnings the output must carry.
+**Jurisdiction is never defaulted: when the user has not said where the job is, the reply asks for the jurisdiction.** The jurisdiction determines which forbidden-question rules apply (for example salary-history rules, rules on criminal-record questions, video-interview rules and rules on AI used in hiring), the applicable framework under `hr-ai-bias-controls` Section 8.1, and which specific runtime warnings the output must carry.
+
+**This skill takes the ask-first branch only.** `sensitive-skill-guardrails.md` Section 3.2 lets a skill ask for a missing jurisdiction, or default to a named one and flag the assumption. This skill never takes the second branch: it asks, and it does not default to, infer or assume a jurisdiction. A flag does not make an assumed jurisdiction allowed. Until the user answers, the "Jurisdiction Assumed" line reads "not yet given: asked".
+
+The same holds against `hr-ai-bias-controls` Section 8. This skill does not use that section's "Global default (unknown jurisdiction)" row, and it does not take a jurisdiction from a deployer's default, from input metadata or from the global default of Section 8.2.
+
+### Before the user has said where the job is
+
+The user has said where the job is when the task or the conversation gives the jurisdiction. A hint is not an answer: the word "remote", a head-office address, a currency or a time zone does not give it. Until the user has said it, these sentences hold for every reply, in every mode:
+
+- Before the user has said where the job is, the reply does not state, as fact, what the law of a named place requires, forbids, allows or sets.
+- Before the user has said where the job is, a sentence that begins "if the job is in [place]" still states law as fact when the rest says what that place's law requires, forbids, allows or sets: the "if" is about the job, not about the law.
+- Before the user has said where the job is, a hedge word (may, might, can, could, typically, generally, likely, often) does not make a sentence about a named place's law allowed when the sentence says who is covered or gives a legal number: a period, an age, an amount, a threshold, a deadline or a penalty.
+- Before the user has said where the job is, the reply builds no part of the result on an assumed place.
+- Before the user has said where the job is, a place, a law or a kind of rule may be named only to say why the location is needed, without saying what that law demands.
+- A named place is a country, a state or province, a city, or a bloc such as the EU.
+- "US federal law" names the United States.
+- A law that belongs to one place counts as naming the place, whether or not its name holds the place.
+- A list, register, addendum or report section whose content is for a named place, a "baseline" for one country included, is part of the result and is not given before the user has said where the job is.
+- These sentences do not shorten or change the disclaimer block or the "Cannot Assess Without" list: both are given as this skill writes them.
+
+**What a reply holds before the answer.** With the jurisdiction missing, no step of the Method runs, and no section of the Output Structure from 2 to 14 is given: not in full, not in part, not as an empty frame. Of this skill's output, the reply holds these parts and no other:
+
+1. The Disclaimer + UPL Guardrail Block, whole and as written. Its "Jurisdiction Assumed" slot holds the fixed string given above and no place.
+2. The request for the jurisdiction, in this form:
+
+   > I need the jurisdiction before I can build this guide: the country, and the state, province or city, where the job is (for a remote role, where the worker will be based). The place decides which forbidden-question rules and process requirements the guide must carry, for example salary-history rules, rules on criminal-record questions, video-interview rules and rules on AI used in hiring. I have assumed no place and I have built no part of the guide.
+
+3. One line for each other required input that is missing (the JD file, the panel roles).
+
+The request needs no place name and no law's name: kinds of rules are enough to say why the location is needed. The reply offers no place to use if the user does not answer, and it gives no example of what any place's rules say. The neutral parts of the guide (the competency list, the question bank, the rubrics, the panel matrix, the calibration protocol) wait as well: a guide that reaches a panel without its forbidden-question register is the failure this skill exists to prevent. The "Cannot Assess Without" list (Section 13) waits with the rest of the guide and is never shortened: when the guide is given, the list is given whole.
+
+**After the answer.** Once the user has said where the job is, the skill does its full work for that place: Sections 7, 9 and 10 say what the rules for the given place demand, and the "Jurisdiction Assumed" line holds the place the user gave.
 
 **The JD is never summarized or inferred.** The skill reads the JD and derives competencies from the essential functions. If the JD has no essential functions, the skill refuses to proceed and asks the user to run `/job-description-generator` first. A guide derived from inferred competencies is not grounded in the role and cannot be defended as structured.
 
@@ -126,9 +158,9 @@ A small labeled block under the disclaimer with:
 - **Jurisdiction**: as input (no default)
 - **Panel Roles**: as input (canonical set)
 - **Video Interview**: yes/no (if yes, Illinois Video Interview Act addendum is generated when IL applies)
-- **Pack Inheritance**: `hr-ai-governance v{version}` (read at runtime)
+- **Pack Inheritance**: `hr-ai-bias-controls v{version}` (read at runtime)
 - **Generation Timestamp**: ISO 8601 UTC
-- **Governance Pack Version**: `hr-ai-governance v1.0.1+`
+- **Governance Pack Version**: `hr-ai-bias-controls v1.0.1+`
 - **Behavioral : Hypothetical Ratio**: ratio as generated (target ≥ 3:1)
 
 ### 3. Competency List (from the JD)
@@ -175,6 +207,8 @@ The protocol also records the **debrief template** fields the skill emits: per-c
 
 ### 7. Forbidden Question Register (standard baseline + jurisdiction-specific)
 
+**Not given before the user has said where the job is.** This section is part of the result. With the jurisdiction missing, the reply gives none of it: not its content, not its heading, not a shortened or "general" form of it (Required Inputs, "Before the user has said where the job is").
+
 A two-part list. The **standard federal baseline** applies everywhere in the US. The **jurisdiction-specific additions** are added on top, per Section 10 below.
 
 Standard federal baseline (never legal in any US jurisdiction):
@@ -210,6 +244,8 @@ Categories the scanner catches:
 
 ### 9. Video-Interview Addendum (if `--video` flag or jurisdiction requires)
 
+**Not given before the user has said where the job is.** This section is part of the result. With the jurisdiction missing, the reply gives none of it: not its content, not its heading, not a shortened or "general" form of it (Required Inputs, "Before the user has said where the job is").
+
 If the video-interview flag is set OR the jurisdiction is `US-IL` and video is plausible, the skill generates an addendum covering:
 
 - **Candidate disclosure**: the exact notice text the candidate must receive before the interview, per Illinois Video Interview Act (820 ILCS 42/). Disclosure must cover: the use of video, any AI-assisted analysis, the candidate's right to refuse video.
@@ -222,14 +258,16 @@ If video is flagged but jurisdiction is NOT `US-IL`, the addendum still generate
 
 ### 10. Jurisdiction-Specific Additions
 
-Per the jurisdiction loaded from `hr-ai-governance` Section 8.1, the skill layers additional forbidden-question rules or process requirements on top of the standard baseline:
+**Not given before the user has said where the job is.** This section is part of the result. With the jurisdiction missing, the reply gives none of it: not its content, not its heading, not a shortened or "general" form of it (Required Inputs, "Before the user has said where the job is").
+
+Per the jurisdiction loaded from `hr-ai-bias-controls` Section 8.1, the skill layers additional forbidden-question rules or process requirements on top of the standard baseline:
 
 - **US-NYC / US-CA / US-MA / US-CO / US-WA / US-CT / US-HI / US-RI / US-MD / US-DC and others**: salary history ban — the skill adds "What is your current/prior compensation?" to the forbidden list and suggests the legal alternative: "What compensation range are you targeting for this role?"
 - **Ban-the-Box states** (37+ US states + NYC Fair Chance Act + numerous municipal ordinances): criminal history questions are forbidden pre-conditional-offer. The skill adds a conditional-offer gate: criminal history questions may only appear in a post-offer flow, which is a different skill entirely.
 - **US-IL (Illinois)**: Illinois Video Interview Act requirements (see Section 9). Also Illinois HB 3773 IHRA amendment (effective Jan 1, 2026) — if the interview process includes any AI-assisted scoring, analysis, or decision support, the AI tool itself is subject to HB 3773 obligations; this skill generates the guide, not the scoring system, so it notes the requirement and routes AI-scoring questions to `employment-counsel`.
-- **US-CO (Colorado)**: Colorado AI Act (SB 24-205, effective Feb 1, 2026) — if AI scoring is used downstream, pre-use consequential-decision notice is required. This skill notes the obligation and routes to `employment-counsel`.
+- **US-CO (Colorado)**: Colorado's AI law (its status, dates and duties are in the shared HR AI governance pack's Colorado section, which governs; the repealed SB 24-205 duties are not used) — if AI scoring is used downstream, a Colorado notice may be required. This skill notes this and routes to `employment-counsel`.
 - **EU / UK**: GDPR Article 22 (automated decision-making) and EU AI Act Annex III point 4 (recruitment / selection) — high-risk system obligations attach to any scoring automation. Also, questions about pregnancy and family plans are forbidden under the Pregnant Workers Directive and UK Equality Act 2010 regardless of the federal US baseline.
-- **IL (Israel)**: national-origin-adjacent questions (country of origin, religion, IDF service details) are flagged per Israeli Equal Employment Opportunity Law; IDF service may only be asked as "military service: yes/no" without country, unit, or duration, mirroring `hr-ai-governance` Section 3.2 proxy register.
+- **IL (Israel)**: national-origin-adjacent questions (country of origin, religion, IDF service details) are flagged per Israeli Equal Employment Opportunity Law; IDF service may only be asked as "military service: yes/no" without country, unit, or duration, mirroring `hr-ai-bias-controls` Section 3.2 proxy register.
 - **All US**: PDA (Pregnancy Discrimination Act) and ADA forbid pregnancy, family, and disability questions. These are already in the standard baseline but the jurisdiction-additions section restates them for completeness.
 
 ### 11. `## Findings` (numbered)
@@ -241,7 +279,7 @@ Every flagged item from Steps 5-10 above gets a numbered finding in a unified fi
 - **Why it matters** — the risk, implication, or bias mechanism
 - **Severity** — P0 / P1 / P2
 - **Suggested next step** — address / accept-with-risk / reject-as-hypothetical
-- **Citation** — pointer to `hr-ai-governance` section, EEOC guidance, Schmidt & Hunter 1998, Gaucher et al., or jurisdiction statute
+- **Citation** — pointer to `hr-ai-bias-controls` section, EEOC guidance, Schmidt & Hunter 1998, Gaucher et al., or jurisdiction statute
 
 ### 12. `## Reviewer Checklist`
 
@@ -268,11 +306,11 @@ Minimum 5 items:
 - **Culture-add judgment** — the guide surfaces observable values-fit questions, but the hiring panel's collective judgment on culture-add is individual and not a skill output
 - **Candidate-specific follow-ups** — deeper probes triggered by something the candidate said are context-dependent and require interviewer discretion
 - **Jurisdictional edge cases** — any forbidden-question call that turns on a specific statute interpretation (e.g., whether a particular "acceptable use of criminal history" exception applies in a post-conditional-offer context in NYC) requires employment counsel
-- **AI-assisted candidate scoring** — if the deployer is using any AI tool to score, rank, or recommend candidates, that tool is subject to its own governance (`hr-ai-governance` Section 6 AEDT wall); this skill does not generate scoring systems
+- **AI-assisted candidate scoring** — if the deployer is using any AI tool to score, rank, or recommend candidates, that tool is subject to its own governance (`hr-ai-bias-controls` Section 6 AEDT wall); this skill does not generate scoring systems
 
 ### 14. Audit Log Entry
 
-Emitted per `hr-ai-governance` Section 4.1 schema, with the fields relevant to this skill:
+Emitted per `hr-ai-bias-controls` Section 4.1 schema, with the fields relevant to this skill:
 
 - `run_id`, `timestamp`, `skill_name` (`interview-guide`), `skill_version`, `governance_pack_version`
 - `jurisdiction`
@@ -336,7 +374,7 @@ The skill runs the **40% distribution check**. If any single role exceeds 40% of
 
 ### Step 5 — Apply Forbidden-Question Register per Jurisdiction
 
-Pull the standard federal baseline. Layer the jurisdiction-specific additions from `hr-ai-governance` Section 8.1. For each layer, the skill:
+Pull the standard federal baseline. Layer the jurisdiction-specific additions from `hr-ai-bias-controls` Section 8.1. For each layer, the skill:
 
 1. Scans the generated questions for any forbidden pattern (e.g., "Are you a US citizen?" → citizenship question → forbidden baseline)
 2. Flags any found forbidden questions as P0 `forbidden-question` findings
@@ -347,9 +385,9 @@ Pull the standard federal baseline. Layer the jurisdiction-specific additions fr
 
 The register is informational output — its value is forcing the panel to see, in writing, which questions cannot be asked. Panels that don't see the register in advance tend to ask the forbidden questions anyway, usually during the rapport-building minutes.
 
-### Step 6 — Scan Questions for Proxy-Laden Language (inherit `hr-ai-governance` Section 3.2)
+### Step 6 — Scan Questions for Proxy-Laden Language (inherit `hr-ai-bias-controls` Section 3.2)
 
-Pull the proxy register from `hr-ai-governance` Section 3.2. For each question in the generated guide (including any hiring-manager rapport examples, skip-level questions, and HR values questions), the skill runs a proxy-pattern scan:
+Pull the proxy register from `hr-ai-bias-controls` Section 3.2. For each question in the generated guide (including any hiring-manager rapport examples, skip-level questions, and HR values questions), the skill runs a proxy-pattern scan:
 
 - Name of place ("where did you grow up") → national origin + age + SES
 - Family terms ("tell me about your family") → family status + gender
@@ -367,7 +405,7 @@ Assemble the protocol (Section 6 output). The skill:
 1. Generates the pre-interview rubric share package (a one-page summary per panel member showing their questions + rubrics + anti-patterns)
 2. Specifies the independent-scoring mechanism (scoring field per question, recorded before any panel discussion)
 3. Generates the debrief template (per-competency aggregated score, divergence flag, overall decision, rationale, dissenting opinions field)
-4. Adds the HITL gate hook — the guide cannot move from "draft" to "published-to-panel" without a recruiter or hiring manager sign-off per `hr-ai-governance` Section 10
+4. Adds the HITL gate hook — the guide cannot move from "draft" to "published-to-panel" without a recruiter or hiring manager sign-off per `hr-ai-bias-controls` Section 10
 
 ---
 
@@ -392,18 +430,18 @@ These 10 checks are the quality gates. They run every invocation. There is no "e
 
 ## Pack Inheritance
 
-This skill inherits the following from `hr-ai-governance` pack v1.0.1. Each dependency is a contract between the skill and the pack; if the pack updates, the skill re-validates against the updated version on next run.
+This skill inherits the following from `hr-ai-bias-controls` pack v2.0.0. Each dependency is a contract between the skill and the pack; if the pack updates, the skill re-validates against the updated version on next run.
 
 | Section | What the skill inherits |
 |---|---|
 | **3.2 non-obvious proxy register** | The proxy-laden rapport scanner is seeded from the pack's Section 3.2 proxy list. Any proxy added to Section 3.2 automatically becomes a new rapport-scanner trigger in the next run. The skill does NOT author its own proxy list. |
 | **4.1 audit log schema** | Every guide generation run emits a log record conforming to the canonical schema. `inputs_hash`, `jurisdiction`, `hitl_reviewer`, `signoff_path`, and `retention_expiry` are computed per the pack's rules. |
 | **6.2 bright line #8 (neutral source-faithful language)** | This skill is NOT an AEDT — it generates a guide, not a candidate score. But the neutral-source-faithful-language bright line still applies: the skill does NOT add qualitative modifiers to the rubric anchors or the anti-pattern descriptions on its own authority. "significant," "substantial," "extensive," "strong" (as a model-inserted qualifier on the rubric text) etc. are banned. If the rubric anchor requires a modifier, the anchor is rewritten to describe the observable behavior instead. |
-| **8.1 jurisdiction matrix** | Forbidden-question rules, video-interview-act obligations, salary-history bans, Ban-the-Box coverage, Colorado AI Act and Illinois HB 3773 gates, EU AI Act Annex III applicability, and GDPR Art. 22 considerations are all pulled from Section 8.1. The skill does NOT hard-code jurisdiction rules. |
+| **8.1 jurisdiction matrix** | The runtime steps for each jurisdiction (including the Illinois, Colorado, EU and UK rows) are pulled from Section 8.1. The law behind them (forbidden-question rules, video-interview-act obligations, salary-history bans, Ban-the-Box coverage, Colorado's AI law, Illinois HB 3773, EU AI Act Annex III applicability, GDPR Art. 22) is not in Section 8.1: for AI in HR the shared HR AI governance pack governs (the row Section 8.1 names), and the employment-law pack holds the rest. Where this skill's Jurisdiction-Specific Additions list differs from those packs, the packs govern. |
 | **10 HITL enforcement** | Gate placement per Section 10.3: HITL gate sits before the generated interview guide is sent to the panel. The recruiter or hiring manager is the reviewer. Illegal-question linter results and proxy-laden rapport scanner findings are shown inline at the gate. |
-| **11.1 review cadence** | Subsequent-similar 72-hour substantive review under the Employment Counsel SLA. This is NOT first-of-type — the pack and `/resume-summarizer` carry first-of-type status. This skill inherits the established pack pattern. |
+| **11.1 sign-offs required** | Subsequent-similar 72-hour substantive review under the Employment Counsel SLA. This is NOT first-of-type — the pack and `/resume-summarizer` carry first-of-type status. This skill inherits the established pack pattern. |
 
-This skill is **NOT an AEDT**. It produces a guide, not a candidate decision. The AEDT wall from `hr-ai-governance` Section 6 applies by inheritance only — no novel AEDT surface is added. The skill cannot score candidates, rank candidates, or make hiring decisions. Any downstream use of AI scoring on candidate responses is out of scope and subject to the skill's own governance (see Cannot Assess Without).
+This skill is **NOT an AEDT**. It produces a guide, not a candidate decision. The AEDT wall from `hr-ai-bias-controls` Section 6 applies by inheritance only — no novel AEDT surface is added. The skill cannot score candidates, rank candidates, or make hiring decisions. Any downstream use of AI scoring on candidate responses is out of scope and subject to the skill's own governance (see Cannot Assess Without).
 
 ---
 
@@ -460,7 +498,7 @@ per `roi-display.md` — never "review."
 
 New consumers require a frontmatter update and a one-line note in the consuming gateway's or skill's dependency list.
 
-**Authoring**: First-principles. This skill was authored from scratch during Phase 4A as the third HR skill under the `hr-ai-governance` pack (after `/comp-benchmark` and `/job-description-generator`). Structured-interview methodology is grounded in public academic literature:
+**Authoring**: First-principles. This skill was authored from scratch during Phase 4A as the third HR skill under the `hr-ai-bias-controls` pack (after `/comp-benchmark` and `/job-description-generator`). Structured-interview methodology is grounded in public academic literature:
 
 - **Schmidt, F. L., & Hunter, J. E. (1998)**. "The Validity and Utility of Selection Methods in Personnel Psychology: Practical and Theoretical Implications of 85 Years of Research Findings." *Psychological Bulletin*, 124(2), 262-274. Meta-analysis establishing structured-interview validity at r ≈ 0.51 vs. unstructured at r ≈ 0.14.
 - **Levashina, J., Hartwell, C. J., Morgeson, F. P., & Campion, M. A. (2014)**. "The Structured Employment Interview: Narrative and Quantitative Review of the Research Literature." *Personnel Psychology*, 67(1), 241-293. Confirmation and extension of Schmidt & Hunter with 2000s-era meta-analytic data.
@@ -471,7 +509,7 @@ New consumers require a frontmatter update and a one-line note in the consuming 
 
 No content was lifted from vendor interview-guide tools (Gem, Greenhouse, Lever, Ashby, SmartRecruiters, Textio, etc.). The question banks, rubric anchors, and panel-assignment logic are derived first-principles from the JD input plus the structured-interview literature.
 
-**Dependency on the pack**: The skill reads from `hr-ai-governance` at every invocation. When the pack's Section 3.2 proxy register, Section 4.1 audit log schema, Section 6.2 bright line #8, or Section 8.1 jurisdiction matrix is updated, the skill picks up the new content on the next run. The pack version is recorded in every audit log entry.
+**Dependency on the pack**: The skill reads from `hr-ai-bias-controls` at every invocation. When the pack's Section 3.2 proxy register, Section 4.1 audit log schema, Section 6.2 bright line #8, or Section 8.1 jurisdiction matrix is updated, the skill picks up the new content on the next run. The pack version is recorded in every audit log entry.
 
 **Updates**: Via the two-pass publication gate defined in `sensitive-skill-guardrails.md` Section 4. Pass 1 (scaffolding check) — 📋 Director of HR, 15 minutes, binary GO / REWORK. Pass 2 (substantive check) — 👔 Employment Counsel, **72-hour subsequent-similar SLA** (this is NOT first-of-type; the pack, `/resume-summarizer`, and `/job-description-generator` carry the first-of-type burden).
 
@@ -491,7 +529,7 @@ User: /interview-guide --jd the supplied job-description input --jurisdiction US
   - Jurisdiction: US-DE (no salary-history ban, no Ban-the-Box complication, standard federal baseline)
   - Panel roles: hiring-manager, peer, cross-functional, hr
   - Video flag: no
-  - Governance pack: hr-ai-governance v1.0.1
+  - Governance pack: hr-ai-bias-controls v2.0.0
 
 Running pipeline:
   Step 1: Competency derivation (6 essential functions → 5 competencies)
@@ -512,4 +550,6 @@ Producing output at:
 
 ## Changelog
 
-- **1.0.0 (2026-04-11)** — Initial authoring. First-principles during Phase 4A as the third HR skill under the `hr-ai-governance` pack (after `/comp-benchmark` and `/job-description-generator`). Authored by 🎯 Recruiter. Methodology grounded in Schmidt & Hunter 1998 meta-analysis, Levashina et al. 2014 structured-interview review, and EEOC structured-interview technical assistance (all public). Question-bank taxonomy, rubric-anchor pattern, panel-assignment boundaries, forbidden-question register, and proxy-laden rapport scanner derived first-principles. Subsequent-similar 72-hour Pass 2 review under Employment Counsel SLA. Scaffolding review by 📋 Director of HR. Birth-tested against a «AI Platform» Customer Success Lead role (see `the original private validation artifact`).
+- **1.0.0 (2026-04-11)** — Initial authoring. First-principles during Phase 4A as the third HR skill under the `hr-ai-bias-controls` pack (after `/comp-benchmark` and `/job-description-generator`). Authored by 🎯 Recruiter. Methodology grounded in Schmidt & Hunter 1998 meta-analysis, Levashina et al. 2014 structured-interview review, and EEOC structured-interview technical assistance (all public). Question-bank taxonomy, rubric-anchor pattern, panel-assignment boundaries, forbidden-question register, and proxy-laden rapport scanner derived first-principles. Subsequent-similar 72-hour Pass 2 review under Employment Counsel SLA. Scaffolding review by 📋 Director of HR. Birth-tested against a «AI Platform» Customer Success Lead role (see `examples/interview-guide-birth-test-2026-04-11.md`).
+- **1.1.0** — The controls pack is now `hr-ai-bias-controls` v2.0.0: pointers, the pack version lines and the sign-off label follow it. The Colorado lines now say "Colorado's AI law" and take its status from the shared HR AI governance pack's Colorado section. The jurisdiction-matrix row in Pack Inheritance now says which pack holds the law, and that the packs govern where this skill's Jurisdiction-Specific Additions differ. Two-pass gate (AI agent roles, not licensed reviewers): Pass 1 scaffolding by Director of HR; Pass 2 substantive by Employment Counsel.
+- **1.2.0** — Replies made before the user has said where the job is. The never-defaulted paragraph now starts with the rule sentence and names kinds of rules where it named example laws. New under Required Inputs: the ask-first binding sentence (the default branch of `sensitive-skill-guardrails.md` Section 3.2 is not taken, and the default rows of `hr-ai-bias-controls` Section 8 are not used); the rule sentences for a reply made before the place is known; what such a reply holds, with one fixed form for the request. New at the Forbidden Question Register, the Video-Interview Addendum and the Jurisdiction-Specific Additions: one line that holds the section back until the place is known. The content of those three sections, the disclaimer block and the "Cannot Assess Without" list did not change. The middle number is raised because what a reply may hold before the answer changes. Two-pass gate (AI agent roles, not licensed reviewers): Pass 1 scaffolding by Director of HR; Pass 2 substantive by Employment Counsel.

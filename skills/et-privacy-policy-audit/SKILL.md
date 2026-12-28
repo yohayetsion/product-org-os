@@ -468,7 +468,7 @@ Typical items:
 - Enforceability of {clause} under {specific regulator's current position}
 - Sector-specific privacy regulation (HIPAA, GLBA, FERPA) and its interaction with the disclosures
 - Multi-jurisdictional enforcement prioritization (which regulator would move first on {gap})
-- Novel questions where EDPB / CNIL / ICO guidance is still evolving
+- Novel questions where EDPB / CNIL / UK Information Commission guidance is still evolving (Data (Use and Access) Act 2025, ss. 118-119: since 2026-09-30 the Information Commission holds the functions of the Information Commissioner; guidance issued before that date keeps its ICO title)
 - Whether the processing context matches the actual data flows (that is `data-mapping`)
 - Whether the cookie list in the policy matches the live site (that is `cookie-tracker-audit`)
 - Whether processor DPAs actually contain the commitments the policy implies (that is `dpa-review`)
@@ -584,3 +584,4 @@ Producing output at:
 ## Changelog
 
 - **1.0.0 (2026-04-11)** — Initial authoring. First-principles during Phase 3 Sub-phase 3.0. First privacy-specific skill. Birth-tested against the «AI Platform» public privacy policy (v2026-03-03) as a real pre-launch artifact; bootstrapped the initial 15-dimension audit pattern from the review. Substantive review passed by 🔒 Privacy Counsel on the 72-hour subsequent-similar SLA (A5 `/risk-analysis` and A1 `/contract-review` validated the template pattern earlier in the sub-phase); scaffolding review passed by 📋 Director of Legal Affairs.
+- **2026-11-03** — Step 7 "Cannot Assess Without": the UK regulator is now named the Information Commission, which holds the functions of the Information Commissioner since 2026-09-30 (Data (Use and Access) Act 2025, ss. 118-119); guidance issued before that date keeps its ICO title. One line changed.

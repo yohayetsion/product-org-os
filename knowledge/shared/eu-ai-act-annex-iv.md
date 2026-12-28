@@ -16,13 +16,13 @@ consumers:
 **Sources**: ``compliance-frameworks.md`` (canonical EUR-Lex URLs, AI Office Annex IV templates as they publish)
 **Sensitive**: false (reference material; user-facing outputs derived from it ARE sensitive)
 **Token budget variance rationale**: D14 case (c) — regulatory-scaffolding pack required by `sensitive-skill-guardrails.md` §3 + statutory-citation density inherent to Annex IV's 9-element documentation taxonomy
-**Re-verification cadence**: quarterly (next: 2026-08-18; mandatory re-read on 2026-08-02 **GPAI** enforcement landing, AND on formal adoption / Official Journal publication of the Digital Omnibus high-risk timeline amendments that moved the Annex IV / high-risk landing to 2027-12-02 — provisional agreement 2026-05-07; see §11)
+**Re-verification cadence**: quarterly (next: 2026-08-18; mandatory re-read on 2026-08-02 **GPAI** enforcement landing, AND on formal adoption / Official Journal publication of the Digital Omnibus high-risk timeline amendments that moved the Annex IV / high-risk landing to 2027-12-02 — adopted as Regulation (EU) 2026/1744 of 8 July 2026, OJ L, 2026/1744, 24.7.2026, in force 27 July 2026; the dates it sets checked against its text 2026-11-03; see §11)
 
 ---
 
 **Adapted from**:
 - EU AI Act Annex IV (Regulation (EU) 2024/1689, eur-lex.europa.eu/eli/reg/2024/1689/oj), specifically Annex IV §§1-9 and Article 11 (Technical Documentation obligations for high-risk AI systems)
-- EU AI Act "Digital Omnibus" amendment (provisional agreement Council + Parliament + Commission, 2026-05-07; part of "Omnibus VII"; NOT yet formally adopted / published in the Official Journal as of 2026-06-06) — moves the stand-alone high-risk obligation timeline (to which Article 11 + Annex IV are tied) from 2026-08-02 to 2027-12-02 (see §11)
+- EU AI Act "Digital Omnibus" amendment (provisional agreement Council + Parliament + Commission, 2026-05-07; part of "Omnibus VII"; since adopted as Regulation (EU) 2026/1744 of 8 July 2026, OJ L, 2026/1744, 24.7.2026, in force 27 July 2026; see **Sources consulted** below) — moves the stand-alone high-risk obligation timeline (to which Article 11 + Annex IV are tied) from 2026-08-02 to 2027-12-02 (see §11)
 
 **Source licence**: EU statute + Digital Omnibus amendment proposal / provisional-agreement reporting (public access; no license restriction on reference and summary)
 
@@ -38,6 +38,14 @@ consumers:
 - Added per-pack structural scaffolding per `sensitive-skill-guardrails.md` §3 (disclaimer + jurisdiction + findings + reviewer checklist + cannot-assess-without) for every downstream skill output derived from this pack
 - Added M42 Pass 2 sequencing constraint to prevent statutory-citation drift from the upstream Q2-1.A `ai-act-readiness.md` pack (which is the primary authority on Article 6 + Annex III high-risk classification)
 - ROI framing as "drafting and triage" per `roi-display.md` (NEVER "review acceleration" per the Prohibited Phrasings enumeration in `roi-display.md` Sensitive Skill ROI Framing section)
+
+**Sources consulted**: Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 ("Digital Omnibus on AI"), amending Regulation (EU) 2024/1689 — OJ L, 2026/1744, 24.7.2026 — eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744 (read 2026-11-03; in force 27 July 2026 under its Article 4)
+
+**Source licence**: EU legislation published in the Official Journal; public source, no license restriction on reference and summary
+
+**Our determination**: describes-public-method
+
+**V2V refinements**: the high-risk / Annex IV dates in the header, §2, §6, §7, §9 and §11, and the §11 note on the 2026-12-02 prohibitions and the Article 50(2) transition, are the pack's own wording of the adopted text, citing its new Article 113, Article 5(1), points (ba) and (bb), and Article 111(4); only the short cross-reference in point (bb) is quoted
 
 **Cross-references**: Q2-1.A `ai-act-readiness.md` (PRIMARY authority on high-risk classification + Article 6/Annex III boundary + GPAI obligations); existing `compliance-frameworks.md` (control-to-obligation matrix); Q2-3.3 `csa-ai-controls-matrix.md` (sibling pack — control taxonomy); Q2-3.5 `ai-bom.md` (upstream evidence — AI Bill of Materials feeding Annex IV §2)
 
@@ -85,9 +93,9 @@ The pack feeds three downstream skills with a shared documentation vocabulary:
 
 **Why this pack is operationally live — but the deadline has MOVED.**
 
-> ⚠️ **Date correction (Digital Omnibus, provisional agreement 2026-05-07; see §11):** The original effective-date staging (Article 113) tied most high-risk AI system obligations — including Article 11 (technical documentation) and by extension **Annex IV** — to **2026-08-02**. The Digital Omnibus amendment **moved the stand-alone high-risk (Annex III) landing to 2027-12-02** (a 16-month deferral). Since Article 11 + Annex IV obligations attach to high-risk systems, **the operative Annex IV anchor is now 2027-12-02**, NOT 2026-08-02. This is **agreed but not yet formally adopted / published in the Official Journal** (as of 2026-06-06); verify against the OJ before relying on it. The 2026-08-02 date is UNCHANGED only for **GPAI** enforcement (Articles 51-56) — which Annex IV does not govern.
+> ⚠️ **Date correction (Digital Omnibus, Regulation (EU) 2026/1744; see §11):** The original effective-date staging (Article 113) tied most high-risk AI system obligations — including Article 11 (technical documentation) and by extension **Annex IV** — to **2026-08-02**. The Digital Omnibus amendment **moved the stand-alone high-risk (Annex III) landing to 2027-12-02** (a 16-month deferral). Since Article 11 + Annex IV obligations attach to high-risk systems, **the operative Annex IV anchor is now 2027-12-02**, NOT 2026-08-02. This is in the published text: Regulation (EU) 2026/1744 (OJ L, 2026/1744, 24.7.2026), new Article 113, third paragraph, point (c)(i), in force since 27 July 2026. The 2026-08-02 date is UNCHANGED only for **GPAI** enforcement (Articles 51-56) — which Annex IV does not govern.
 
-For high-risk AI systems placed on the EU market or put into service in the Union on or after **2027-12-02** (the post-Digital-Omnibus high-risk landing; provisional):
+For high-risk AI systems placed on the EU market or put into service in the Union on or after **2027-12-02** (the post-Digital-Omnibus high-risk landing for Annex III systems; 2028-08-02 for Annex I; Regulation (EU) 2026/1744):
 
 - Article 11 technical documentation MUST exist before placement on the market (Article 11(1))
 - Documentation MUST contain at minimum the elements set out in Annex IV (Article 11(1))
@@ -276,7 +284,7 @@ Each subsection states what Annex IV §N requires (pointer-citation only, no sta
 - [ ] §9 (serious incident playbook) operational with Article 73 reporting timeline understood
 - [ ] Conformity assessment route selected per Article 43 (Annex VI vs Annex VII) with counsel sign-off
 - [ ] EU declaration of conformity (§7) signature path identified with counsel
-- [ ] Re-verification cadence set: quarterly review of this pack + sidecar refresh; mandatory re-read on the high-risk / Annex IV enforcement landing (now **2027-12-02** for Annex III per the Digital Omnibus — moved from 2026-08-02; provisional), AND on formal adoption / Official Journal publication of the Digital Omnibus high-risk timeline amendments
+- [ ] Re-verification cadence set: quarterly review of this pack + sidecar refresh; mandatory re-read on the high-risk / Annex IV enforcement landing (now **2027-12-02** for Annex III per the Digital Omnibus — moved from 2026-08-02; Regulation (EU) 2026/1744), AND on formal adoption / Official Journal publication of the Digital Omnibus high-risk timeline amendments (done: OJ L, 2026/1744, 24.7.2026)
 - [ ] Counsel engaged for all `## Cannot Assess Without` items
 
 ## 7. Cannot Assess Without Licensed EU Counsel
@@ -287,7 +295,7 @@ Each subsection states what Annex IV §N requires (pointer-citation only, no sta
 - Whether your post-market monitoring plan (Annex IV §8) satisfies Article 72(3) in detail and proportionality
 - Whether a specific event constitutes a "serious incident" under Article 3(49) requiring Article 73 notification, and the applicable reporting timeline (15 days standard; 2 days for widespread serious incidents or critical infrastructure)
 - Member-state-level implementation differences — Annex IV citations may differ post national transposition; each Member State designates its own market surveillance authority under Article 70
-- The settled effective date for the high-risk / Annex IV landing — the Digital Omnibus moved it from 2026-08-02 to **2027-12-02** (Annex III) and from 2027-08-02 to **2028-08-02** (Annex I) by provisional agreement (2026-05-07), but this is **agreed and not yet formally adopted / published in the Official Journal**; counsel + the OJ govern the settled date (see §11)
+- How the high-risk / Annex IV landing applies to a given system — the Digital Omnibus moved it from 2026-08-02 to **2027-12-02** (Annex III) and from 2027-08-02 to **2028-08-02** (Annex I) (Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026, new Article 113, third paragraph, point (c)); counsel governs how the date applies to the system assessed (see §11)
 - Treatment of legacy systems placed on the market before the high-risk landing (2027-12-02 for Annex III, per the Digital Omnibus; was 2026-08-02) but materially modified after that date
 - Interaction with sectoral regimes (medical device AI under MDR/IVDR, financial-services AI under DORA, automotive AI under UNECE) where sector-specific documentation may extend or modify Annex IV obligations
 - UK adequacy treatment (post-Brexit; UK AI Authority framework is NOT equivalent to the EU AI Act)
@@ -313,7 +321,7 @@ Each subsection states what Annex IV §N requires (pointer-citation only, no sta
 ## 9. V2V Cross-References
 
 **PRIMARY upstream authority**:
-- **Q2-1.A `ai-act-readiness.md`** — high-risk classification (Article 6 + Annex III), GPAI obligations (Articles 53 + 55), effective-date staging through **2028-08-02** (post-Digital-Omnibus disaggregation: GPAI enforcement 2026-08-02 unchanged; stand-alone high-risk Annex III moved to 2027-12-02; Annex I product-embedded moved to 2028-08-02 — all provisional), Article 9 risk management system, conformity assessment routes. M42 sequencing: this pack's Pass 2 substantive review is gated on Q2-1.A Pass 2 GO to eliminate statutory-citation drift.
+- **Q2-1.A `ai-act-readiness.md`** — high-risk classification (Article 6 + Annex III), GPAI obligations (Articles 53 + 55), effective-date staging through **2028-08-02** (post-Digital-Omnibus disaggregation: GPAI enforcement 2026-08-02 unchanged; stand-alone high-risk Annex III moved to 2027-12-02; Annex I product-embedded moved to 2028-08-02 — all in Regulation (EU) 2026/1744, in force 27 July 2026), Article 9 risk management system, conformity assessment routes. M42 sequencing: this pack's Pass 2 substantive review is gated on Q2-1.A Pass 2 GO to eliminate statutory-citation drift.
 
 **Sibling Q2-3 packs**:
 - **`agent-identity.md` (Q2-3.1)** — Annex IV §3 (monitoring, functioning, control) consumes agent-identity audit trail per the lifecycle controls in that pack; high-risk agent systems must produce identity-bound audit per Article 11.
@@ -330,13 +338,13 @@ Each subsection states what Annex IV §N requires (pointer-citation only, no sta
 - `privacy-frameworks.md` — GDPR Article 35 DPIA + AI Act Article 27 FRIA overlap, relevant to §3 (foreseeable unintended outcomes for specific persons or groups).
 - `data-governance.md` — Annex IV §2 dataset documentation discipline at the data-governance-policy layer.
 
-**Sidecar**: ``compliance-frameworks.md`` — AI Office Annex IV template publication status, CEN-CENELEC harmonised standards stack status, Member State transposition status, high-risk / Annex IV enforcement landing tracker (now **2027-12-02** for Annex III per the Digital Omnibus — moved from 2026-08-02; provisional, pending Official Journal publication) plus the separate **2026-08-02 GPAI** enforcement tracker.
+**Sidecar**: `compliance-frameworks.md` — AI Office Annex IV template publication status, CEN-CENELEC harmonised standards stack status, Member State transposition status, high-risk / Annex IV enforcement landing tracker (now **2027-12-02** for Annex III per the Digital Omnibus — moved from 2026-08-02; Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026) plus the separate **2026-08-02 GPAI** enforcement tracker.
 
 ---
 
 ## 11. 2026-06 Delta Update — Digital Omnibus (as of 2026-06-06)
 
-> **Status: provisional agreement, NOT yet formally adopted.** The change below reflects the EU AI Act "Digital Omnibus" amendment (part of "Omnibus VII"), on which the Council, Parliament, and Commission reached **provisional political agreement on 2026-05-07**. Formal adoption and Official Journal publication are expected "in the coming weeks" ahead of 2026-08-02. Until OJ publication, treat the high-risk / Annex IV date below as **agreed but not yet settled law** and verify against the Official Journal before relying on it. If formal adoption changes details, this section requires a future update.
+> **Status: adopted and in force.** The change below reflects the EU AI Act "Digital Omnibus" amendment (part of "Omnibus VII"), on which the Council, Parliament, and Commission reached **provisional political agreement on 2026-05-07**. It was adopted as **Regulation (EU) 2026/1744 of 8 July 2026** ("Digital Omnibus on AI"), published in the Official Journal (OJ L, 2026/1744, 24.7.2026) and in force since **27 July 2026** (its Article 4). The high-risk / Annex IV dates below were checked against that text on 2026-11-03; they are fixed dates, with no trigger.
 
 This section is referenced throughout the pack as **§11** (the in-line date corrections in §2, §6, §7, and §9 point here for the full rationale and sources).
 
@@ -348,8 +356,8 @@ Annex IV technical-documentation obligations are tied to **Article 11**, which i
 
 | Obligation | Old anchor | New anchor | Status |
 |---|---|---|---|
-| **Stand-alone high-risk (Annex III) obligations — incl. Article 11 + Annex IV** | 2026-08-02 | **2027-12-02** (16-month deferral) | Provisional |
-| **Annex I product-embedded high-risk obligations (incl. their Annex IV docs)** | 2027-08-02 | **2028-08-02** | Provisional |
+| **Stand-alone high-risk (Annex III) obligations — incl. Article 11 + Annex IV** | 2026-08-02 | **2027-12-02** (16-month deferral) | Adopted: Regulation (EU) 2026/1744, new Art. 113, third para., point (c)(i) |
+| **Annex I product-embedded high-risk obligations (incl. their Annex IV docs)** | 2027-08-02 | **2028-08-02** | Adopted: Regulation (EU) 2026/1744, new Art. 113, third para., point (c)(ii) |
 | **GPAI obligations (Articles 51-56)** — *Annex IV does NOT govern these* | enforcement 2026-08-02 | **UNCHANGED** — still 2026-08-02 enforcement | In force (obligations); enforcement unchanged |
 
 ### The load-bearing nuance (do not collapse)
@@ -359,7 +367,7 @@ Annex IV technical-documentation obligations are tied to **Article 11**, which i
 
 ### Two new prohibitions + watermarking grace period (context only — not Annex IV obligations)
 
-The Digital Omnibus also adds two new Article-5-family prohibitions (non-consensual intimate imagery generation; CSAM generation) effective **2026-12-02**, and extends the **Article 50 watermarking grace period to 2026-12-02** for systems placed on the market before 2026-08-02. These are NOT Annex IV technical-documentation obligations; they are noted here for completeness and tracked in the primary pack (`ai-act-readiness.md` §15). For prohibited-practice and transparency-marking assessment, route to `ai-act-readiness.md`.
+The Digital Omnibus also adds two new Article-5-family prohibitions, which apply from **2026-12-02**: (1) non-consensual intimate imagery generation (new Article 5(1), first subparagraph, point (ba)), (2) CSAM (child sexual abuse material) generation (point (bb): material or performance within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU). It also sets a **watermarking grace period to 2026-12-02** for systems placed on the market before 2026-08-02 (Article 50(2) marking; a new four-month transition under new Article 111(4), not an extension). Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026. These are NOT Annex IV technical-documentation obligations; they are noted here for completeness and tracked in the primary pack (`ai-act-readiness.md` §15). For prohibited-practice and transparency-marking assessment, route to `ai-act-readiness.md`.
 
 ### Sources
 
@@ -370,7 +378,7 @@ The Digital Omnibus also adds two new Article-5-family prohibitions (non-consens
 
 ### Reviewer flag (sensitive-skill scaffolding)
 
-Because this is a **provisional agreement**, any downstream skill output that states an Annex IV / high-risk effective date MUST carry the caveat "agreed but not yet formally published (Digital Omnibus, provisional agreement 2026-05-07)" and defer to licensed EU counsel + the Official Journal for the settled date. This is reflected in the `## Cannot Assess Without` enumeration (§7).
+Because the amendment is now adopted and published (Regulation (EU) 2026/1744, OJ L, 2026/1744, 24.7.2026), any downstream skill output that states an Annex IV / high-risk effective date MUST cite that act and its Article 113 point (2027-12-02 for Annex III systems, new Article 113, third paragraph, point (c)(i); 2028-08-02 for Annex I systems, point (c)(ii)) and defer to licensed EU counsel on how the date applies to the system assessed. This is reflected in the `## Cannot Assess Without` enumeration (§7).
 
 ---
 

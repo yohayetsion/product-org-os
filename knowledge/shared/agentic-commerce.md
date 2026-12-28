@@ -21,6 +21,7 @@ sensitive: false
 - Mastercard, "Agent Pay" / "Agent Pay for Machines" + Agentic Tokens — mastercard.com press 2026-06.
 - Gartner, "Machine Customers" research line + "60% of brands will use agentic AI… by 2028" (newsroom 2026-01-15) and "Optimize Product Data for Agentic Commerce" (Jan 2026). Gartner numbers are predictions — attribute, do not present as realized fact.
 - Forter "Trusted Agentic Commerce Protocol (TACP)"; Coinbase/Ethereum x402 (A2A x402 extension) for stablecoin agent payments.
+- Sierra blog (sierra.ai/blog), Personal Agent Protocol with Meta (2026-10-06) and its published draft "Poppy" (2026-10-09); Decagon blog (decagon.ai/blog), "Personal Agent Consent & Trust Protocol (PACT)" (2026-10-06). Vendors' own claims; added in cycle 2026-10.
 
 **Source licence**: Public vendor announcements + analyst predictions; per-source terms. No formal OSS license on the announcements; AP2/ACP/x402 specs are open and published on GitHub (goo.gle/ap2, agenticcommerce.dev, google-a2a/a2a-x402).
 
@@ -30,7 +31,7 @@ sensitive: false
 - Marketing-selection complement (§5.6): reframes Gartner's "Optimize Product Data for Agentic Commerce" (Jan 2026) recommendation as an operational feed/offer/merchant-trust optimization job distinct from GEO citation, paired with the `competitive-frameworks.md` §12.5 positioning consequence.
 - Date-stamp-and-verify discipline applied to every vendor/protocol fact (this surface moves monthly).
 
-> ⚠️ **Verify-before-citing.** Every protocol name, partner list, fee figure, and date below is dated to a 2025-09 → 2026-06 source. The agentic-commerce stack is consolidating in real time (protocols merging, fee structures changing, partners shifting). Treat every specific as "reported as of [date]" and re-validate at each refresh cycle before presenting to a customer or in a deliverable.
+> ⚠️ **Verify-before-citing.** Every protocol name, partner list, fee figure, and date below is dated to a 2025-09 → 2026-10 source. The agentic-commerce stack is consolidating in real time (protocols merging, fee structures changing, partners shifting). Treat every specific as "reported as of [date]" and re-validate at each refresh cycle before presenting to a customer or in a deliverable.
 
 ---
 
@@ -62,8 +63,12 @@ The stack is consolidating around a few open protocols plus the card-network rai
 | **Mastercard Agent Pay** / **Agent Pay for Machines** + **Agentic Tokens** | Mastercard | Agent-scoped credentials ("Agentic Tokens") with programmable spend controls; machine-to-machine continuous payments across cards/accounts. | Agent Pay 2025; "for Machines" 2026-06 |
 | **A2A x402 extension** | Google + Coinbase, Ethereum Foundation, MetaMask | Production stablecoin/crypto rail for agent-to-agent payments; extends AP2 core constructs. | 2025-09 |
 | **TACP (Trusted Agentic Commerce Protocol)** | Forter | Fraud/trust layer for agent transactions; complements AP2. | 2025 |
+| **Personal Agent Protocol (draft "Poppy")** | Meta + Sierra; partners named by Sierra: Genesys, Instinct, Rocket, Shopify, Stripe, Walmart | In Sierra's words, an open standard "that defines how personal agents interact with businesses". The evidence read shows an agent-to-business interaction layer; it does not show a payment or checkout function. | Announced 2026-10-06; draft published 2026-10-09 with 35 more design partners (Sierra's claims) |
+| **PACT (Personal Agent Consent & Trust Protocol)** | Decagon | Consent and trust between a person's agent and a business (from the announcement title only; no specification read). | Announced 2026-10-06 (Decagon's claim) |
 
 **BD reading of the landscape**: the card networks (Visa, Mastercard) and the AI platforms (OpenAI, Google) are racing to **set the standard** — and the AI platforms are recruiting payment incumbents as partners rather than disintermediating them (Mastercard, Amex, PayPal, Adyen all appear across both AP2 and the network initiatives). The likely 2026-2027 shape: a small number of interoperable open protocols (AP2/ACP converging on the trust+token primitives) running on top of the existing card rails, with stablecoin rails (x402) as a parallel track. **Pick protocols for interoperability, not for a single platform bet** — "one integration, many agents" (ACP's pitch) is the durable posture.
+
+**Update, cycle 2026-10 (dated; re-verify).** The last two rows sit at a different layer from the rest of the table: how a person's agent deals with a business, not how the payment is made (on the evidence read so far). Two rival drafts were announced on the same day, one co-developed by Meta with Shopify, Stripe and Walmart named as partners, so at this layer the convergence expected in June is not visible yet. BD posture: track which platforms, payment providers and large merchants join which coalition; do not commit integration roadmap or partner terms to either draft until adoption shows; the interoperability rule above applies unchanged. How a business's own service agent handles these contacts is customer-service work (`cs-dir`, `support-lead`); the protocol mechanics belong with `a2a-architecture.md` (`ai-architect`).
 
 ## 4. The Machine Customer (segment lens)
 

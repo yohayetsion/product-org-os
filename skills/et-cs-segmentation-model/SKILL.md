@@ -243,7 +243,7 @@ Pattern 5 Adversarial Review is NOT required for this skill. Segmentation is a c
 
 Every new skill must be birth-tested against a real or synthetic customer portfolio before it is declared v1.0.0 ready. For `/cs-segmentation-model`, the birth test was run against the **«AI Platform» target customer profile** (builder-consumer split, $10/mo individual workspace + $25/mo all-teams bundle) as it exercises all four tiers cleanly — the «Security Vendor» portfolio is enterprise-only and does not test the PLG or Tech-Touch tiers.
 
-The birth test output lives at: `the original private validation artifact`
+The birth test output is not included in this package.
 
 The birth test validates:
 - Axis definition (log-scale ARR bands work for «AI Platform»'s long-tail distribution)
@@ -251,8 +251,6 @@ The birth test validates:
 - Override flags catch the "design partner" and "strategic champion" cases the primary tier alone would miss
 - Capacity calibration surfaces the CSM headcount gap
 - Re-calibration triggers are actionable, not decorative
-
-See the birth test file for the synthetic customer list, step-by-step walkthrough, and a short list of edge cases the skill handled (and one it punted on).
 
 ---
 

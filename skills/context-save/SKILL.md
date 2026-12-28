@@ -166,6 +166,15 @@ Saved to context registry:
 - JSON index updated (topics: api, versioning, compatibility)
 ```
 
+## Role records (E3)
+
+Role-record blocks are written by `/feedback-capture` (step 5b). This skill only:
+- **May** add a view block (`tag: view-open-decision`, see `/feedback-capture` step 5b) to any record that holds the operator's view on an open decision. A view is never fed.
+- **May** withdraw a role record on the operator's word: remove the block. The role-record part is removed; the note stays an ordinary feedback record.
+- **May** apply the affirmed tagging pass, and only the exact affirmed text and hash.
+- **Never** creates a how-to-work block of its own and never edits a block's text. A changed correction is a new record on the same topic key.
+- **Deleting a record entirely** removes the record file, its index row, its entries in `feedback/themes.md` and `context/index.json`, and the mentions in other records. In `context/ids/reservations.jsonl` empty only the reason; keep the number, so it is never used again. Then list what was removed. Removing only the file leaves the row reachable by the keyword search.
+
 ## Instructions
 
 1. Ask what type of content to save (or detect from recent conversation)

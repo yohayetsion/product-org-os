@@ -197,7 +197,7 @@ The adversarial agent produces a numbered findings list. Each finding:
 - When the drafter's time pressure makes two iterations infeasible (accept single-pass Pattern 3 Review)
 - When you lack a named human tiebreaker — without a tiebreaker the pattern deadlocks
 
-> *Relocated 2026-08-15 (DR-2026-262): Pattern 5 relationship to Patterns 3/4 (rationale; the Pattern Selection table below is the binding chooser) — full text in the companion delegation-protocol.md (sibling of this rules directory; imposes nothing, relaxes nothing).*
+> *Relocated 2026-08-15: Pattern 5 relationship to Patterns 3/4 (rationale; the Pattern Selection table below is the binding chooser) — full text in the companion delegation-protocol.md (sibling of this rules directory; imposes nothing, relaxes nothing).*
 
 ---
 
@@ -218,4 +218,4 @@ All patterns use standard Task tool spawning from `agent-spawn-protocol.md` Sect
 
 ## Vision to Value Operating Principle
 
-> "Good delegation amplifies team intelligence. The right pattern at the right time turns individual expertise into collective wisdom."
+> Moved word for word to the companion `rules-reference/delegation-protocol.md` (imposes nothing, relaxes nothing).

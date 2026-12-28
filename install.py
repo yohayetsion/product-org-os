@@ -144,6 +144,8 @@ def main() -> int:
     log("\nProduct Org OS installed into %s" % project)
     log("  - copied %d, updated %d, deleted %d; receipt: %s"
         % (report["copied"], report["updated"], report["deleted"], config.receipt))
+    for name in report["removed"]: log("    Removed: %s" % name)
+    for name in report["removed_unlisted"]: log("    Removed (not in the install ledger): %s" % name)
     log("  - Claude Code: .claude/skills/{audit, context-harvest, pbaw, plan}; Codex: .agents/skills/{...}")
     log("  - the workforce loads its agents, capabilities and knowledge from .pbaw/ (see agent-guide.md)")
     return 0

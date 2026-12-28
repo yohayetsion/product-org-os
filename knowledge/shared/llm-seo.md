@@ -1,5 +1,6 @@
 ---
 pack: llm-seo
+owner: seo-specialist
 consumers:
 - seo-specialist
 ---
@@ -29,7 +30,7 @@ consumers:
 This pack was originally authored Q1 2026 (content lived in `seo-frameworks.md` § Generative Engine Optimization + the `/llm-seo` capability). Q2 2026 H1 landscape developments integrated in this refresh, consolidated into a dedicated pack so `seo-specialist` and `content-strategist` can preload it:
 
 - **amplifying-ai/awesome-generative-engine-optimization** (Jan 2026, CC0, 358 stars) — added as the de facto GEO/LLM-SEO aggregator. Tracker-tool taxonomy (Profound, Goodie, Otterly, AthenaHQ, Scrunch, Rankscale, ZipTie), enterprise platforms (Ahrefs Brand Radar, SEMrush AI Visibility, HubSpot AI Search Grader), agentic-commerce protocols (Google UCP, OpenAI Agentic Commerce Protocol), AI crawler UA lists — all flow from this aggregator.
-- **llms.txt protocol** — coverage added. Status as of 2026-05: emergent, NOT standardized. Pre-RFC. Adopted by Anthropic docs, some Vercel/Cloudflare doc properties; not honored by OpenAI/Google crawlers as a binding directive. Treat as "publish but don't depend on it."
+- **llms.txt protocol** — coverage added (see the llms.txt Protocol section).
 - **AutoGEO** (ICLR 2026 paper, CMU) — first academic open-source content-rewrite framework for AI citation. Closes the loop between trackers (telling you IF you're cited) and rewrite (changing whether you are). Research code, not production-polished.
 - **Brandlight 82.5% schema-citation finding** — Brandlight 2026 report claims pages with structured data (Organization/Article/FAQPage schema) appear in AI Overviews and ChatGPT citations at 82.5% rate vs. ~37% for pages without schema. Single-vendor finding, directionally consistent with Google's own AI Overviews documentation; cite as Brandlight's claim, not as independently replicated.
 - **Google top-link / AI-citation overlap collapse** — per V2V refresh survey §5, the overlap between Google's top-10 organic results and the sources cited in AI Overviews + ChatGPT Browse responses dropped from ~70% (2024 baseline) to <20% (2026). Frames the strategic decision: AI-citation rate is its own metric, not a downstream of traditional rank.
@@ -200,12 +201,14 @@ Schema helps AI engines understand entity relationships and extract structured a
 **llms.txt** is a proposed robots.txt-equivalent for LLM crawlers — a markdown file at the site root that tells AI crawlers which pages to prefer for citation and how to interpret content boundaries.
 
 **Status as of 2026-05**:
-- Proposed by Jeremy Howard (Answer.AI) Sept 2024; gained traction H1 2025
+- Proposed by Jeremy Howard (Answer.AI), Sept 2024
 - Adopted by: Anthropic docs, some Vercel/Cloudflare doc properties, growing developer-tool documentation
 - NOT honored by OpenAI, Google, or Perplexity as a binding directive
 - Pre-RFC, no W3C or IETF standardization track
 
-**Recommendation**: Publish `/llms.txt` because the cost is near-zero and early adopters of standards benefit if standardization happens, but do NOT architect your GEO strategy around it. Treat as a hint, not a contract. Re-evaluate quarterly.
+**Format (llmstxt.org, 2026-12-22)**: H1 is the site name and each H2 opens a link list, so headings in the detail text start at H3. Use absolute URLs, or add an optional `Base URL:` line in the top section; without it, relative links resolve against the file's own URL.
+
+**Recommendation**: Publish `/llms.txt` (near-zero cost), but do NOT build your GEO strategy on it: a hint, not a contract. Re-evaluate quarterly.
 
 **Minimal llms.txt template**:
 ```
@@ -390,7 +393,6 @@ Tie movement to specific content investments (DAF rewrites, schema additions, fo
 ## Common Pitfalls
 
 - Single-vendor empirical claims (Brandlight 82.5%) are directional, not gospel — replicate before betting strategy on them
-- llms.txt is emergent, not standardized — publish but don't depend on it
 - Tracker tools are paid + fragmented — manual audits work fine for <25 target keywords
 - AutoGEO is research code — automate the rewrite step at your own QA cost
 - AI-citation rate movement is noisier than rank tracking — use 3-month moving averages, not month-over-month

@@ -62,12 +62,7 @@ Each agent receives the same context and works independently.
 
 ## Presentation
 
-**See `agent-spawn-protocol.md` Section 10 for presentation requirements.**
-
-Key points:
-- Show each agent's response with attribution
-- Agents speak in first person
-- Synthesis comes AFTER individual voices
+See `agent-spawn-protocol.md`, section 10 (Meeting Mode & Presentation).
 
 ## Guardrails
 

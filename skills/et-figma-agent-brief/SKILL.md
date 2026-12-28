@@ -18,6 +18,8 @@ experimental_last_validated: 2026-04-11
 ## Experimental Banner (ALWAYS display at top of every output)
 
 > **EXPERIMENTAL SKILL.** This skill is a brief-structuring tool for Figma AI (Figma Make, Figma MCP, and sidebar AI actions). Figma AI agent surface area was last validated on **2026-04-11**. Figma is shipping changes quarterly. **Verify current Figma AI behavior before relying on any output from this skill.** If more than 90 days have passed since `experimental_last_validated`, treat the output as stale and re-run the Week-1 probe before use.
+>
+> **STALE: REWRITE DUE (sunset rule triggered, October 2026).** Figma's release notes for 6 Oct 2026 say "The Figma agent is generally available". This skill has never been checked against the Figma agent: every statement in it about what Figma AI can and cannot do comes from a review of the public documentation for Figma Make, Figma MCP and sidebar AI actions (validated 2026-04-11), and the 90-day limit above has also passed. Under this skill's own maintenance rule ("Sunset on any Figma AI major release") it must be rewritten after a fresh probe, not patched. Until then, every brief: (1) carries this notice; (2) names the Figma surface it was written for (Figma Make, Figma MCP or sidebar AI); (3) keeps every item on its out-of-scope list with the human designer, whatever Figma surface it is written for and the Figma agent included, claims neither that the Figma agent can nor that it cannot do those items, and does not present the hand-off steps as true of the Figma agent.
 
 ## Purpose
 
@@ -266,9 +268,11 @@ This skill does NOT use Pattern 4 Debate or Pattern 5 Adversarial Review. There 
 
 **Sunset on any Figma AI major release.** If Figma ships a major Figma Make / MCP reverse-direction / sidebar AI overhaul, this skill must be rewritten, not patched. The probe notes should be re-run from scratch.
 
+**Status, October 2026: sunset triggered, rewrite pending.** The Figma agent became generally available on 6 Oct 2026 (Figma release notes, figma.com/release-notes). No quarterly re-review has been recorded since 2026-04-11, so `experimental_last_validated` stays at 2026-04-11 until a fresh probe of the current Figma AI surfaces, the Figma agent included, is run and the skill is rewritten from it. Do not move that date without the probe.
+
 ## Birth test
 
-This skill's first real output is a brief for the **«Security Vendor» risk-dashboard alert detail card**, saved at `the original private validation artifact`. The birth test exercises:
+This skill's first real output is a brief for the **«Security Vendor» risk-dashboard alert detail card**, whose output is not included in this package. The birth test exercises:
 
 - Surface classification (component, not screen)
 - Library component inventory (with exact names where known)

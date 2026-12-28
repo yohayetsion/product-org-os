@@ -2406,6 +2406,30 @@ def _apply_footnotes_and_crossrefs(md_content: str) -> str:
     return md_content
 
 
+def _hero_subtitle(section_html: str) -> str:
+    r"""Give the first <p> after the hero title the hero-subtitle class.
+
+    Linear-time replacement (2026-12-11) for the regex
+    (</div>\s*(?:<[^p].*?)*?)(<p>)(.*?)(</p>) with re.DOTALL. Its nested
+    quantifier ran for minutes to hours when the first slide had no <p> near the
+    top (four separate hangs, July to December 2026). Same result as the regex:
+    start at the first </div> that is followed, after white space, by <p> or by a
+    tag that does not start with "p"; restyle the first complete <p>...</p> after it.
+    """
+    for m in re.finditer(r'</div>\s*', section_html):
+        nxt = section_html[m.end():m.end() + 3]
+        if nxt == '<p>' or (nxt[:1] == '<' and len(nxt) > 1 and nxt[1] != 'p'):
+            start = section_html.find('<p>', m.end())
+            if start == -1:
+                return section_html
+            end = section_html.find('</p>', start + 3)
+            if end == -1:
+                return section_html
+            return (section_html[:start] + '<p class="hero-subtitle">'
+                    + section_html[start + 3:end] + '</p>' + section_html[end + 4:])
+    return section_html
+
+
 def md_to_mobile_html(md_content: str, title: str, brand_override: str = None, commenting: bool = True, font_scale: float = None) -> tuple:
     """Convert markdown to slide-based HTML presentation (Brand-Adaptive V3 style).
 
@@ -2509,11 +2533,7 @@ def md_to_mobile_html(md_content: str, title: str, brand_override: str = None, c
                 section_html, count=1, flags=re.DOTALL
             )
             # Convert first <p> after hero-title to hero-subtitle
-            section_html = re.sub(
-                r'(</div>\s*(?:<[^p].*?)*?)(<p>)(.*?)(</p>)',
-                r'\1<p class="hero-subtitle">\3</p>',
-                section_html, count=1, flags=re.DOTALL
-            )
+            section_html = _hero_subtitle(section_html)
             slide = f'''<div class="slide{active_class}" data-slide="{i+1}" data-title="{label_text}">
 <div class="brand-bar">
 <div class="brand-logo">

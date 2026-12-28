@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yohayetsion.github.io/product-org-os/schemas/v5.0/charter.schema.json",
-  "title": "Vision to Value Decision Interface Charter",
-  "description": "Charter object schema per Standard §3 + 0.5.B Interface Contract §3.2. Required fields are conditional on charter_state per the state machine.",
+  "$id": "https://decisionprovenancestandard.org/schemas/v5.0/charter.schema.json",
+  "title": "Decision Provenance Standard Decision Interface Charter",
+  "description": "Charter object schema per Standard §3 and §3.2. Required fields are conditional on charter_state per the state machine.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -63,11 +63,11 @@
           "trigger_description": {"type": "string"}
         }
       },
-      "description": "Minimum: 1 outcome-evidence + 1 market-evidence trigger per Vision to Value Ch. 6."
+      "description": "Minimum: 1 outcome-evidence + 1 market-evidence trigger per the Standard's re-decision-trigger requirement."
     },
     "escalation_rule": {
       "type": "string",
-      "description": "Pointer to the Charter's escalation rule (handled by /escalation-rule skill)."
+      "description": "Pointer to the Charter's escalation rule."
     },
     "schedule_of_records": {
       "type": "array",
@@ -80,11 +80,11 @@
     },
     "disclosure_metadata_pointer": {
       "type": "string",
-      "description": "Required when mode_declaration is mode-2 or mode-1-with-embedded-mode-2-summary. Points to the Article 50 disclosure metadata block."
+      "description": "Required when mode_declaration is mode-2 or mode-1-with-embedded-mode-2-summary. Points to the disclosure block (Standard §4.6)."
     },
     "peer_reviewer_pool": {
       "type": "array",
-      "minItems": 3,
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["full_name", "role"],
@@ -94,7 +94,7 @@
           "employer": {"type": "string"}
         }
       },
-      "description": "Minimum 3 named individuals per Layer 3 designation rule (eligibility: substantive expertise + author exclusion + Charter-owner exclusion when author + recusal carve-out)."
+      "description": "Named peer reviewers for the Layer 3 designation rule (eligibility: substantive expertise + author exclusion + Charter-owner exclusion when author + recusal carve-out). The text (Standard §3.2, §3.3) requires neither this field nor a pool size; a pool of at least 3 named individuals is recommended, so that every record keeps an eligible reviewer under the exclusions."
     },
     "use_case_scope_limit_declaration": {
       "type": "object",
@@ -118,7 +118,7 @@
         },
         "hr_of_record_charter_scope_confirmation": {"type": "string"}
       },
-      "description": "Standard §3.1 (rev6 Wave 0d). Required at fields-completed where any record describes a natural person below executive altitude. Enumerated default-permitted scopes; individual-development-coaching carries conditional consent sub-fields. Load-bearing for §6.2.3.1 access-policy binding."
+      "description": "Standard §3.1. Required at fields-completed where any record describes a natural person below executive altitude. Enumerated default-permitted scopes; individual-development-coaching carries conditional consent sub-fields. Load-bearing for §6.2.3.1 access-policy binding."
     },
     "works_council_consultation_record": {
       "type": "object",
@@ -137,7 +137,21 @@
         },
         "outcome_document_pointer": {"type": "string"}
       },
-      "description": "Standard §3.1 (rev6 Wave 0d). Required at fields-completed in EU/UK works-council jurisdictions where altitude is function-leader or below. Conditional, not top-level required."
+      "description": "Standard §3.1. Required at fields-completed in EU/UK works-council jurisdictions where altitude is function-leader or below. Conditional, not top-level required."
+    },
+    "named_employment_counsel_of_record": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "full_name": {"type": "string"},
+          "admission_jurisdiction": {"type": "string"},
+          "engagement_reference": {"type": "string"},
+          "last_attestation_date": {"type": "string", "format": "date"}
+        }
+      },
+      "description": "Standard §3.1 (recommended; not required at any state). Employment counsel for the Charter's scope, one for each jurisdiction the records describe people in: each counsel's name and admission jurisdiction, the engagement reference, and the last_attestation_date of their latest review of the Charter's scope. Not a condition of any Conformance Level; no access-policy binding depends on it."
     },
     "created_at": {"type": "string", "format": "date-time"},
     "closed_at": {"type": ["string", "null"], "format": "date-time"}

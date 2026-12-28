@@ -1,12 +1,14 @@
 # GTM Playbooks
 
 **V2V OS pack on go-to-market motions, launch tiers, channel selection, and 2026 GTM landscape.**
+**Owner**: director-product-marketing
 
 ---
 
 **Adapted from**:
 - Industry-standard GTM methodology (April Dunford "Obviously Awesome" + "Sales Pitch", Bob Moesta JTBD-applied-to-marketing, Reforge GTM curricula) — public methodology
 - 2026 Q2 landscape research per V2V refresh survey §5 (Marketing Team) — GEO/LLM-SEO divergence, AI-SDR market dynamics
+- Forrester, Business Buyers' Insights survey (blog post, 9 Dec 2026) — §7 AI-assisted buying
 - V2V Vision-to-Value GTM-as-Phase-3-Commitment framing
 
 **Source licence**: Public methodology references
@@ -164,7 +166,7 @@ Counter-positioning (per Hamilton Helmer, *7 Powers*) is when an incumbent can't
 
 ## AI-SDR Market Dynamics
 
-**Adapted from**: Public 2025-2026 industry coverage of the AI-SDR pure-play category — the 11x reputational collapse (Q1 2025), the Artisan "Stop hiring humans" billboard backlash (Q2 2025), and the Salesloft-Clari consolidation (Q3 2025). Sources SRC-243, SRC-307, SRC-308, SRC-379, SRC-311.
+**Adapted from**: Public 2025-2026 industry coverage of the AI-SDR pure-play category — the 11x reputational collapse (Q1 2025), the Artisan "Stop hiring humans" billboard backlash (Q2 2025), and the Salesloft-Clari consolidation (Q3 2025). December 2026 update: the Artisan and 11x first-party pages, first seen 22 Dec 2026.
 **Source licence**: per-source terms (public coverage; no formal OSS license). Dated 2025-2026; verify each event against primary coverage before citing externally.
 **V2V refinements**: reframed the collapse as a *channel-economics* lesson about the outbound/SLG motion (§2, §4), not a vendor-scandal narrative; separated the market-dynamics layer (this section) from the deliverability-engineering depth (`deliverability-engineering.md`) and the deal-execution / qualification-under-AI angle (`sales-methodology.md`); added the build-vs-buy AI-SDR decision frame and the reputation-vs-volume tradeoff for GTM-motion choice.
 
@@ -183,6 +185,8 @@ The pure-play AI-SDR category — vendors selling fully-autonomous "AI digital w
 - **Salesloft-Clari consolidation (Q3 2025)** — the signal that the **standalone-outbound-tool category was folding into the broader RevOps / sales-engagement stack**. AI-SDR capability moved from a category to a *feature* inside platforms that already own the workflow, the data, and the deliverability surface.
 
 The through-line is a category re-classification: what was pitched as a durable standalone software category in 2024 was, by end-2025, absorbing into RevOps as an assistive feature. Reported logo churn for pure-play vendors ran high (the landscape survey put it in the ~50-70%/yr range; treat as directional and verify before external citation). For a GTM buyer, high logo churn in a vendor category is itself a signal — you are underwriting the vendor's survival, not just the tool's output.
+
+**December 2026 update.** Two of the pure-plays still sell as standalone products, and both widened beyond outbound (per their own sites, first seen 22 Dec 2026): Artisan sells a roster of named AI employees (Ava runs outbound, Aaron inbound, Aria demos), and 11x sells inbound, outbound and expansion agents, with voice qualification and consented outbound calling. A vendor's site shows what it sells, not what buyers keep. The lesson of this section stands, but the unit changed: treat a pure-play as a roster of AI roles, run the §2 motion-fit test and the §4 channel economics for each role it would take over, and set the human approval gate per role by what that role can damage (sender reputation for outbound, existing customer relationships for expansion).
 
 ### The durable posture: human-in-loop, reputation-bounded
 
@@ -211,10 +215,20 @@ The overlap between Google top-10 organic results and AI-engine citations (ChatG
 - Cross-reference: `geo-playbook.md` pack (sibling) and `/llm-seo` skill.
 
 ### AI-SDR category (pointer)
-The category that promised to replace BDRs/SDRs with AI agents had a messy 2024-2025 and re-priced into a RevOps feature. Full treatment — the pure-play rise-and-collapse (11x, Artisan, Salesloft-Clari), the human-in-loop durable posture, and the build-vs-buy / reputation-vs-volume channel economics — is in the dedicated **§ AI-SDR Market Dynamics** above. Deliverability engineering depth lives in `deliverability-engineering.md`; the qualification-under-AI angle lives in `sales-methodology.md`.
+The category that promised to replace BDRs/SDRs with AI agents had a messy 2024-2025 and re-priced into a RevOps feature; by December 2026, Artisan and 11x sell rosters of AI roles (inbound, outbound, demos, expansion). Full treatment — the pure-play rise-and-collapse (11x, Artisan, Salesloft-Clari), the human-in-loop durable posture, and the build-vs-buy / reputation-vs-volume channel economics — is in the dedicated **§ AI-SDR Market Dynamics** above. Deliverability engineering depth lives in `deliverability-engineering.md`; the qualification-under-AI angle lives in `sales-methodology.md`.
 
 ### AI-native RFP
 Arphie and Tribble are decimating Loopio and Responsive in the RFP-response market. Reported cycle-time drops: 17.5 hours → 6 hours per RFP. For GTM teams selling enterprise, RFP turnaround is becoming a competitive vector — slow RFP response loses deals on velocity alone.
+
+### AI-assisted buying: it feels faster, it is not shorter
+Forrester's Business Buyers' Insights survey (nearly 17,000 buyers; 9 Dec 2026): 85% of buyers who used AI said it accelerated the process, yet they reported a slightly longer purchase cycle than non-users (4.7 months against 4.3). 48% met unreliable AI information, and 99% validated AI findings. Two GTM implications:
+- Do not promise a shorter sales cycle because buyers use AI. The survey shows no shortening; plan cycle length from your own pipeline data.
+- Give buyers proof they can check, because they verify what their AI tells them. GEO visibility (above) gets you into the AI answer; checkable proof survives the buyer's validation step.
+
+For positioning when the buyer is itself an agent, see `competitive-frameworks.md` §12.5.
+
+### Sales-enablement consolidation
+Highspot now states that it is part of Seismic (Highspot's own page, first seen in the December 2026 scan). Check vendor ownership before you commit to a multi-year enablement contract.
 
 ### Marketing Mix Modeling (MMM) re-emergence
 **Google Meridian** (open-source, 2025) and **Meta Robyn** (open-source, 2022) have collapsed what used to be a six-figure consulting engagement into work a single ops engineer can run in-house. Drivers:

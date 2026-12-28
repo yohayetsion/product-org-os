@@ -7,17 +7,17 @@ This knowledge pack defines a reusable 1-5 rubric for scoring a design system, c
 The rubric has four dimensions. Each dimension is scored independently on a 1-5 scale with explicit anchors. Scores are aggregated to produce an overall readiness number, but the per-dimension scores matter more than the aggregate — a strong aggregate that hides a structurally weak dimension (especially machine-readable docs) is a false positive.
 
 This rubric is the shared source of truth for:
-- `/figma-agent-brief` — uses it for library-readiness gate before producing an agent-ready Figma brief
-- `/generative-ui-spec` — uses it for runtime-consumption feasibility before producing a CopilotKit spec
+- `/figma-agent-brief` — gates on two of its dimensions (typed props and variant coverage, each ≥3) before producing a Figma brief
+- `/generative-ui-spec` — a named target; declares no gate yet
 - (Future) `/design-system-audit` — will consume this rubric as its core scoring mechanism
 - Any future Extension Team skill that needs to know whether a target system is agent-consumable
 
 The rubric is reusable across teams. The Design Team authored it, the Design Team owns it, but any team working against a design system (Frontend Dev, UI Designer, Visual Designer, Interaction Designer, AI Architect for runtime questions) can run it and cite its score.
 
-**Owner**: 🎨 Visual Designer (Design Team, Extension)
-**Consumers**: `/figma-agent-brief`, `/generative-ui-spec`, future `/design-system-audit`, Frontend Dev team, UI Designer skills
+**Owner**: Visual Designer (`visual-designer`, Design Team, Extension)
+**Consumers**: `/figma-agent-brief`; Director of Design, UI Designer and Interaction Designer agents; future `/design-system-audit`
 **Source of record**: This file.
-**Evergreen vs dated**: The rubric itself is evergreen. Tool-specific references (CopilotKit, Figma Make, W3C DTCG, Zod) are dated and live in a separate appendix with a forced 6-month re-review calendar note.
+**Evergreen vs dated**: The rubric itself is evergreen. Tool-specific references (CopilotKit, Figma Make, W3C DTCG, Zod) are dated; see the re-review note.
 
 ---
 
@@ -60,7 +60,7 @@ Score each of the four dimensions independently, then compute an aggregate.
 - **4**: Most components have TypeScript interfaces or equivalent machine contracts; a few gaps (legacy components, new additions not yet typed).
 - **5**: Every component has a complete typed contract enforced by TypeScript / Zod / JSON Schema. Build fails on untyped additions.
 
-**How an agent uses this dimension**: At Score 4+ the agent reads the typed contract, picks a value from the enumerated set, and produces output that is valid against the contract. At Score 3 the agent parses the markdown table and guesses whether "enum" means a literal union or free-form string — error rate ~20%. At Score 2 or below the agent has no reliable contract and generates plausible-looking but frequently-wrong output — error rate ~50%.
+**How an agent uses this dimension**: At Score 4+ the agent reads the typed contract, picks a value from the enumerated set, and produces output that is valid against the contract. At Score 3 the agent parses the markdown table and guesses whether "enum" means a literal union or free-form string, sometimes wrongly. At Score 2 or below the agent has no reliable contract and generates plausible-looking but frequently-wrong output.
 
 ### Dimension 2 — Variant Coverage
 
@@ -100,7 +100,7 @@ Score each of the four dimensions independently, then compute an aggregate.
 | skeleton | Above-the-fold async-data components | Recommended |
 | read-only | Form controls in non-editable contexts | Optional |
 
-**How an agent uses this dimension**: At Score 4+ the agent knows every state it must emit output for and never misses the loading/empty/error cases that are the usual failure modes of generated UI. At Score 3 the agent handles the happy path and misses edge cases ~40% of the time. At Score 2 or below the agent produces single-state output and humans discover the missing states in QA.
+**How an agent uses this dimension**: At Score 4+ the agent knows every state it must emit output for and never misses the loading/empty/error cases that are the usual failure modes of generated UI. At Score 3 the agent handles the happy path and often misses edge cases. At Score 2 or below the agent produces single-state output and humans discover the missing states in QA.
 
 ### Dimension 3 — Machine-Readable Docs
 
@@ -246,7 +246,7 @@ The failure mode of silent degradation is worse than the failure mode of stop-an
 
 ### Example: `/figma-agent-brief`
 
-The `/figma-agent-brief` skill produces an agent-ready Figma brief that downstream Figma Make pipelines consume. Its precondition:
+The `/figma-agent-brief` skill produces an agent-ready Figma brief that downstream Figma Make pipelines consume. A full precondition of this kind (live gate: typed props and variant coverage ≥3):
 
 ```yaml
 library_readiness_precondition:
@@ -259,13 +259,13 @@ library_readiness_precondition:
   on_fail: stop_and_report
 ```
 
-When invoked against a library at Score 2.75, the skill stops and emits:
+Against a 2.75 library, a skill holding it would stop and emit:
 
 > "Cannot produce agent-ready brief. Target library scores 2.75 aggregate (3/3/2/3 per dimension). Machine-readable-docs dimension is below the 4 threshold. Upgrade the library to formal schema (JSON Schema for props, DTCG JSON for tokens) before running this skill."
 
 ### Example: `/generative-ui-spec`
 
-The `/generative-ui-spec` skill produces a CopilotKit Presentational runtime spec. Its precondition:
+The `/generative-ui-spec` skill produces a CopilotKit Presentational runtime spec. The precondition this rubric recommends (the skill declares no gate yet):
 
 ```yaml
 library_readiness_precondition:
@@ -284,12 +284,12 @@ The typed-props requirement is stricter because CopilotKit's runtime validator n
 
 ## Integration Points
 
-### Current consumers (as of April 2026)
+### Current consumers (October 2026)
 
 | Skill | Dimension focus | Purpose |
 |-------|-----------------|---------|
-| `/figma-agent-brief` | All four, ≥4 | Agent-ready Figma brief for pipelines |
-| `/generative-ui-spec` | Typed props ≥5, others ≥4 | CopilotKit runtime binding spec |
+| `/figma-agent-brief` | Typed props ≥3, variant coverage ≥3 | Agent-ready Figma brief for pipelines |
+| `/generative-ui-spec` | None declared yet | CopilotKit runtime binding spec |
 | `/design-system-audit` (future) | All four | Score any design system against this rubric, produce an audit report |
 
 ### Potential future consumers
@@ -315,7 +315,7 @@ Any future Extension Team that introduces AI-driven component consumption patter
 - **The rubric measures contract readiness, not design quality.** A library can score 5/5/5/5 and still be ugly, inconsistent, or poorly thought-out. The rubric is necessary, not sufficient, for good design system outcomes.
 - **The rubric assumes the library exists.** Running it against an early-stage system that is still converging is premature. Wait until the library has ≥10 components and a stable token architecture before scoring.
 - **The rubric is pattern-specific.** It is optimized for component libraries consumed at runtime or build time. It does not score icon libraries, illustration systems, or motion libraries cleanly — those need their own rubrics (future work).
-- **The 3/5 threshold is empirical, not theoretical.** It is based on observed failure rates of AI-agent consumption of libraries at each score level as of April 2026. If agent capabilities shift materially — better at parsing prose, better at handling ambiguity — the threshold may move. Re-evaluate annually.
+- **The 3/5 threshold is a scoring principle, not a measured result.** If agent capabilities shift materially — better at parsing prose, better at handling ambiguity — the threshold may move. Re-evaluate annually.
 
 ---
 
@@ -331,7 +331,9 @@ This rubric's evergreen principles (the 1-5 anchors, the four dimensions, the 3/
 
 The integration-points section (which specific skills consume the rubric) and any tool-specific references (CopilotKit, W3C DTCG, Style Dictionary, Figma Make) are dated and should be re-reviewed **every six months**.
 
-**Next forced re-review: October 2026.**
+**Last re-review: 20 October 2026.**
+
+**Next forced re-review: November 2026** (tool names, with design-systems.md).
 
 When re-reviewing:
 - Remove skills that have been deprecated or archived

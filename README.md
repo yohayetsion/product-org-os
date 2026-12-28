@@ -17,7 +17,7 @@ This is a self-declaration for the product named here. The Standard&#39;s Stewar
 </details>
 <p><a href="https://decisionprovenancestandard.org/">Decision Provenance Standard</a></p>
 
-Version 6.2.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, the official Product Org OS logo, and the installation and release documents at the repository root.
+Version 6.3.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, the official Product Org OS logo, and the installation and release documents at the repository root.
 
 ## What it gives you
 
@@ -218,7 +218,7 @@ See [What's new in Product Org OS 6](./whats-new-v6.html) for the full release s
 
 ## What is not included
 
-This repository contains the public product organization. It does not include ProductBeacon's private specialist teams or customer material. The installer creates an empty local `context/` structure for your own decisions and history; no user memory ships in the repository and no telemetry destination is configured.
+This repository contains the public product organization. It does not include ProductBeacon's private specialist teams or customer material. The installer creates an empty local `context/` structure for your own decisions, feedback and history; no user memory ships in the repository and no telemetry destination is configured. What an agent reads there, including other people's words, goes to the AI provider you use. If your project folder is synced or committed to a repository, that service holds a copy too.
 
 ## Documentation
 

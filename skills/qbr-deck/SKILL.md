@@ -49,6 +49,8 @@ This skill supports three modes: **Create**, **Update**, and **Find**.
 
 Create a **Quarterly Business Review (QBR)** for the specified quarter.
 
+**Internal review only.** This template reviews our own quarter. For a review with a customer, do not show activity slides: use the `/value-realization-report` structure, results against the baseline taken before setup started, in the buyer's terms (TSIA, 3 Dec 2026). Leave out its health score and risk sections (4 and 7); those stay internal.
+
 ## Vision to Value Phase
 
 **Phase 5/6: Outcomes & Learning** - QBRs review business outcomes and feed back into strategy.

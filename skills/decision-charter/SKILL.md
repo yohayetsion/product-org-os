@@ -48,7 +48,7 @@ This skill supports three modes: **Create**, **Update**, and **Find**.
 
 ### Mode Behaviors
 
-**CREATE**: If creating a new Decision Interface Charter, choose from named starting points (Data, Engineering, PMM, Customer-Outcome — see "Named Starting Points" section below) OR start from the generic template embedded in this skill for novel decision domains. Named starting points instantiate the 4 canonical Decision Interface Charter classes per V2V book V5.2.2 locked decision D10.
+**CREATE**: If creating a new Decision Interface Charter, start from the Output Structure template in this skill (below). For strategic-bet calls or launch-readiness calls, offer the matching Charter starter instead (`templates/charter-starters/strategic-bets.md` or `templates/charter-starters/launch-readiness.md`): it is off until the user adopts it, and its "Adopting this starter" section sets the steps.
 
 **UPDATE**:
 1. Check document registry first, then search user's structure
@@ -58,22 +58,7 @@ This skill supports three modes: **Create**, **Update**, and **Find**.
 
 **FIND**: Check registry, then search user's folders for charters.
 
-## Named Starting Points
-
-The V2V Standard canonicalizes 4 Decision Interface Charter classes per book V5.2.2 locked decision D10. When creating a new Charter, prefer a named starting point if your decision domain matches one of these four:
-
-| Charter | Template | Decision Class | Default Mode | Default Cadence |
-|---|---|---|---|---|
-| **Data Decision Interface Charter** | `templates/decision-charters/data-charter-template.md` | Data architecture, model design, governance, query/semantic layer | `mode-1` | Monthly cycle |
-| **Engineering Decision Interface Charter** | `templates/decision-charters/engineering-charter-template.md` | Technical architecture, release, tech debt, security architecture | `mode-1` | Release-aligned |
-| **PMM Decision Interface Charter** | `templates/decision-charters/pmm-charter-template.md` | Positioning, GTM motion, messaging, launch strategy | `mode-1-with-embedded-mode-2-summary` | Campaign-aligned |
-| **Customer-Outcome Decision Interface Charter** | `templates/decision-charters/customer-outcome-charter-template.md` | Value realization, retention, expansion, customer health model | `mode-1` | Quarterly |
-
-**Lineage**: The V2V book V5.2.2 Appendix C documents 8 historical Charters from which these 4 were canonicalized per D10. The 8 are preserved book-internally (per R5-L meta-pattern reframe); the 4 above are the substrate's working set for authoring new Charters.
-
 **Cross-reference**: See PRINCIPLES.md → "Standard-as-bridge" for the conceptual frame. The Decision Interface Charter is the **decision instrument** — the single artifact that governs how a recurring decision is made. It is NOT the bridge: the Standard's affirmable/auditable/resumable **records** are the bridge, between the Product Organization's human custodianship of the decision system and the AI tooling participating in it.
-
-**For decision domains outside the 4 canonical classes**: use the generic Output Structure template embedded in this skill (below) and document the rationale for why a new Charter class is warranted.
 
 ---
 
@@ -97,7 +82,7 @@ Decision Interface Charters establish the "rules of engagement" for recurring de
 **Charter ID**: DIC-[YYYY]-[NNN]
 **Version**: 1.0
 **Last Updated**: [Date]
-**Charter Owner**: [Role responsible for this charter]
+**Charter Owner**: [One named person accountable for this charter; not a role, team or agent]
 **Dispatch Mode** (DPS): mode-1 / mode-2 / mode-1-with-embedded-mode-2-summary
 
 ## Decision Scope
@@ -120,7 +105,8 @@ Decision Interface Charters establish the "rules of engagement" for recurring de
 
 ## Accountable Owner
 
-**Role**: [Role, not person name]
+**Name**: [One named person; not a role, team or agent]
+**Role**: [Their role]
 **Authority**: [What they can decide unilaterally]
 **Constraints**: [What requires escalation or consultation]
 
@@ -185,7 +171,7 @@ This decision should be revisited when:
 |----------|---------|--------|-------|
 | [Who needs to know] | [How] | [When] | [Who tells them] |
 
-## Peer Reviewer Pool (DPS Layer 3 — minimum 3 named individuals)
+## Peer Reviewer Pool (DPS Layer 3; mode-1 Charters only)
 
 | Reviewer | Role | Eligibility (substantive expertise + not the record author) |
 |----------|------|------------------------------------------------------------|
@@ -193,7 +179,7 @@ This decision should be revisited when:
 | [Name 2] | [Role] | [why eligible] |
 | [Name 3] | [Role] | [why eligible] |
 
-*Pool < 3 fails commitment-check (Layer 3 designation rule).*
+*Mode-1 Charters only: size the pool as the Standard's reference files say. Leave this section out of a mode-2 Charter.*
 
 ## Charter Review
 
@@ -206,7 +192,7 @@ This decision should be revisited when:
 
 1. Ask about the specific decision type if not clear
 2. Reference any governance documents provided via @file syntax
-3. Ensure accountable owner is a role, not a person
+3. Ensure the accountable owner is one named person, not a role, team or agent
 4. Include specific escalation triggers
 5. Define measurable success criteria
 6. Save in charters/ folder
@@ -223,14 +209,14 @@ Every Charter authored under v5.0 alignment MUST declare its dispatch mode:
 | `mode_declaration` value | When to use |
 |---|---|
 | `mode-1` | Human-Led, AI-Enforced — human authors decisions; AI worker checks against Charter |
-| `mode-2` | AI-Led, Human-Reviewed — AI worker authors decisions; human reviews before action (Article 50 disclosure attaches) |
-| `mode-1-with-embedded-mode-2-summary` | Mode 1 Charter where individual decisions may embed AI-generated summaries (per-decision-record Article 50 disclosure) |
+| `mode-2` | AI-Led, Human-Reviewed — AI worker authors decisions; human reviews before action |
+| `mode-1-with-embedded-mode-2-summary` | Mode 1 Charter where individual decisions may embed AI-generated summaries |
 
 The enum is exhaustive. No fourth mode. If a fourth mode seems needed, escalate to `general-counsel` + Standard amendment, never a runtime workaround.
 
-### Required peer reviewer pool
+### Peer reviewer pool (mode-1 only)
 
-Charters MUST populate `peer_reviewer_pool` with at least 3 named individuals before transitioning to `fields-completed`. Pool < 3 fails commitment-check (per Layer 3 designation rule). Eligibility: substantive expertise + author-exclusion + Charter-owner-exclusion when Charter owner authored + recusal carve-out.
+A mode-1 Charter MUST populate `peer_reviewer_pool` before transitioning to `fields-completed`, sized as the Standard's reference files say. Eligibility: substantive expertise + author-exclusion + Charter-owner-exclusion when Charter owner authored + recusal carve-out. A mode-2 Charter has no peer reviewer pool.
 
 ### Conformance signals emitted
 

@@ -65,7 +65,7 @@ On 2026-05-28 Gainsight announced its entire platform is now agentic ("The Agent
 
 | Component | What it is | Status (as of announcement) |
 |---|---|---|
-| **Gainsight Agent Studio** | Agentic workspace "powered by Claude"; plain-language workflow design for CS agents | Waitlist |
+| **Gainsight Agent Studio** | Agentic workspace "powered by Claude"; plain-language workflow design for CS agents | Waitlist; beta from 2026-10-20 (gainsight.com/press) |
 | **Gainsight CLI** | Admins build CS workflows via coding agents (Claude Code / Codex / Gemini) | Summer 2026 |
 | **Gainsight MCP** | MCP server exposing Gainsight as agent-callable substrate | Live for CS + Staircase (175,000+ tool calls, 96,000+ queries); open beta for Skilljar / Communities / Product Experience |
 

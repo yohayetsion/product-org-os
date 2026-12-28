@@ -98,9 +98,14 @@ done than get a clean bill that isn't true.
    - **Aligned** — deliverables are consistent with each other and the plan; no contradictions, stale references, or claims that disagree across files.
    - **No bugs** — nothing broken: dead links, errors, anything that doesn't render or run.
 3. **Verify, don't assume** — open the files, run the checks, look at the live result. A claim of "done" is not evidence of done.
-4. **Report by severity under Rule 1** — use **Blocker** only for one of its three evidenced conditions. Everything else remains **Important** or **Minor** with a mitigation; severity labels do not vote.
-5. **Fix what's safe and re-verify; flag what you can't.**
-6. **End on GO / NO-GO** and what's still open. Be honest — an explicit "here's what isn't done" beats a clean bill that isn't true.
+4. **Check the checks.** A pass is evidence only if the check could have failed.
+   - **Would it still pass if the change did nothing at all?** If yes, it shows that the step ran, not that it worked. Report it as unproven.
+   - **Every new check is shown to fail once.** Break the thing on purpose, on a copy; confirm the check fails; restore it; confirm the check passes. If that was never shown, show it now or report the check as unproven. On an irreversible step, a check that cannot fail is Rule 1 condition 3.
+   - **A check written by the party whose work it tests** is reported, not proof on its own. It needs the fail-on-purpose run above, or a check by someone else.
+   - **Undo and re-run where it applies.** Where a baseline exists and the work claims to change behaviour, run the same check with the change undone and report both results side by side. Do this before any finding that a problem "was already there". When it is unclear whether behaviour changed, the check runs.
+5. **Report by severity under Rule 1** — use **Blocker** only for one of its three evidenced conditions. Everything else remains **Important** or **Minor** with a mitigation; severity labels do not vote.
+6. **Fix what's safe and re-verify; flag what you can't.**
+7. **End on GO / NO-GO** and what's still open. Be honest — an explicit "here's what isn't done" beats a clean bill that isn't true.
 
 ---
 
@@ -112,15 +117,15 @@ When the target hasn't executed, "verify it ran correctly" is the wrong question
 
 **Read the plan's `## Open Decisions` register before spawning a single reviewer.**
 
-- **A declared register with any `⬜ OPEN` row → stop and return `REWORK-PLAN`**, naming the unanswered entries and pointing back to `/plan` Step 2 (the owner Q&A session). Do not review, do not spawn the panel, **do not answer the open entries yourself.**
-- **No register at all → review it, and state the limitation.** Put this on the verdict verbatim: *"No Open Decisions register present; this review does not attest that the plan's design questions were settled with the owner."* ⛔ **Do not bounce a plan for lacking a register** — that would make you apply `/plan`'s filter test blind to someone else's plan, which is a false-positive engine, and it would bounce every legacy, hand-written, or pre-v1.2.0 plan on arrival.
+- **A declared register with any `⬜ OPEN` row → stop and return `REWORK-PLAN`**, naming the unanswered entries and pointing back to `/plan` Step 2 (the operator Q&A session). Do not review, do not spawn the panel, **do not answer the open entries yourself.**
+- **No register at all → review it, and state the limitation.** Put this on the verdict verbatim: *"No Open Decisions register present; this review does not attest that the plan's design questions were settled with the operator."* ⛔ **Do not bounce a plan for lacking a register** — that would make you apply `/plan`'s filter test blind to someone else's plan, which is a false-positive engine, and it would bounce every legacy, hand-written, or pre-v1.2.0 plan on arrival.
 - **Exception — a plan that declares itself `/plan`-authored and has no register is a defect** → `REWORK-PLAN`. There the register's absence is evidence, not an unknown.
 
-**Why this is a hard stop and not a caveat**: reviewing a plan whose design questions are open audits *the planner's guesses*, and returns confidence in them. The reviewers then bless a shape the owner never chose, and the resulting confidence figure is worse than none — it launders an unmade decision into an approved one. The whole point of `/plan`'s Q&A gate is that the audit sees the plan the owner actually chose.
+**Why this is a hard stop and not a caveat**: reviewing a plan whose design questions are open audits *the planner's guesses*, and returns confidence in them. The reviewers then bless a shape the operator never chose, and the resulting confidence figure is worse than none — it launders an unmade decision into an approved one. The whole point of `/plan`'s Q&A gate is that the audit sees the plan the operator actually chose.
 
 Two things this gate is **not**:
 - **Not a demand that every risk be resolved.** Open *risks* are exactly what Mode B exists to price. Open **decisions** are what it cannot price.
-- **Not applicable to a plan the owner has explicitly told you to review as-is.** If they say "review it with question 3 still open," honor that — **but only where you can quote the instruction.** The verdict records the owner's words verbatim and names which register entries the override covers. **No quote, no override.** Record that the review is conditional on those entries, and which findings would move if they land the other way.
+- **Not applicable to a plan the operator has explicitly told you to review as-is.** If they say "review it with question 3 still open," honor that — **but only where you can quote the instruction.** The verdict records the operator's words verbatim and names which register entries the override covers. **No quote, no override.** Record that the review is conditional on those entries, and which findings would move if they land the other way.
 
 ### The prompt this mode runs (verbatim — the `/plan` pre-execution review)
 

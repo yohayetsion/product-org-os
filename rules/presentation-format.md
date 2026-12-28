@@ -79,7 +79,7 @@ No reveal.js, no CDN JS/CSS. Only Google Fonts link (Manrope + JetBrains Mono).
 ## Presentation Content Guidelines — **EVERY presentation, no exceptions** (MANDATORY)
 
 > ⛔ **SCOPE, restated 2026-08-18 because the earlier wording was read too narrowly.**
-> These guidelines govern **every presentation rendered for the owner** — not "synthesis decks".
+> These guidelines govern **every presentation rendered for the operator** — not "synthesis decks".
 > **Synthesis, options, plans, reviews, status, research, briefs, proposals, reports, one-slide
 > answers, decks for third parties that he will present** — all of it. If it goes through
 > `agent-output-handler.py`, these apply.
@@ -111,4 +111,4 @@ Full background + exemplars: memory `feedback_decks_storytelling_no_lingo_rebuil
 
 ## What This Rule Does NOT Cover
 
-Slide content structure varies per deliverable. This rule governs navigation UX, branding, interaction patterns, and (per the section above) the content guidelines for decks rendered for the owner.
+Slide content structure varies per deliverable. This rule governs navigation UX, branding, interaction patterns, and (per the section above) the content guidelines for decks rendered for the operator.

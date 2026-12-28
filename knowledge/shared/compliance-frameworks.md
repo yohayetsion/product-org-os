@@ -142,10 +142,10 @@ Each framework below is cited by its stable structural elements (article numbers
 **Stable structural elements**:
 - **Consumer rights**: Right to know, right to delete, right to correct, right to opt-out of sale/sharing, right to limit use of sensitive personal information, right to non-discrimination.
 - **Business obligations**: Privacy notice at or before collection, response procedures for consumer requests, data minimization, purpose limitation.
-- **Automated Decision-Making Technology (ADMT) rules**: CPRA authorizes rules on automated decision-making and profiling. Draft rules have been proposed by the CPPA; final rules are not yet in effect as of the pack's last update (see the embedded current-status authority for current status).
+- **Automated Decision-Making Technology (ADMT) rules**: CPRA authorizes rules on automated decision-making and profiling. The CPPA has adopted ADMT rules, together with risk-assessment and cybersecurity-audit rules, with staggered compliance dates (see the embedded current-status authority for current status and dates).
 - **Sensitive personal information**: A defined category with additional use restrictions and opt-out rights.
 
-**Why it appears in the mapping**: The ADMT rules, once finalized, will create US-state-level obligations on AI systems making automated decisions about California consumers, structurally parallel to GDPR Article 22.
+**Why it appears in the mapping**: The ADMT rules create US-state-level obligations on AI systems making automated decisions about California consumers, structurally parallel to GDPR Article 22.
 
 **Non-overlap with AI frameworks**: CCPA/CPRA is a state consumer privacy regime. It does not address general-purpose AI governance, only AI systems insofar as they process California consumer personal information or make automated decisions.
 
@@ -173,9 +173,9 @@ Each framework below is cited by its stable structural elements (article numbers
 
 **Stable structural elements**:
 - **Four risk tiers**:
-  - **Unacceptable risk** (Article 5) — prohibited AI practices (social scoring, manipulative techniques exploiting vulnerabilities, untargeted scraping for facial recognition databases, real-time remote biometric identification in public spaces by law enforcement with narrow exceptions, emotion recognition in workplace/education, categorization of natural persons based on biometric data to infer sensitive attributes, predictive policing based on profiling alone).
+  - **Unacceptable risk** (Article 5) — prohibited AI practices (social scoring, manipulative techniques exploiting vulnerabilities, untargeted scraping for facial recognition databases, real-time remote biometric identification in public spaces by law enforcement with narrow exceptions, emotion recognition in workplace/education, categorization of natural persons based on biometric data to infer sensitive attributes, predictive policing based on profiling alone; from 2026-12-02 also generation of non-consensual intimate imagery or child sexual abuse material, points (ba) and (bb) added by Regulation (EU) 2026/1744 — see the embedded current-status authority).
   - **High risk** (Article 6 + Annex I + Annex III) — AI systems used as safety components of regulated products (Annex I) or in listed sensitive domains (Annex III: biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration, administration of justice, democratic processes).
-  - **Limited risk** (Article 52) — transparency obligations for specific AI systems interacting with humans (chatbots, emotion recognition, deepfakes, synthetic content).
+  - **Limited risk** (Article 50) — transparency obligations for specific AI systems interacting with humans (chatbots, emotion recognition, deepfakes, synthetic content).
   - **Minimal risk** — most AI applications; no specific obligations beyond voluntary codes of conduct.
 - **High-risk system obligations** (Articles 8-15):
   - Risk management system
@@ -280,7 +280,7 @@ This table is the authoritative mapping between the 6 AI control categories (fro
 | 7 | Pre-deployment evaluation (DPIA for automated decision-making) | Data protection impact assessment for high-risk processing | GDPR Article 35 | DPIA document, risk assessment, mitigation plan |
 | 8 | Pre-deployment evaluation (NIST AI RMF MEASURE function) | Measure identified AI risks | NIST AI RMF MEASURE | Risk measurement documentation, measurement methodology |
 | 9 | Runtime guardrails (input validation and prompt injection defense) | Cybersecurity obligation | EU AI Act Article 15 | Guardrail design documentation, penetration test results |
-| 10 | Runtime guardrails (output filtering and content moderation) | Transparency obligation for AI-generated content | EU AI Act Article 52 | Content filter policy, moderation logs |
+| 10 | Runtime guardrails (output filtering and content moderation) | Transparency obligation for AI-generated content | EU AI Act Article 50 | Content filter policy, moderation logs |
 | 11 | Runtime guardrails (human-in-the-loop for consequential actions) | Human oversight obligation | EU AI Act Article 14 | HITL design documentation, escalation procedures |
 | 12 | Runtime guardrails (autonomy boundary enforcement) | Autonomy creep risk category | Singapore Agentic AI Governance (Risk 2) | Boundary control design, tool access controls, scope logs |
 | 13 | Runtime guardrails (access control to AI system) | Logical access control | SOC 2 CC6; ISO 27001 A.5.15, A.8.3; ISO 42001 Annex A | Access control policy, access review records, MFA evidence |
@@ -288,7 +288,7 @@ This table is the authoritative mapping between the 6 AI control categories (fro
 | 15 | Observability (input/output capture for audit) | Records of processing activities | GDPR Article 30 | RoPA, audit log specifications |
 | 16 | Observability (model drift detection) | Post-market monitoring obligation | EU AI Act Article 72 | Drift detection dashboards, drift alert records |
 | 17 | Observability (NIST AI RMF MEASURE — continuous) | Continuous measurement of AI risks | NIST AI RMF MEASURE | Continuous monitoring design, measurement frequency documentation |
-| 18 | Observability (transparency to affected individuals) | Transparency obligation for AI interaction | EU AI Act Article 52; GDPR Article 22(3) | User-facing disclosures, decision explanation capability |
+| 18 | Observability (transparency to affected individuals) | Transparency obligation for AI interaction | EU AI Act Article 50; GDPR Article 22(3) | User-facing disclosures, decision explanation capability |
 | 19 | Incident response (AI incident reporting) | Serious incident reporting obligation | EU AI Act Article 73 | Incident log, regulator notification procedure, 15-day reporting SLA |
 | 20 | Incident response (breach notification when personal data involved) | Personal data breach notification | GDPR Articles 33-34 | Breach register, 72-hour notification procedure |
 | 21 | Incident response (NIST AI RMF MANAGE function) | Manage identified AI risks via response | NIST AI RMF MANAGE | Incident response plan, response playbooks |
@@ -318,7 +318,7 @@ Given an AI system or organization seeking to build a compliance posture, which 
 | System deployed in EU or processes EU residents' data | GDPR, EU AI Act |
 | System deployed in UK | UK GDPR, UK AI regulatory approach (outcomes-based, sector regulators) |
 | System deployed in Singapore | IMDA Model AI Governance Framework, IMDA Agentic AI Framework (voluntary) |
-| System processes California consumer data | CCPA/CPRA (including ADMT rules when in force) |
+| System processes California consumer data | CCPA/CPRA (including ADMT rules; compliance dates in the embedded current-status authority) |
 | System processes US health data | HIPAA |
 | System deployed at US federal agency | NIST AI RMF (directed), sector-specific framework |
 | Israeli banking institution | PPL + Directive 361 |
@@ -470,7 +470,7 @@ Re-verify immediately when ANY of the following occur:
 - **Case law** — A published decision by a court or supervisory authority reinterprets a framework obligation in a way that changes how it maps to controls.
 - **Enforcement action** — A regulator takes enforcement action under a covered framework that reveals a previously-unflagged interpretation or scope question.
 - **Framework revision** — A standards body publishes a revision to a covered framework (new ISO edition, NIST framework version update, AICPA TSC revision).
-- **Effective date approaches** — An obligation becomes applicable (e.g., EU AI Act high-risk system obligations applying 2026-08-02). Verify that the embedded current-status authority reflects the status change.
+- **Effective date approaches** — An obligation becomes applicable (e.g., EU AI Act Annex III high-risk system obligations applying 2027-12-02). Verify that the embedded current-status authority reflects the status change.
 
 ### 7.3 Re-verification procedure
 

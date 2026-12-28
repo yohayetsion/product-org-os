@@ -69,25 +69,11 @@ Inline commenting is always enabled in all presentations (no flag needed).
 
 ### Single Agent
 
-```
-1. User: "ext-architecture review the PRD"
-2. Agent creates: "examples/architecture-review.md"
-3. Run handler on that file → browser opens
-```
+> Moved word for word to the companion `rules-reference/agent-output-automation.md` (imposes nothing, relaxes nothing).
 
 ### Multi-Agent (Parallel)
 
-```
-1. User: "/pbaw evaluate the launch plan"
-2. The harness spawns product-manager, director-product-marketing, product-operations (each saves their own file)
-3. DO NOT run handler after each agent
-4. Synthesize into one storytelling MD: "examples/launch-plan-evaluation.md"
-   - Narrative structure, not agent-by-agent sections
-   - Tells the story: context → key findings → tensions → recommendations
-5. Run handler ONCE on the synthesis file → browser opens
-```
-
----
+> Moved word for word to the companion `rules-reference/agent-output-automation.md` (imposes nothing, relaxes nothing).
 
 ## Self-Check (MANDATORY)
 
@@ -109,8 +95,4 @@ After completing ANY agent task that produced a file, ask:
 
 ## File Locations
 
-| Component | Path |
-|-----------|------|
-| Handler script | `agent-output-handler.py` |
-| Presentations output | `presentations\` (GitHub: `your-org/presentations`) |
-| This rule | `.claude\rules\agent-output-automation.md` |
+> Moved word for word to the companion `rules-reference/agent-output-automation.md` (imposes nothing, relaxes nothing).

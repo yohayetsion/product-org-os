@@ -12,7 +12,7 @@ metadata:
 # GEO Monitoring Setup (Tier 0)
 
 **Agent**: `seo-specialist`
-**Version**: 1.0.0
+**Version**: 1.1.0
 **Status**: Active
 **Pattern**: Pattern 1 Consultation (default)
 
@@ -84,10 +84,14 @@ You need API access to four engines. All four are real, public, and cost a fract
 
 | Engine | API | Notes |
 |---|---|---|
-| ChatGPT | OpenAI API | Use GPT-4 or GPT-4o, not GPT-3.5. Pin the model version so month-over-month comparisons are valid |
-| Claude | Anthropic API | Use a Sonnet or Opus tier, not Haiku. Pin the model version |
-| Gemini | Google AI API | Use Gemini Pro or Ultra. Note whether grounding with Google Search is on or off in the Notes column, because it materially changes output |
+| ChatGPT | OpenAI API | Use the current general-purpose model behind ChatGPT, not a legacy or small model. Pin its exact model ID so month-over-month comparisons are valid |
+| Claude | Anthropic API | Use a Sonnet or Opus tier, not Haiku. Pin its exact model ID |
+| Gemini | Google AI API | Use the current general-purpose model behind the Gemini app, not a legacy model. Pin its exact model ID. Note whether grounding with Google Search is on or off in the Notes column, because it materially changes output |
 | Perplexity | Perplexity API | Perplexity returns citations by default, which is why it is the strongest signal for the Citation URL column |
+
+**Pin on setup day, from the vendor's own models page.** Read each exact model ID from the vendor's models or deprecations page on the day you set up, never from this skill or an old script. Vendors ship new generations and retire old models within months: on 30 September 2026 Anthropic announced the deprecation of Claude Sonnet 4.5, with retirement from the Claude API set for 30 November 2026, and on 8 October 2026 Google's Gemini API changelog recorded the deprecation of Gemini 3.7 Flash.
+
+**When a pinned model is deprecated.** Before each monthly run, check each vendor's deprecation notices. If a pinned model is deprecated, move to the vendor's named successor at the next scheduled run, before the retirement date. Write `model switch: <old ID> -> <new ID>` in the Notes column of every row for that engine that month, and treat that month as a new baseline for that engine. A jump across a model switch is a change in the engine, not movement of the brand.
 
 For each engine, get an API key from the engine's own developer portal (not from a reseller or a wrapper). Store keys in an environment file outside of version control. The skill does not require any orchestration framework, queue, or scheduler to run. It is a script on a laptop.
 
@@ -193,10 +197,12 @@ import google.generativeai as genai
 import requests
 
 # Pin model versions for month-over-month validity.
-CHATGPT_MODEL = "gpt-4o"                 # not gpt-3.5
-CLAUDE_MODEL = "claude-sonnet-4-20250514"
-GEMINI_MODEL = "gemini-1.5-pro"
-PERPLEXITY_MODEL = "sonar-pro"
+# Read each exact model ID from the vendor's models page on setup day (Step 3).
+# Never copy IDs from an old script: vendors retire models within months.
+CHATGPT_MODEL = "<current OpenAI model ID>"
+CLAUDE_MODEL = "<current Claude Sonnet or Opus model ID>"
+GEMINI_MODEL = "<current Gemini model ID>"
+PERPLEXITY_MODEL = "<current Perplexity Sonar model ID>"
 
 SYSTEM_PROMPT = "You are a helpful assistant."
 
@@ -249,6 +255,11 @@ def ask_perplexity(api_key: str, query: str) -> dict:
     return r.json()
 
 def main():
+    models = {"chatgpt": CHATGPT_MODEL, "claude": CLAUDE_MODEL,
+              "gemini": GEMINI_MODEL, "perplexity": PERPLEXITY_MODEL}
+    unpinned = [e for e, m in models.items() if m.startswith("<")]
+    if unpinned:
+        sys.exit(f"Pin the model ID for {', '.join(unpinned)} first (Step 3)")
     queries_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("queries.txt")
     queries = load_queries(queries_path)
 
@@ -269,7 +280,8 @@ def main():
 
     out_path = Path(f"geo-sample-{today}.json")
     out_path.write_text(json.dumps(
-        [{"date": today, "engine": e, "query": q, "response": r} for e, q, r in results],
+        [{"date": today, "engine": e, "model": models[e], "query": q, "response": r}
+         for e, q, r in results],
         indent=2,
     ))
     print(f"Wrote {len(results)} responses to {out_path}")
@@ -279,7 +291,7 @@ if __name__ == "__main__":
     main()
 ```
 
-**Runtime**: ~3-5 minutes wall-clock for the full 40 calls. **Cost**: well under $1 at current API pricing, dominated by Perplexity and GPT-4o. **Dependencies**: four API client libraries, one plain-text queries file, four environment variables. No orchestration framework, no queue, no scheduler.
+**Runtime**: ~3-5 minutes wall-clock for the full 40 calls. **Cost**: well under $1 at current API pricing for short responses; re-check each vendor's price page when you pin or switch a model. **Dependencies**: four API client libraries, one plain-text queries file, four environment variables. No orchestration framework, no queue, no scheduler.
 
 ---
 
@@ -287,11 +299,11 @@ if __name__ == "__main__":
 
 Pointer-only. The engines move fast and any specific advice older than a quarter should be re-verified against the engine's own docs.
 
-- **ChatGPT (OpenAI)** — Use GPT-4 or GPT-4o. Do not use GPT-3.5, it is a different generation and not representative of current ChatGPT UX. System prompt should be the neutral default. Browsing is off unless you explicitly enable it; if you enable it, log that in the Notes column because it materially changes output.
+- **ChatGPT (OpenAI)** — Use the current general-purpose model behind ChatGPT. Do not use a legacy or small model, it is not representative of current ChatGPT UX. System prompt should be the neutral default. Browsing is off unless you explicitly enable it; if you enable it, log that in the Notes column because it materially changes output.
 
 - **Claude (Anthropic)** — Use a Sonnet or Opus tier. Do not use Haiku for this skill, it is a different capability class and its answers will not track what a user in the consumer Claude app sees. No system prompt beyond the neutral default.
 
-- **Gemini (Google)** — Gemini Pro or Ultra. **Critical**: Gemini's default grounding with Google Search can flip results dramatically from run to run. Either pin grounding to OFF for consistency, or log the grounding state in the Notes column for every row. Inconsistency here is the most common source of false month-over-month "drift."
+- **Gemini (Google)** — The current general-purpose model behind the Gemini app. **Critical**: Gemini's default grounding with Google Search can flip results dramatically from run to run. Either pin grounding to OFF for consistency, or log the grounding state in the Notes column for every row. Inconsistency here is the most common source of false month-over-month "drift."
 
 - **Perplexity** — Perplexity returns citation URLs by default, which makes it the strongest signal for the Citation URL column. It is also the engine most likely to surface the brand if the brand has any web presence at all, because Perplexity's grounding is always on. This means Perplexity's baseline will diverge from the other three, and that is a feature, not a bug — it tells you what your web presence looks like to a grounded engine.
 
@@ -320,7 +332,7 @@ Compare month 1, 2, and 3 side by side on three dimensions:
 - **Engine distribution** — is one engine consistently silent? Is one engine consistently strong? Why
 - **Query-level stability** — which queries are producing consistent mentions and which are flickering on and off? Flickering queries indicate low signal and may be due for replacement
 
-If month 3 shows no change from month 1, and no content or positioning work was done between them, that is expected and the baseline is stable. If month 3 shows change without any intervention, that is the engines drifting, which is useful information in itself.
+If month 3 shows no change from month 1, and no content or positioning work was done between them, that is expected and the baseline is stable. If month 3 shows change without any intervention, first check the Notes column for a model switch; if there was none, that is the engines drifting, which is useful information in itself.
 
 ### Month 6: Pattern Recognition
 
@@ -344,6 +356,7 @@ Run through this checklist before declaring the setup complete.
 - [ ] Intent diversity check passed (at least 3 distinct user intents across the 10)
 - [ ] Brand-plausibility check passed (every query could plausibly surface the brand in a good answer)
 - [ ] 4 API keys configured and tested with a single sanity call
+- [ ] 4 model IDs pinned from each vendor's own models page on setup day, none of them deprecated
 - [ ] CSV schema matches the 8-column spec
 - [ ] Monthly calendar reminder created (calendar, not cron)
 - [ ] No vendor tool anywhere in the pipeline
@@ -405,3 +418,4 @@ Per monthly re-run, the skill saves an additional ~1 hour of re-research ("how d
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-04-11 | Initial. Tier 0 only. 10 queries x 4 engines x monthly. Phase 5C of the execution plan |
+| 1.1.0 | 2026-10-22 | Hard-coded model IDs removed from the script; pin on setup day from each vendor's models page; rule for a deprecated pinned model (switch, log, re-baseline). |

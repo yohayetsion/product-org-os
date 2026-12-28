@@ -1,6 +1,7 @@
 # Discovery Methods
 
 **V2V OS pack on continuous discovery, JTBD, customer research, and assumption validation.**
+**Owner**: product-manager
 
 **Adapted from**:
 - Continuous Discovery (Teresa Torres, "Continuous Discovery Habits") -- public methodology
@@ -60,7 +61,7 @@ The argument for cadence over depth: a single deep research project gives you a 
 
 ### Outcome-Anchored
 
-At the top of every discovery effort sits a **Desired Outcome** — a measurable business or product outcome, NOT a feature. "Increase 30-day retention from 35% to 50%" is an outcome. "Build a notification system" is not. The discovery work asks: what opportunities, if addressed, would move this outcome?
+Discovery is best anchored to a **Desired Outcome**: a measurable business or product outcome, NOT a feature. Torres (16 Dec 2026) revised her guidance: discovery can also start from a need or from a solution a leader prescribed. Then apply the same habits at that scope and, as our own addition, name the outcome that solution should move. "Increase 30-day retention from 35% to 50%" is an outcome. "Build a notification system" is not. The discovery work asks: what opportunities, if addressed, would move this outcome?
 
 This pack pairs with `prioritization.md`: prioritization frameworks rank work against the outcome.
 

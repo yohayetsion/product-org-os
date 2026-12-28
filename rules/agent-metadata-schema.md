@@ -154,6 +154,4 @@ Re-run on every quarterly refresh to detect Tier-1 growth and trigger M50 retier
 
 ## Enforcement
 
-- the metadata update helper applies schema uniformly (dry-run mode available)
-- the metadata validation helper validates metadata ↔ body prose consistency
-- the body-section generation helper creates starter body sections from mapping data
+> Moved word for word to the companion `rules-reference/agent-metadata-schema.md` (imposes nothing, relaxes nothing).

@@ -42,3 +42,13 @@ Precedent (Capability Embed, 2026-07-13): `ai-architect` measured 27k (over nomi
 | `compliance-officer` | 36,076 | OVER | (a) regulatory-density |
 
 The remaining 21 agents (20k-35k) need either variance rationale added or M50 retiering.
+
+---
+
+<!-- from agent-metadata-schema · REFERENCE-MOVE · B22 option B, release B (J1 ask 12): Enforcement -->
+
+## Enforcement
+
+- `update-skill-frontmatter.py` applies schema uniformly (dry-run mode available)
+- `audit-agent-references.py` validates metadata ↔ body prose consistency
+- `generate-body-sections.py` creates starter body sections from mapping data

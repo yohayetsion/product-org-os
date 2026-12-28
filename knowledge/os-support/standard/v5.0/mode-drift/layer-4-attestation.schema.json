@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yohayetsion.github.io/product-org-os/schemas/v5.0/layer-4-attestation.schema.json",
+  "$id": "https://decisionprovenancestandard.org/schemas/v5.0/layer-4-attestation.schema.json",
   "title": "mode_classification_attestation — Layer 4 Named Human Attestation",
-  "description": "Structured object (NOT scalar — scalar invites copy-paste; object forces sub-fields to populate). Per Mode-Drift sub-spec FINAL Layer 4 + General Counsel refinement. Load-bearing for Day-3 binary scope-check criterion.",
+  "description": "Structured object (NOT scalar — scalar invites copy-paste; object forces sub-fields to populate). Per the Standard's Mode-Drift Layer 4 attestation. Load-bearing for the final-mode binary scope-check criterion.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -29,7 +29,7 @@
     "attestor_employer": {
       "type": "string",
       "minLength": 1,
-      "description": "Legal entity employing the attestor. Capacity cabining language binds liability to the employer."
+      "description": "Legal entity employing the attestor."
     },
     "attestation_timestamp": {
       "type": "string",
@@ -54,7 +54,7 @@
     "attestor_capacity": {
       "type": "string",
       "enum": ["employee", "contractor", "officer", "director"],
-      "description": "Load-bearing for liability analysis. Officer/director capacity carries different indemnification surface than employee/contractor."
+      "description": "The capacity in which the attestor signed."
     }
   }
 }

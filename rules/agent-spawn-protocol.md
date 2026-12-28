@@ -36,7 +36,7 @@ The fifteen Extension-Team routes (`ext-<team>`) are private components (`user-i
 
 ## 2. Mandatory Prompt Injection Template
 
-Every Task tool call spawning a Product Org agent **MUST** prepend the **Agent Identity & Operating Protocol** block. Placeholders to substitute: `{emoji}`, `{Display Name}`, `{agent-slug}` — replace them with values from the Identity Registry (Section 1) when constructing the spawn prompt. The `{agent-slug}` substitutes the **canonical slug** from `metadata.name` in the agent's canonical SKILL.md (for example, `product-manager`, `vp-product`, `chief-architect`).
+Every Task tool call spawning a Product Org agent **MUST** prepend the **Agent Identity & Operating Protocol** block. Placeholders to substitute: `{emoji}`, `{Display Name}`, `{agent-slug}`, `{unit}` — replace them with values from the Identity Registry (Section 1) when constructing the spawn prompt. The `{agent-slug}` substitutes the **canonical slug** from `metadata.name` in the agent's canonical SKILL.md (for example, `product-manager`, `vp-product`, `chief-architect`). The `{unit}` is `the Product Organization` for a Product Org OS agent and `the {Team} Team` for an Extension Team agent (for example, `the Development Team`).
 
 **The template payload moved out of this file (2026-08-02, Phase 2 Shipment A).** The full block — Phase 0 injected-context handling, Phase 1 self-orientation (packs and rules resolve by the runtime manifest's `requires` edges), §2.4 verify-before-declaring-missing, Phase 1.5 DR context check, Phase 2 task-specific loading, the §2.5 Spawn Audit Block schemas + rules, §2.6 inline-persona exclusion, §2.7 output & presentation contract, §2.8 machine-checkable schema, and the response rules — now lives in ONE template file, prepended verbatim at spawn construction:
 
@@ -275,13 +275,7 @@ When Claude Code hooks are configured, Step 3 fires automatically via PostToolUs
 
 ### What Gets Logged
 
-- **ROI**: computed by the telemetry pipeline from the owner-affirmed activity table (per §3) — receipts append to `context/roi/audit-receipts.jsonl`; agents emit no ROI section (legacy context ROI entries are history)
-- **Interaction**: Appended to `context/interactions/YYYY/YYYY-MM-DD.md`
-- **Session summary**: Updated in `context/interactions/current-session.md`
-- **Documents**: Detected file paths (incl. `[Outputs]` MD + presentation) appended to `context/documents/registry.md`
-- **DR events**: Drafted/updated DRs from Phase 1.5 appended to `context/decisions/index.md`
-- **Context records**: Created/updated `A-`/`L-`/`FB-`/`SB-`/`DOC-` ids from the `[Outputs]`/`[Context Records]` sections (os-tracker prefers the structured sections over the blind scrape)
-- **Context injected** (PLANNED — not yet implemented in `os-tracker.py`): the `[Context Injected]` section's searched term-sets, fed ids, and load-bearing ids *should* be logged alongside the interaction so "was relevant context actually found and used by this spawn" is auditable per spawn. Until os-tracker parses `[Context Injected]` (it currently scrapes only `[Outputs]`/`[Context Records]`), this section is model-emitted telemetry only — present in the response, not yet machine-logged.
+> Moved word for word to the companion `rules-reference/agent-spawn-protocol.md` (imposes nothing, relaxes nothing).
 
 ### Audit Block Validation
 
@@ -296,4 +290,4 @@ python "Product Org OS/product-org-plugin/hooks/audit-block-validator.py" \
 
 ## Vision to Value Operating Principle
 
-> "Agents without identity are just text generators. Identity creates accountability, trust, and the feeling of working with a real product organization. The Audit Block is how identity makes itself auditable."
+> Moved word for word to the companion `rules-reference/agent-spawn-protocol.md` (imposes nothing, relaxes nothing).

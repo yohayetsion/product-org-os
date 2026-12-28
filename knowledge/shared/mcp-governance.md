@@ -12,11 +12,11 @@ consumers:
 **Version**: 1.0.0
 **Type**: knowledge-pack (operationally sensitive, not legally sensitive)
 **Owner**: chief-architect (primary) + it-security-policy (substantive co-owner)
-**Last updated**: 2026-05-18 (Q2-3.2, Wave 1)
+**Last updated**: 2026-10-20 (cycle 2026-10 review — §5.7 dual-era servers, SDK lines, ended upstreams; prior: 2026-06-24 §5.6 RC auth + migration governance; 2026-06-06 §5.5 NSA guidance; 2026-05-18 Q2-3.2, Wave 1)
 **Consumers**: `chief-architect`, `security-architect`, `cio`, `it-security-policy`, `compliance-officer`, `ai-architect`, `data-architect`, `tech-lead`, `enterprise-systems`, downstream skills `/ai-control-audit`, `/risk-analysis`, `/compliance-audit` (when `--framework=mcp` or `--framework=iso42001` or `--framework=csa-aicm`)
 **Sibling pack (HOW counterpart)**: `mcp-architecture.md` (Q2-5.1, Wave 2 — covers transport, schema, auth mechanics, capability negotiation)
 **Sensitive**: false (operationally sensitive — security exposure — but NOT legally sensitive per `sensitive-skill-guardrails.md` §2; downstream skills that produce legal/regulatory output derived from this pack ARE sensitive and inherit the sensitive-skill scaffolding from their own consuming pack such as `eu-ai-act-annex-iv.md` or `ai-bom.md`)
-**Re-verification cadence**: quarterly (next: 2026-08-18; mandatory re-read on any new MCP risk class publication or material Anthropic MCP spec revision)
+**Re-verification cadence**: quarterly (last re-verified: 2026-10-20 against the cycle 2026-10 MCP SDK, server and specification-repository records, which changed §5.6 and added §5.7; the §5.5 NSA guidance, the ">200 MCP servers" figure in §1 and the CSA AICM counts were not re-read against their primary sources this time; next: 2027-01-20; mandatory re-read on any new MCP risk class publication or material Anthropic MCP spec revision)
 **token_budget_variance_rationale**: D14 case (a) + (b) — this pack is joint-authored by two seats (Chief Architect + IT Security Policy) AND consumed across four functions (Architecture, IT, Compliance, CIO). Multi-author + multi-consumer scope requires more breadth than the 2000-token nominal budget allows without losing the boundary contract clarity (M38) that is the central authoring constraint.
 
 ---
@@ -42,6 +42,7 @@ consumers:
 - Added **incident-response scaffolding** (NOT full procedure — scaffolding only): the playbook elements a product org must populate, with named owners per element.
 - Cross-mapped 7 risk classes to specific CSA AICM control domains and ISO 42001 Annex A controls so that an AICM-aligned or 42001-aligned org can adopt MCP governance without re-authoring its control library.
 - Added (2026-06 delta) an **NSA Cybersecurity Information Sheet** anchor — the first authoritative government MCP-security guidance — and mapped its three prescribed control families (schema-based input validation, full observability/logging, data-classification-zone alignment) onto this pack's existing 7-risk-class control set, with the data-classification-zone pattern surfaced as a new cross-cutting control.
+- Added (2026-10 delta, §5.7) registry and supply-chain controls for dual-era servers: the protocol-version attribute became a set, the declared version is checked against the SBOM, ended upstream lines are flagged, and SDK minor releases go through change management.
 
 ---
 
@@ -293,12 +294,46 @@ This section is additive to §5.5 (NSA guidance), which remains correct. The RC'
 
 ### B. Migration governance — a protocol-version bump is a registry event
 
-- **Registry attribute: protocol version per server.** Every registered server declares its MCP protocol version (`2025-11-25` vs `2026-07-28`). Extends §3.4 pinned-versions discipline to the protocol version.
-- **Migration re-review (extends §4.4 lifecycle gates).** A server moving to the `2026-07-28` core transits Active → Under Review → Active, confirming: stateless-core conformance, routing-header emission, client-side `iss` validation, `-32602` error handling, Tasks-extension migration. At least the depth of the server's original intake tier (§4.3).
+- **Registry attribute: protocol version(s) per server.** Every registered server declares each MCP protocol version it serves (`2025-11-25`, `2026-07-28`, or both; see §5.7). Extends §3.4 pinned-versions discipline to the protocol version.
+- **Migration re-review (extends §4.4 lifecycle gates).** A server adding the `2026-07-28` core (alone or alongside `2025-11-25`, §5.7) transits Active → Under Review → Active, confirming: stateless-core conformance, routing-header emission, client-side `iss` validation, `-32602` error handling, Tasks-extension migration. At least the depth of the server's original intake tier (§4.3).
 - **Deprecation-window tracking.** Roots/Sampling/Logging carry 12-month removal windows (SEP-2577). The registry tracks dependents and surfaces the window so migration is planned, not incident-driven.
 - **Anomaly note (extends §7.4 credential drift):** the stateless core means "any request lands on any instance" — per-instance allowlisting / IP-pinning controls that assumed sticky sessions must be revisited; flag in the migration re-review.
 
 **Out of scope (see mcp-architecture.md):** deployment-topology mechanics (stateless functions, serverless/edge fit, `ttlMs`/`cacheScope`, W3C Trace Context) — architecture sibling 2026-06-24 delta §A + §E.
+
+## 5.7 2026-10 Delta Update (as of 2026-10-20) — dual-era servers, SDK lines, ended upstreams
+
+**Sources consulted**: cycle 2026-10 evidence modelcontextprotocol/servers releases feed, 2026-10-19; github/github-mcp-server releases feed, 2026-10-06; npm record and README of `@modelcontextprotocol/sdk` 1.32.1, 2026-10-05; PyPI record of `mcp` 2.3.0, 2026-10-02, with the 2.2.0 and 2.3.0 release notes.
+**Source licence**: MIT per the cycle source registry, for all four; short quotes only.
+**Our determination**: describes-public-method
+**V2V refinements**: release-note facts turned into registry, supply-chain and change-management controls. The mechanics live in `mcp-architecture.md`, 2026-10 Delta Update.
+
+This section is additive to §5.6, whose controls stand; it widens the §5.6 B protocol-version attribute from one value to a set.
+
+- **The protocol-version attribute is a set.** Production servers now serve both eras at once: the reference servers 2.0.0 "support the modern era spec, while still answering legacy era clients", and GitHub MCP Server 2.0.0's output schemas "are only advertised to clients advertising MCP 2026-07-28 spec support (or later)". The registry records every version a server serves. Adding a version opens the §5.6 B migration re-review. Dropping `2025-11-25` breaks legacy clients, so it waits on the §5.6 B deprecation-window dependents check. Review covers what the server offers at each version it serves, because a client is offered capabilities by the version it declares.
+- **Check the declared version against the SBOM.** For TypeScript the package fixes the era: `@modelcontextprotocol/sdk` is "the maintenance line" that "implements the MCP spec up to 2025-11-25", and `2026-07-28` support is only in the v2 packages `@modelcontextprotocol/server` and `@modelcontextprotocol/client`. A server that declares `2026-07-28` while its SBOM (§3.4) shows only the v1 package fails intake or re-review until the record or the build is corrected. An attribute the registry never checks is the §7.3 rubber stamp.
+- **Flag ended upstream lines.** Reference servers 1.0.0 "represents the final release of the legacy era servers". A server built or forked from the 1.x legacy-era reference servers has an upstream that will publish no further fixes. Record the upstream line at intake (§4.1); an ended line is a §3.4 supply-chain finding, and the server owner names who patches the server or dates the move to a maintained line.
+- **SDK minor releases are change-management events.** The Python SDK changed default behaviour in two minor releases, 2.2.0 (2026-09-07) and 2.3.0 (2026-10-02), among them following HTTP redirects only within the endpoint's origin. §3.4's "significant version updates trigger SBOM re-review" therefore includes SDK minor versions; pinned production servers take them through change management, not as silent dependency bumps.
+
+**Out of scope (see mcp-architecture.md):** which SDK package speaks which spec, how a dual-era server gates capabilities by declared version, the Python SDK's redirect and idle-session behaviour, and server cards — architecture sibling 2026-10 Delta Update.
+
+## 5.8 2026-12 Delta Update (as of 2026-12-22) — fix pins, the stricter test suite, agents and skills offered over MCP
+
+**Sources consulted**: cycle 2026-12 evidence modelcontextprotocol/servers releases, v2.7.0 of 2026-12-05 to v2.9.0 of 2026-12-18; MCP conformance suite 0.2.0, 2026-12-17; PyPI `mcp` 2.4.0 of 2026-12-18 and its release notes; MCP specification repository and docs, 2026-12-16 to 2026-12-19; Claude Platform release notes, 2026-12-08 to 2026-12-15; Microsoft Copilot Studio what's new, October 2026, preview; Lindy changelog, 2026-11-20; openai-agents-python 0.29.0, 2026-12-21; DataHub v1.10.0, 2026-12-11; skills.sh.
+**Source licence**: per each source's own terms as the cycle source registry records them; short quotes only.
+**Our determination**: describes-public-method
+**V2V refinements**: release-note and vendor facts turned into registry, supply-chain and approval controls. The mechanics live in `mcp-architecture.md`, 2026-12 Delta Update.
+
+This section is additive to §5.6 and §5.7, whose controls stand.
+
+- **A security fix the package manager will not offer.** Reference servers v2.7.0 (2026-12-05) fixed 32 security advisories, 5 of them critical; earlier versions remain affected, and further fix releases followed to v2.9.0 (2026-12-18). The servers moved from date versions to semantic versions, so package managers rank the fixed 2.x builds below the old 2025.x/2026.x date builds and do not offer them as an upgrade. Governance read: for a registered server built on the reference servers, "pinned and current" (§3.4) is checked against the version the record names, never inferred from the absence of an upgrade prompt. A server still on a date-versioned build is a §3.4 supply-chain finding until its owner moves the pin by hand.
+- **The test suite now tests the new spec by default.** Conformance suite 0.2.0 tests only `2026-07-28` unless `--spec-version 2025-11-25` is passed, and its checks are stricter; a server that serves both versions runs it once per version. A pass recorded with an older suite does not carry over: the §5.6 B migration re-review takes one current-suite result for each version in the §5.7 version set. The auth scenario earlier named cross-app access is now `enterprise-managed-authorization`; update review checklists that name it.
+- **Agents are registered servers too.** Copilot Studio (preview) can expose an agent as a remote MCP server or an A2A agent, signed in with Entra ID; Lindy can be driven from any MCP app while its approvals stay in Lindy; the OpenAI Agents SDK 0.29.0 adds an optional A2A executor. An agent offered as a tool goes through §4 intake like any server, with three more fields: the agent's own identity (`agent-identity.md`), its named human owner, and where its approvals happen. Approvals that stay inside the called product are outside this org's audit trail (§3.5) unless that product's log is exported to it.
+- **Agents sign in as themselves.** Claude Managed Agents can call OAuth-protected MCP servers as their own principal (workload authorization grants) and can set per-tool permission policies, `auto` or `always_ask`. Where the platform offers it, the registry prefers the agent's own grant over a shared stored secret (§3.3) and records which tools are `always_ask`. The per-tool policy is the mechanism; which tools need it stays the §4.2 tiering decision.
+- **Skills offered over MCP — provisional.** `mcp` 2.4.0 adds a provisional Agent Skills extension (SEP-2640): a server can serve skills, and the client checks their size and SHA-256; the MCP docs now track which clients support the Events, Tasks and Skills extensions. While the extension is provisional, a skill received over MCP is third-party content under §3.4: it passes the same review as any skill file, its hash is recorded, and a changed hash is a re-review. A directory's "security-reviewed" label is that directory's claim, not this org's review.
+- **MCP endpoints that arrive switched on.** DataHub v1.10.0 ships its own MCP server, on by default at `/mcp`, with a personal access token per client. Add "MCP endpoint enabled by default in a product upgrade" to the §3.7 discovery sweep: the server exists from the day the product is upgraded, registered or not.
+
+**Out of scope (see mcp-architecture.md):** SDK version requirements, the Python built-in OAuth client, TypeScript 1.32.3 server behaviour, and how a client consumes served skills.
 
 ## 6. Incident Response Scaffolding
 

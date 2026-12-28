@@ -2,13 +2,14 @@
 
 **Version**: 1.0
 **Type**: knowledge-pack (sensitive)
+**Owner**: `chro`
 **Primary Users**: `chro`, `hr-dir`, `recruiter`, `people-analyst`, `employment-counsel`
-**Status**: Q2-1.B authored 2026-05-18 (V2V Q2 2026 regulatory TRIO, pack 2 of 3)
+**Status**: Q2-1.B authored 2026-05-18 (regulatory TRIO, pack 2 of 3)
 
 ---
 
 **Adapted from**:
-- EU AI Act (Regulation (EU) 2024/1689) — Article 6 risk classification + Annex III(4) employment, workers management, and access to self-employment + Annex III(7) education and vocational training. Published Official Journal of the European Union 2024-07-12; high-risk obligations enforcement landing 2026-08-02.
+- EU AI Act (Regulation (EU) 2024/1689) — Article 6 risk classification + Annex III(4) employment, workers management, and access to self-employment + Annex III(3) education and vocational training. Published Official Journal of the European Union 2024-07-12; as amended by Regulation (EU) 2026/1744 (OJ L, 2026/1744, 24.7.2026), its high-risk rules (Chapter III, Sections 1, 2 and 3, except Article 6(5)) apply to Annex III systems from 2027-12-02.
 - NYC Local Law 144 of 2021 (Automated Employment Decision Tools — AEDT) + DCWP Final Rule (§5-300 et seq., NYC Rules Title 6, Chapter 5, Subchapter T). In force 2023-07-05; enforcement actions visible from 2025-2026.
 - Texas TRAIGA (Texas Responsible Artificial Intelligence Governance Act, H.B. 149, 89th Legislature R.S.). Signed 2025; in force 2026-01-01.
 - Colorado AI legislation: SB 24-205 (Consumer Protections for Artificial Intelligence) was **repealed and replaced** — not postponed — by **SB 25-189** (passed 2026-05-12, signed by the Governor 2026-05-14, effective 2027-01-01). SB 25-189 abandons the "high-risk AI system" / algorithmic-discrimination construct of SB 24-205 and substitutes a disclosure-based "automated decision-making technology (ADMT)" regime. (Note: some law-firm alerts format the bill number as "SB26-189"; the substance is firm.)
@@ -35,6 +36,16 @@
 - Explicit Colorado repeal-and-replace correction (the prior baseline twice mis-stated Colorado: first as February-2026 enforcement, then as a "postponement" to 2027-01-01 via "S.B. 26-189"; the correct posture is that SB 24-205 was REPEALED AND REPLACED by SB 25-189, signed 2026-05-14, effective 2027-01-01, switching to an ADMT disclosure model). See §0 Delta Update and §7.
 - 2026-06 delta integration: Mobley v. Workday March + May 2026 rulings (ADEA covers applicants; vendor-as-agent theory; AI-bias-testing-under-counsel privilege); EU Pay Transparency Directive 2023/970 transposition-deadline reality check.
 - Cross-pack integration: pairs with `ai-act-readiness.md` (Q2-1.A) for EU AI Act high-risk HR overlap; pairs with `privacy-frameworks.md` for GDPR Article 22 + UK DPA overlap; pairs with `employment-law.md` for Title VII / ADA / ADEA underlying substantive law.
+
+**Sources consulted**:
+- Regulation (EU) 2026/1744 of 8 July 2026 (Digital Omnibus on AI), OJ L, 2026/1744, 24.7.2026, amending Regulation (EU) 2024/1689: the Annex III application date in Article 113, cited in the EU AI Act source line above, in §3, in §8.2 and in the review trigger.
+- UK Data (Use and Access) Act 2025, ss. 118-119 (in force 2026-09-30): the transfer of the Information Commissioner's functions to the Information Commission, cited in §3.
+
+**Source licence**: public legislative texts, cited and summarised in our own words; the legislation.gov.uk text per legislation.gov.uk terms.
+
+**Our determination**: describes-public-method
+
+**V2V refinements**: short statements of the Annex III application date and the UK regulator change, applied to HR AI use.
 
 ---
 
@@ -115,13 +126,17 @@ In-scope V2V skills (non-exhaustive): `/resume-summarizer`, `/job-description-ge
 | **California SB 1162** | California | In force 2023-01-01 (pay transparency) | Cal. Lab. Code § 432.3 |
 | **California ICRAA** | California | In force since 1975 | Cal. Civ. Code § 1786 et seq. |
 | **California CCRAA** | California | In force since 1975 | Cal. Civ. Code § 1785 et seq. |
-| **EU AI Act (high-risk HR)** | EU 27 + EEA | **Enforcement landing 2026-08-02** for high-risk obligations | Reg. (EU) 2024/1689, Art. 6 + Annex III(4) + Annex III(7) |
+| **EU AI Act (high-risk HR)** | EU 27 + EEA | **Applies from 2027-12-02** to Annex III high-risk systems (Chapter III, Sections 1, 2 and 3, except Art. 6(5)); the general date of application, 2026-08-02, is unchanged | Reg. (EU) 2024/1689, Art. 6 + Annex III(4) + Annex III(3); Art. 113 as amended by Reg. (EU) 2026/1744 |
 | **GDPR Article 22** | EU 27 + EEA | In force since 2018-05-25 | Reg. (EU) 2016/679, Art. 22 + Art. 35 |
-| **EU Pay Transparency** | EU 27 | Transposition deadline 2026-06-07 HOLDS, but as of late May 2026 most member states NOT yet transposed (only ~2 comprehensive); compliance is jurisdiction-by-jurisdiction (see §0.3) | Directive (EU) 2023/970 (cross-ref only — see the deferred EU pay-transparency pack Q3 deferral) |
-| **UK Data Protection Act 2018** | UK | In force since 2018-05-25; ICO AI guidance updated 2024 | UK DPA 2018 |
+| **EU Pay Transparency** | EU 27 | Transposition deadline 2026-06-07 HOLDS, but as of late May 2026 most member states NOT yet transposed (only ~2 comprehensive); compliance is jurisdiction-by-jurisdiction (see §0.3) | Directive (EU) 2023/970 (cross-ref only — see `eu-pay-transparency.md` Q3 deferral) |
+| **UK Data Protection Act 2018** | UK | In force since 2018-05-25; since 2026-09-30 the Information Commission holds the functions of the Information Commissioner; ICO AI guidance updated 2024 | UK DPA 2018; Data (Use and Access) Act 2025, ss. 118-119 |
 | **ISO/IEC 42001:2023** | Voluntary standard | Published 2023-12; certifications growing 2024-2026 | ISO/IEC 42001:2023 |
+| **California automated-decision rules (CCPA / CPRA ADMT)** | California | [VERIFY] The CPPA's regulations on automated decision-making technology (ADMT) are final: the CPPA regulations page (checked 2026-07-10) records them as adopted 2025-07-24 and in effect from 2026-01-01 with staggered compliance dates, and the CPPA regulations page (checked 2026-10-20) lists them, dated September 2025, with no proposed package pending. Not checked here: the compliance date for ADMT duties on employment decisions, and whether the CCPA covers applicant and employee data from 2023-01-01 (as the hr-team copy recorded). Do not rely on those until verified | CPPA ADMT regulations [VERIFY: California Code of Regulations citation] |
+| **Israel Protection of Privacy Law (PPL)** | Israel | [VERIFY] The Israeli Privacy Protection Authority's Amendment 13 page (checked 2026-07-10) records Amendment 13 to the PPL (2024-08; in effect from 2025-08-14), including data protection officer duties. Not checked here: whether it, or any regulation under the law, changes duties for automated processing of candidate or employee data, and any Privacy Protection Authority AI guidance that applies to HR. The hr-team copy also named "1981 Protection of Privacy Regulations", which no record supports | Protection of Privacy Law, 5741-1981 [VERIFY: citation, and the citation of Amendment 13] |
 
 Additional state layers without dedicated AI-in-employment statutes but with consumer-credit / background-check analogs that interact with AI candidate-scoring: NY, MA, MN, OK, WA. Authors of HR-AI skills must declare the operative jurisdiction per output; cross-jurisdictional outputs are permissible but the disclaimer block MUST list each operative regime.
+
+**Moved 2026-11 from the hr-team bias-controls pack [VERIFY]:** that pack described Illinois H.B. 3773 as an amendment to the Illinois Human Rights Act covering AI used in any employment decision (hiring, promotion, discipline, discharge, terms, privileges) for Illinois employees or applicants, in force 2026-01-01, and recorded that the AI Video Interview Act covers AI analysis of video interviews of Illinois-resident candidates and was amended from 2022-01-01. Both differ from, or add to, the Illinois rows above; check which is right before relying on either.
 
 ## 4. FCRA Section (Canonical per Sensitive-Skill-Guardrails §1.4 + §3.5.1)
 
@@ -250,7 +265,7 @@ SB 25-189 abandons the SB 24-205 architecture. Specifically REMOVED:
 
 This is a materially lighter regime than the repealed SB 24-205 framework — closer to a disclosure/transparency model than to the EU-AI-Act-style risk-management model the original statute contemplated. Authors should re-verify against the enacted SB 25-189 text and any implementing rules before any Colorado-affecting output, since rule-making may follow.
 
-## 8. EU AI Act High-Risk HR (Article 6 + Annex III(4) + Annex III(7))
+## 8. EU AI Act High-Risk HR (Article 6 + Annex III(4) + Annex III(3))
 
 ### 8.1 Risk Classification
 
@@ -259,17 +274,17 @@ Under EU AI Act Article 6, an AI system is "high-risk" if it is listed in Annex 
 - **Annex III(4)** — AI systems intended to be used for:
   - (a) Recruitment or selection of natural persons (including placing of targeted job advertisements, screening or filtering applications, evaluating candidates).
   - (b) Decisions affecting terms of work-related relationships, promotion or termination, allocation of tasks based on individual behavior or personal traits, monitoring or evaluating performance and behavior.
-- **Annex III(7)** — AI systems intended to be used for:
+- **Annex III(3)** — AI systems intended to be used for:
   - (a) Determining access or admission to educational and vocational training institutions.
   - (b) Evaluating learning outcomes (including for steering future learning).
   - (c) Assessing the appropriate level of education an individual will receive.
   - (d) Monitoring and detecting prohibited behavior of students during tests.
 
-Most HR-AI applications fall under Annex III(4). Workplace learning and development AI may also touch Annex III(7).
+Most HR-AI applications fall under Annex III(4). Workplace learning and development AI may also touch Annex III(3).
 
-### 8.2 Enforcement Landing Date
+### 8.2 Application Date
 
-**2026-08-02** is the operative date for high-risk system obligations under Article 113 of the Regulation. General-purpose AI obligations landed earlier (2025-08-02); high-risk obligations land in August 2026.
+**2027-12-02** is the date from which Chapter III, Sections 1, 2 and 3 (except Article 6(5)) apply to AI systems classified as high-risk under Article 6(2) and Annex III: Article 113 as amended by Regulation (EU) 2026/1744 (OJ L, 2026/1744, 24.7.2026), a fixed date. General-purpose AI obligations landed earlier (2025-08-02). The Regulation's general date of application, 2026-08-02, is unchanged; it covers, among others, the Article 50 transparency duties.
 
 ### 8.3 Core Obligations for HR-AI Providers and Deployers
 
@@ -286,6 +301,8 @@ Applied to HR context:
 | **Art. 15** | Accuracy, robustness, cybersecurity | Performance metrics maintained over time |
 | **Art. 26** | Deployer obligations | Specific obligations on the employer-customer (notice, monitoring, human oversight execution) |
 | **Art. 27** | Fundamental Rights Impact Assessment (FRIA) | Required for certain deployers using high-risk AI; HR deployers often in scope |
+
+**Moved 2026-11 from the hr-team bias-controls pack [VERIFY]** (duties it listed that the table above does not name; check each against the Act's text before relying on it): for providers, a quality management system and technical documentation "per Annex IV"; for deployers, checking that input data is relevant and sufficiently representative, keeping logs for at least 6 months, informing worker representatives and affected workers before deployment, reporting serious incidents, and, for public-sector deployers, registering in the EU database for high-risk systems.
 
 ### 8.4 Penalties
 
@@ -448,7 +465,7 @@ Downstream skills must cite the operative delegation pattern from `delegation-pr
 
 ### 14.0 The Gap This Overlay Closes
 
-The existing pack governs AI that **scores or classifies** a candidate — the AEDT "simplified output... score, classification, or recommendation" of NYC Admin Code § 20-870, and the candidate-scoring "consumer report" theory of the Eightfold FCRA action (pack §4.1). Today's HR-AI vendor cohort (SRC-186: Eightfold, Paradox, Findem, and similar ATS/talent-intel platforms) is moving from scoring to **agentic action**: a single system that chains multiple steps —
+The existing pack governs AI that **scores or classifies** a candidate — the AEDT "simplified output... score, classification, or recommendation" of NYC Admin Code § 20-870, and the candidate-scoring "consumer report" theory of the Eightfold FCRA action (pack §4.1). Today's HR-AI vendor cohort (Eightfold, Paradox, Findem, and similar ATS/talent-intel platforms) is moving from scoring to **agentic action**: a single system that chains multiple steps —
 
 1. **Source** — identify and surface candidates, place or target job ads, build a slate.
 2. **Screen** — filter, rank, or knock out candidates against role criteria (this is the classic AEDT/FCRA scoring step).
@@ -457,7 +474,7 @@ The existing pack governs AI that **scores or classifies** a candidate — the A
 
 The governance question is no longer only "is the score fair and is the scoring output handled procedurally per FCRA." It is now **"which of these actions may an agent take autonomously, and which require a human decision before the action fires."** That is what this overlay adds.
 
-**Framing note (why this is not a new compliance regime).** No statute here is new. FCRA (pack §4), NYC AEDT/LL144 (pack §5, SRC-259), Title VII (pack §11), EU AI Act high-risk HR (pack §8), GDPR Art. 22 (pack §9) all already apply. What changes with agentic action is **the trigger point and the human-oversight posture** — an action-taking agent can fire an adverse action faster, more silently, and with less human deliberation than a scoring tool. The exposure was always latent in the scoring output; agentic action pulls the trigger.
+**Framing note (why this is not a new compliance regime).** No statute here is new. FCRA (pack §4), NYC AEDT/LL144 (pack §5), Title VII (pack §11), EU AI Act high-risk HR (pack §8), GDPR Art. 22 (pack §9) all already apply. What changes with agentic action is **the trigger point and the human-oversight posture** — an action-taking agent can fire an adverse action faster, more silently, and with less human deliberation than a scoring tool. The exposure was always latent in the scoring output; agentic action pulls the trigger.
 
 ---
 
@@ -512,7 +529,7 @@ The four pipeline actions are **not one undifferentiated automation surface**. T
 
 ### AEDT "Replace vs Assist" analysis (MB8)
 
-NYC LL144 (SRC-259) turns on whether the tool is used to **"substantially assist or replace discretionary decision-making"** (NYC Admin Code § 20-870). An agent that **auto-advances or auto-rejects** candidates — acting on its own screen output without a human decision — leans hard toward the **"replace"** prong: the discretionary decision (who moves forward, who is rejected) is being made by the tool, not substantially assisted. When the "replace" prong is met, the full LL144 obligation set attaches (pack §5.2):
+NYC LL144 turns on whether the tool is used to **"substantially assist or replace discretionary decision-making"** (NYC Admin Code § 20-870). An agent that **auto-advances or auto-rejects** candidates — acting on its own screen output without a human decision — leans hard toward the **"replace"** prong: the discretionary decision (who moves forward, who is rejected) is being made by the tool, not substantially assisted. When the "replace" prong is met, the full LL144 obligation set attaches (pack §5.2):
 
 - Annual independent **bias audit** with public summary (AIR / four-fifths analysis per pack §5.3);
 - **10-business-day candidate notice** before AEDT use, with the job qualifications assessed;
@@ -546,13 +563,13 @@ The internal safety posture (§14.1) depends on non-execution: internally, the a
 
 ### 14.6 FCRA Attaches the Moment a Human Acts Adversely — LIVE, Not a Footnote (MB6-R2)
 
-The four FCRA procedural obligations (pack §4.2, per `sensitive-skill-guardrails.md` §3.5.1) are **live obligations that attach the moment a human acts adversely on the agent's recommendation** — for BOTH external and internal deployments. This is not an external-only concern and not a footnote. The instant a human rejects (or reject-by-inaction removes) a candidate based in whole or in part on the agent's screen/advance-reject output, the FCRA pre-adverse-action sequence is triggered if the output qualifies as a consumer report (the novel-but-live Eightfold theory, pack §4.1, SRC-183). The full enumeration is carried in the `### 14.10 Cannot Assess Without Licensed Counsel (agentic action-taking overlay)` section below and applies to the internal case as much as the external one.
+The four FCRA procedural obligations (pack §4.2, per `sensitive-skill-guardrails.md` §3.5.1) are **live obligations that attach the moment a human acts adversely on the agent's recommendation** — for BOTH external and internal deployments. This is not an external-only concern and not a footnote. The instant a human rejects (or reject-by-inaction removes) a candidate based in whole or in part on the agent's screen/advance-reject output, the FCRA pre-adverse-action sequence is triggered if the output qualifies as a consumer report (the novel-but-live Eightfold theory, pack §4.1). The full enumeration is carried in the `### 14.10 Cannot Assess Without Licensed Counsel (agentic action-taking overlay)` section below and applies to the internal case as much as the external one.
 
 Reuse, do not re-cite loosely: the operative litigation signals are already in the pack — **Eightfold AI class action** (filed 2026-01-20, Santa Clara County; pack §4.1) and **Mobley v. Workday** (2026-03-06 ADEA-covers-applicants + vendor-as-agent; 2026-05-29 privilege/discovery order; pack §0.2). Do not invent new case citations.
 
-### Agentic-security cross-reference (SRC-108)
+### Agentic-security cross-reference
 
-The OWASP Top 10 for Agentic Applications 2026 (SRC-108) principles of **least-agency** and **observability** map directly onto this overlay's controls: least-agency = do not grant the agent autonomous execute permission on `screen`/`advance-reject` (§14.2, §14.3); observability = the deprioritized queue and every recommendation must be logged and surfaced to the human reviewer (§14.4). This is the security framing of the same human-gate requirement.
+The OWASP Top 10 for Agentic Applications 2026 principles of **least-agency** and **observability** map directly onto this overlay's controls: least-agency = do not grant the agent autonomous execute permission on `screen`/`advance-reject` (§14.2, §14.3); observability = the deprioritized queue and every recommendation must be logged and surfaced to the human reviewer (§14.4). This is the security framing of the same human-gate requirement.
 
 ---
 
@@ -565,14 +582,14 @@ If EU or UK candidates are in scope, an auto-advancing/auto-rejecting agent impl
 ### 14.8 Findings
 
 1. **Agentic recruiting collapses four differently-regulated actions into one automation surface.**
-   - **What**: Vendors (SRC-186) are shipping agents that source → screen → schedule → advance/reject in one flow. The pack currently governs scoring, not multi-step action.
+   - **What**: Vendors are shipping agents that source → screen → schedule → advance/reject in one flow. The pack currently governs scoring, not multi-step action.
    - **Why it matters**: `screen` and `advance/reject` are the FCRA/AEDT/Title-VII triggers; `source`/`schedule` are logistics. Treating them as one "autonomous recruiter" permission puts high-risk actions on the same autonomy footing as calendar booking.
    - **Severity**: P0.
    - **Suggested next step**: Adopt the §14.3 risk-tiering; require downstream skills to gate `screen`/`advance-reject` behind the human adverse-action decision while permitting autonomous `source`/`schedule`.
 
 2. **Without an in-content human adverse-action gate, external deployments become AEDT "replace" systems.**
    - **What**: A shipped agent that autonomously rejects candidates makes the discretionary decision itself.
-   - **Why it matters**: Meets the LL144 "replace discretionary decision-making" prong → annual bias audit + public summary + 10-day candidate notice attach (pack §5.2, SRC-259). External clients have no V2V-internal controls to fall back on.
+   - **Why it matters**: Meets the LL144 "replace discretionary decision-making" prong → annual bias audit + public summary + 10-day candidate notice attach (pack §5.2). External clients have no V2V-internal controls to fall back on.
    - **Severity**: P0.
    - **Suggested next step**: The pack content MUST mandate the §14.2 gate (advance/reject/reject-by-inaction = recommendations requiring a human decision). This is MB6, a hard gate.
 
@@ -644,10 +661,10 @@ The following require review by a licensed attorney in the operative jurisdictio
 ### 14.11 Source Attribution (agentic action-taking overlay)
 
 **Adapted from**:
-- NYC Local Law 144 of 2021 (AEDT) + DCWP Final Rule — "substantially assist or replace discretionary decision-making" standard (SRC-259, nyc.gov/site/dca/about/automated-employment-decision-tools.page). Primary-text pointer; re-derive holdings from the statute.
-- Fair Credit Reporting Act, 15 U.S.C. § 1681 et seq., and the Eightfold AI FCRA class-action signal (SRC-183, litigation-signal pointer — no legal holding stored; re-derive from filings).
-- ATS / talent-intelligence agentic vendor cohort — Eightfold, Paradox, Findem (SRC-186, vendor-docs pointer) — the source-screen-schedule-advance action pattern this overlay governs.
-- OWASP Top 10 for Agentic Applications 2026 (SRC-108, genai.owasp.org) — least-agency + observability principles mapped onto the human-gate and queue-surfacing controls.
+- NYC Local Law 144 of 2021 (AEDT) + DCWP Final Rule — "substantially assist or replace discretionary decision-making" standard (nyc.gov/site/dca/about/automated-employment-decision-tools.page). Primary-text pointer; re-derive holdings from the statute.
+- Fair Credit Reporting Act, 15 U.S.C. § 1681 et seq., and the Eightfold AI FCRA class-action signal (litigation-signal pointer — no legal holding stored; re-derive from filings).
+- ATS / talent-intelligence agentic vendor cohort — Eightfold, Paradox, Findem (vendor-docs pointer) — the source-screen-schedule-advance action pattern this overlay governs.
+- OWASP Top 10 for Agentic Applications 2026 (genai.owasp.org) — least-agency + observability principles mapped onto the human-gate and queue-surfacing controls.
 
 **Source licence**: All statutes (FCRA, NYC LL144) are public sources. OWASP identifiers and public guidance are cited as describes-public-method; no licensed text is reproduced. Vendor docs are proprietary, cited as pointers only.
 
@@ -667,5 +684,5 @@ The following require review by a licensed attorney in the operative jurisdictio
 ---
 
 **Pack version**: 1.0 — Q2-1.B authored 2026-05-18 (`chro` lead author, `hr-dir` + `employment-counsel` cross-reviewed)
-**Next review trigger**: Colorado SB 25-189 implementing rules (post-enactment; effective 2027-01-01); EU AI Act Article 113 enforcement landing 2026-08-02; ongoing Eightfold AI class action + Mobley v. Workday developments; EU Pay Transparency Directive 2023/970 member-state transposition progress past the 2026-06-07 deadline.
+**Next review trigger**: Colorado SB 25-189 implementing rules (post-enactment; effective 2027-01-01); EU AI Act Annex III high-risk rules applying from 2027-12-02 (Article 113 as amended by Regulation (EU) 2026/1744); ongoing Eightfold AI class action + Mobley v. Workday developments; EU Pay Transparency Directive 2023/970 member-state transposition progress past the 2026-06-07 deadline.
 **Last delta refresh**: 2026-06-06 (Colorado repeal-and-replace correction; Mobley v. Workday March + May 2026 rulings; EU Pay Transparency deadline reality check) — see §0.

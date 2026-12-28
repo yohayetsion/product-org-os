@@ -446,7 +446,7 @@ Every interactive component must be designed and documented in all applicable st
 | **Empty** | No data / no results | Empty state illustration + text | Include a CTA if appropriate |
 | **Skeleton** | First load before data | Animated placeholder shapes | Match layout of loaded state |
 | **Selected** | Item chosen | Highlight, check | Persists until deselected |
-| **Expanded** | Disclosed content | «Energy Major» rotation, content visible | Managed with `aria-expanded` |
+| **Expanded** | Disclosed content | Disclosure-arrow rotation, content visible | Managed with `aria-expanded` |
 | **Dragging** | During drag-and-drop | Ghost element, drop zones activate | Needs single-pointer alternative |
 | **Read-only** | Non-editable mode | Input styling, no pointer | Different from disabled — still readable |
 

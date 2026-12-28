@@ -8,7 +8,7 @@
 
 - **The number is computed, not self-reported.** Hours come from the **owner-affirmed activity table** (`../tools/hooks/baselines.json` → `agents` rows, one affirmed `baseMinutes` time basis per agent seat), resolved per **canonical agent slug** (the frozen alias map's merges; identity for unmapped slugs) by the telemetry pipeline. The published hours come from the maintained table, not from anything agents wrote.
 - **No fallback exists.** The table's `_default` row is refused by the resolution chain. A spawn whose canonical slug has no affirmed table row is **counted, not priced**: present in the data with its spawn count, contributing zero hours, shown as "no time basis yet" — never `0 hrs` styled as a measurement, never an estimate.
-- **Hours only.** There is **no dollar value figure, no rate table, and no $/hr anywhere in the value chain**. (A separately-labeled *measured compute cost* may arrive later as its own input — an expense, never a value figure, and never a ratio against hours.)
+- **Hours only.** There is **no dollar value figure, no rate table, and no $/hr anywhere in the value chain**. (Agent compute cost is recorded separately as its own input — an expense, never a value figure, and never a ratio against hours; see **Agent Compute Cost** below. Its price table prices tokens, never hours.)
 - **Coverage is stated** wherever hours are shown: priced spawns / total receipts, with tool_use_id-level provenance in the dashboard data.
 - Always reference product / knowledge work, never coding/development.
 
@@ -24,6 +24,18 @@ No per-spawn ROI section, no inline metrics in agent responses, no synthesizer a
 ## Record Keeping
 
 The receipts store (`context/roi/audit-receipts.jsonl`, appended by `telemetry-extract.py`) is the record the pipeline prices. Legacy `context/roi/session-log.md` entries and legacy blocks carrying `[Post-Execution ROI]` are history — tolerated-but-ignored per the migration note in `agent-spawn-protocol.md` §3.
+
+## Agent Compute Cost (a separately labelled expense)
+
+The measured compute cost foreseen under "Hours only" is recorded, and any display surface that shows computed hours may also show it under the rules below. It is an **expense of running the agents, never a value of the work**.
+
+- **Tokens are recorded, not dollars.** `tools/hooks/usage-extract.py` writes the token counts of every agent run to `context/roi/usage-ledger.jsonl`, and one audit record for every run to `context/roi/agent-run-log/`. A price is applied only when a figure is shown, by `tools/hooks/pricing.py` from the one price table `tools/hooks/model-rates.json`. There is no other price source.
+- **Two labels, never added together.** Runs on the operator's own machine are shown as a **list-price equivalent** ("at API list prices as of <date>; an estimate, not a bill"): it is never added to billed amounts, budgets or credits. Runs that a cloud API billed are shown as **billed** (the API's own figure). No surface shows one figure that combines the two.
+- **Never a value, never per hour.** Cost is never shown as the value of the work, never per hour, never as a ratio with hours, and never summed with hours.
+- **No default price, no invented zero.** A model with no price shows "no price yet"; a run with no usage data shows "no cost data"; a run that is only partly priced shows "no price yet". Never `$0`.
+- **Cost per agent is allowed for every seat**, legal, HR, compliance and privacy included, as its own figure. For those seats the Sensitive Skill ROI Framing below also governs cost wording, on every surface and whether or not hours are shown: cost wording never calls their work review, and never compares the cost with the fees or time of counsel, an HR professional or any other expert reviewer.
+- **A changed transcript format fails loudly.** When transcripts exist but no usage can be read, the recorder stops with an error and writes nothing; it never records zero.
+- **The receipts store is never changed by cost work.**
 
 ---
 
@@ -68,4 +80,4 @@ The differentiating principle: the output is **input to the expert's review**, n
 
 ## Operating Principle
 
-> "The workforce reports nothing about its own value. Hours are computed from the owner-affirmed activity table and shown where aggregation belongs — the dashboard and the weekly email."
+> Moved word for word to the companion `rules-reference/roi-display.md` (imposes nothing, relaxes nothing).

@@ -65,11 +65,13 @@ Create a **Value Realization Report** for the specified customer, cohort, or pro
 
 ### 2. Value Delivered vs. Promised
 
-| Value Promise | Promised Outcome | Actual Outcome | Gap |
-|---------------|------------------|----------------|-----|
-| [Promise 1] | [Promised] | [Actual] | +/-X% |
-| [Promise 2] | [Promised] | [Actual] | +/-X% |
-| [Promise 3] | [Promised] | [Actual] | +/-X% |
+| Value Promise | Baseline (before setup started) | Promised Outcome | Actual Outcome | Gap |
+|---------------|---------------------------------|------------------|----------------|-----|
+| [Promise 1] | [Baseline] | [Promised] | [Actual] | +/-X% |
+| [Promise 2] | [Baseline] | [Promised] | [Actual] | +/-X% |
+| [Promise 3] | [Baseline] | [Promised] | [Actual] | +/-X% |
+
+With no baseline taken before setup started, the value is not proven: say so, never back-fill one, and set one now; later reviews prove change from that date only.
 
 ### 3. Adoption Metrics
 
@@ -91,7 +93,8 @@ Create a **Value Realization Report** for the specified customer, cohort, or pro
 
 **For Customer:**
 - Investment: $X (license + implementation + training)
-- Value realized: $X (cost savings + revenue impact)
+- Value realized: $X (cost savings + revenue impact), against the baseline
+- Count freed time as a cost saving only if headcount, overtime or contractor spend actually went down; otherwise report it as capacity and say what it was used for (TSIA, 3 Dec 2026)
 - ROI: X%
 - Payback period: X months
 
@@ -137,6 +140,7 @@ Create a **Value Realization Report** for the specified customer, cohort, or pro
 1. Ask about scope (customer, cohort, product) if not specified
 2. Reference any customer data or success criteria documents via @file syntax
 3. Be honest about gaps in value delivery
-4. Include actionable recommendations
-5. Save as markdown file
-6. Offer to create presentation version using /present
+4. Report results in the customer's own measures; usage and activity are supporting evidence only
+5. Include actionable recommendations
+6. Save as markdown file
+7. Offer to create presentation version using /present

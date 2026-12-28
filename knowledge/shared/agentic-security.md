@@ -134,6 +134,21 @@ These landed in the same window and reinforce the same lesson — untrusted cont
 
 ---
 
+## 2026-12 Delta Update (as of 2026-12-22)
+
+**Sources consulted**: cycle 2026-12 evidence arXiv 2612.26529v2, 2026-12-16; arXiv 2611.23281, 2026-10-23; Deloitte, State of AI in the Enterprise, 2026-10-29; Claude Platform release notes, 2026-12-08 and 2026-12-09; OpenAI API changelog, about 2026-10-30; Microsoft Copilot Studio what's new, October 2026, preview; Microsoft Entra Agent ID docs; Google Gemini Enterprise; Cursor; modelcontextprotocol/servers v2.7.0 of 2026-12-05 and v2.9.0 of 2026-12-18.
+**Source licence**: per each source's own terms as the cycle source registry records them; short quotes only.
+**Our determination**: describes-public-method
+**V2V refinements**: research and vendor facts turned into five review rules for the threat model in this pack; two lines added to the Reviewer Checklist and Cannot Assess Without sections below.
+
+- **Never cite one guardrail benchmark score as proof of safety.** A critical review finds that "well over a hundred" agent safety and guardrail benchmarks give system rankings that do not agree with each other, and argues that short, context-free tests cannot judge long-horizon agent safety (arXiv preprint). Review rule: ask what the test measures, whether it is multi-turn, and whether its harm measure fits the deployment. A single score is one data point, not evidence of safety. An assurance badge on a vendor page (for example AIUC-1 shown next to SOC 2 and ISO 42001) is a buying signal, not a substitute for this pack's threat model.
+- **Logs are not proof of what an agent did.** A lifecycle survey of 90 studies warns that detailed agent logs are not by themselves sufficient evidence of what an agent did. For the audit-trail and excessive-agency findings, require that the record of an action comes from the system that executed it (tool server, identity provider), not only from the agent's own account.
+- **Set the controls by the agent's autonomy.** Deloitte recommends setting approval, monitoring, escalation and accountability by what each AI system can recommend, execute or decide. Record the agent's level (recommends, acts with approval, acts alone, decides; the same ladder as `agent-runtime-patterns.md` §3.3). The higher the level, the more Action-surface controls are mandatory. From "acts alone" upward: per-action limits and a named accountable human before deployment.
+- **Agent identity and per-tool permissions now appear in more products, some in preview.** Copilot Studio (preview) gives an agent its own Entra ID, mailbox and Teams presence; an agent with its own mailbox receives untrusted mail directly, so treat that inbox as a Perception surface and its sends as an Action surface. Microsoft states that extending its security features to agents requires Microsoft 365 E7: check the tenant's licence before assuming Microsoft's agent controls apply. Google names verifiable agent identities through Google Identity, Entra ID or Okta, and one central registry for agents. Claude Managed Agents call OAuth-protected MCP servers as themselves and set permission policies on custom tools, `auto` or `always_ask`. Check which `agent-identity.md` pattern a deployment actually uses. A model-based automatic reviewer that approves or denies tool requests by intent and risk (OpenAI) is itself a model judgment exposed to the Perception surface: use it as one layer, never as the only gate for an irreversible action.
+- **Supply chain:** MCP reference servers v2.7.0 fixed 32 security advisories, 5 critical; fixes continued to v2.9.0, and package managers do not offer them because the version scheme changed. Pin by hand to an explicit 2.x version no older than the latest security release (v2.9.0 as of 2026-12-18); a deployment on the old date-versioned builds is a supply-chain-compounding finding. See `mcp-governance.md` §5.8.
+
+---
+
 ## Agent-to-Agent Threat Model (per M34 — cites Q2-3.1 by name)
 
 This section is load-bearing. The four agent-identity patterns named verbatim in **Q2-3.1 `agent-identity.md` §Agent-to-Agent Authentication** anchor the threat model below. Each pattern has a specific defensive profile; each pattern has corresponding attack vectors that defenders MUST cover. The threat model below is the inverse of the identity controls: every defense in Q2-3.1 maps to specific attacks here. It is the Delegation surface of the five-surface decomposition, treated in depth.
@@ -321,6 +336,7 @@ This is an illustrative vendor implementation, not an endorsed product, required
 - [ ] All P0 findings addressed or explicitly accepted as risk with sign-off from `security-architect` + `chief-architect` + named human owner
 - [ ] All P1 findings addressed or accepted with documented reasoning
 - [ ] Licensed counsel engaged on Cannot Assess Without items below before any incident-disclosure or regulator-facing communication
+- [ ] 2026-12 delta applied: no single benchmark score or assurance badge taken as proof of safety; action records come from the executing system, not only the agent's own log; controls set by the agent's level; MCP reference-server pins checked by hand
 
 ---
 
@@ -333,6 +349,7 @@ This is an illustrative vendor implementation, not an endorsed product, required
 - **Cyber-insurance policy coverage scope** for agent-specific incidents: whether the policy's AI exclusion (if any) applies, whether the policy's notice-of-circumstance requirements have been triggered by findings above, whether the policy's panel counsel must be engaged before any external communication
 - **Whether the agent system itself qualifies as a "consumer reporting agency" output** under 15 U.S.C. § 1681a if the agent produces employment-decision or credit-decision-adjacent output (cross-reference `hr-ai-governance.md` and `sensitive-skill-guardrails.md` §1.4 / §3.5.1 for FCRA scaffolding); this is a separate exposure from cybersecurity and requires employment / consumer-finance counsel
 - **AI Act conformity-assessment** evidence requirements for high-risk system classification (if applicable), and which conformity-assessment route applies under Article 43
+- **Whether a vendor assurance certification** (for example AIUC-1, SOC 2, ISO 42001) **or a licence tier** (for example Microsoft 365 E7) satisfies a contractual, procurement or regulatory obligation for the deployment
 
 ---
 

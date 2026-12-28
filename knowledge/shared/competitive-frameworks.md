@@ -1,5 +1,7 @@
 # Competitive Frameworks — V2V OS Pack
 
+**Owner**: competitive-intelligence
+
 **Sources consulted**:
 - Porter's Five Forces (Michael Porter, "Competitive Strategy" 1980) — public methodology
 - Jobs-to-be-Done competitive framing (Clayton Christensen, Bob Moesta) — public methodology
@@ -10,6 +12,7 @@
 - "7 Powers" (Hamilton Helmer 2016) — competitive moats
 - Counter-positioning (Helmer + Clay Christensen) — challenger strategy
 - 2026 Q2 competitive landscape per V2V refresh survey
+- AI-workforce vendor and platform first-party pages, plus Menlo Ventures' 2026 State of Enterprise AI (3 Nov 2026), from the December 2026 scan; each fact in §12.6 carries its own date
 - Gartner "Machine Customers" research line + "Optimize Product Data for Agentic Commerce" (Jan 2026) — for §12.5 structured-attribute / agent-buyer positioning shift (Gartner figures are predictions; attribute as such)
 
 **Source licence**: Simon Wardley's published Wardley Mapping work is CC BY-SA 4.0. The ArcKit repository is MIT-licensed except for its separately licensed `plugins/arckit-uk-gcloud/` directory. Other named methodologies are credited public references; Helmer's full text remains a book purchase, and the Gartner research line is cited as an analyst prediction.
@@ -258,6 +261,16 @@ Per V2V refresh survey + current state of the market. Treat these as the most co
 - **Implication for counter-positioning (Section 7).** Incumbents whose model depends on brand premium or high-touch human sales face a structural bind: fully exposing themselves to agent comparison (structured feeds, transparent all-in pricing, verifiable trust) commoditizes the premium their revenue depends on — a counter-positioning opening for a challenger built agent-legible from the start. Conversely, a challenger's agent-legibility advantage is only durable if paired with a machine-legible power (process, cornered data, switching cost), since attribute-only leads are copyable within a feed cycle.
 
 The *operational* marketing complement — how to optimize product feeds, offers, and merchant-trust signals so an agent selects and transacts you — lives in `agentic-commerce.md` §5.6; the segment/channel BD framing lives in `agentic-commerce.md` §4 (machine customer) and §5.2 (agent-legibility readiness gate). Cross-ref: `agentic-commerce.md` §4 / §5.2 / §5.6, `positioning-statement` skill, `competitive-battlecard` skill.
+
+**12.6 — AI-workforce market facts, dated (December 2026 scan)**. Each fact comes from the vendor's own page (or the named report) and was first seen in the 22 Dec 2026 scan unless a date is given. They are dated facts, not trends: check the vendor's page again before you cite one to a client. The next scan replaces this table; it does not add rows to it.
+
+| Move | Dated facts | What CI does with it |
+|---|---|---|
+| Model owners take over the agent layer | Cursor's site says "Cursor is now Grok Build". AWS launched its own open-weight model for agent work, Amazon Ergo (re:Invent 2026). Decagon (Arcus, 3 Dec 2026) and Cognition (SWE-2.1, 24 Nov 2026, which Cognition says it trains on Kimi K3) ship their own models. Anthropic and OpenAI hold 86% of enterprise LLM API spend, up from 67% (Menlo Ventures, 3 Nov 2026; Menlo invests in some companies it names) | Where one owner holds both the model and the agent product, map them as one competitor. Treat the two largest model suppliers as both your supplier and your rival (§3 supplier power, §12.3) |
+| Consolidation | ServiceNow owns Moveworks ("ServiceNow officially acquires Moveworks"). Cognition, which says it raised over $3 billion at a $78 billion valuation (3 Dec 2026; Cognition's figures), is buying security firms Zellic and V12 (16 Dec 2026) | Update competitor sets and battlecards: a bought vendor now competes as part of its buyer's suite. A funded agent vendor that buys into a new category is a new entrant there (§3) |
+| The platform treats the agent like a staff member | Microsoft Copilot Studio (preview, October 2026) gives an agent its own Entra ID, mailbox and Teams presence; Google names verifiable agent identities through Google Identity, Entra ID or Okta. The platform checks the agent's work: Copilot Studio success criteria with pass rates over time (preview, November 2026); OpenAI's Agents API (public beta) lets a session carry an outcome that an evaluator checks | In a comparison of AI-workforce products, add two rows: does the agent have its own identity, and does the product check the agent's result? Both features are preview or beta today: record the status, and treat them as basic expectations once they are generally available (§12.2) |
+| Rosters, not single agents | Artisan sells named AI employees (Ava outbound, Aaron inbound, Aria demos). 11x moved from outbound SDR to inbound, outbound and expansion. Decagon's "Missions" says its agents "own end-to-end outcomes" (12 Nov 2026) | Compare against the whole roster and its outcome claim, not against one role |
+| Price anchors | Google "Gemini for business": Team Standard from $20 and Team Premium from $100 per seat per month billed annually, Enterprise from $30, and a pay-as-you-go plan with no seat fee (Google's figures) | A frontier-model platform still sells its agent per seat, next to a no-seat plan. Read with `pricing-frameworks.md` §9 and §10 |
 
 ---
 

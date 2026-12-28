@@ -13,11 +13,11 @@ consumers:
 **Version**: 1.0.0
 **Type**: knowledge-pack (technical reference, not sensitive)
 **Owner**: ai-architect (primary) + chief-architect (substantive co-owner)
-**Last updated**: 2026-06-06 (Q2 delta refresh — MCP Release Candidate; prior: 2026-05-18 Q2-5.1, Wave 2)
+**Last updated**: 2026-10-20 (cycle 2026-10 review — SDK lines, dual-era serving, server-cards correction; prior: 2026-06-24 RC migration detail; 2026-06-06 Q2 delta refresh — MCP Release Candidate; 2026-05-18 Q2-5.1, Wave 2)
 **Consumers**: `ai-architect`, `chief-architect`, `security-architect`, `tech-lead`, `backend-dev`, `data-architect`, `enterprise-systems`; downstream skills `/api-design`, `/code-review`, `/ai-control-audit` (when `--framework=mcp` and only for control mapping into the sibling pack)
 **Sibling pack (WHAT-CONTROLS counterpart)**: `mcp-governance.md` (Q2-3.2, Wave 1 — covers controls, registry, approval workflow, audit requirements, vendor risk, ISO 42001 + CSA AICM mapping, incident response)
 **Sensitive**: false (technical reference; not legally or operationally sensitive per `sensitive-skill-guardrails.md` §2)
-**Re-verification cadence**: quarterly (next: 2026-08-18; mandatory re-read on each material Anthropic MCP spec revision or new transport pattern reaching production maturity)
+**Re-verification cadence**: quarterly (last re-verified: 2026-10-20 against the cycle 2026-10 SDK, server and specification-repository records; §4 auth and the deprecation policy were not re-read against the primary spec this time; next: 2027-01-20; mandatory re-read on each material Anthropic MCP spec revision or new transport pattern reaching production maturity)
 **token_budget_variance_rationale**: D14 case (a) joint-authoring 🤖 AI Architect + 🏗️ Chief Architect AND case (b) multi-consumer (five primary consumers across Architecture, Security, Engineering). The pack's central authoring constraint is the M38 boundary contract with `mcp-governance.md`, which requires explicit per-section `Out of scope` redirects that exceed the 2000-token nominal budget without losing boundary clarity. Pack is reference material, not preload.
 
 ---
@@ -45,6 +45,7 @@ consumers:
 - Added structural cross-reference placeholders for the auth-handshake identity layer (Q2-3.1 `agent-identity.md`) and the agentic threat model that cites MCP attack surfaces (Q2-5.3 `agentic-security.md`).
 - Drew the M38 boundary contract explicitly so consuming packs (Q2-5.3 in particular) can cite mechanics from this pack and controls from the sibling pack without ambiguity.
 - **2026-06 delta**: corrected the Streamable HTTP / stateless framing from "emerging direction / H2-2026 roadmap" to the locked MCP Release Candidate (RC 2026-05-21, final 2026-07-28) and added §2.4 + a dated Delta Update section covering the stateless transport core, extensions framework, Tasks demotion, `ext-apps` (SEP-1865) ratification, the formal deprecation policy (Roots/Sampling/Logging, 12-month windows), and the roadmap reorganization into four priority areas.
+- **2026-10 delta**: added the 2026-10 Delta Update (TypeScript SDK v1/v2 package split and Python SDK default changes, dual-era serving, migration checklist additions) and corrected the 2026-06 delta's claim that server cards were locked in the RC.
 
 ---
 
@@ -320,7 +321,7 @@ This section names architecture-level failure modes V2V has observed in MCP-adop
 
 ## 2026-06 Delta Update (as of 2026-06-06)
 
-The MCP Release Candidate was **announced 2026-05-21** and carries a **final publication date of 2026-07-28**, with a ~10-week SDK validation window between RC lock and final. This supersedes any earlier "H2-2026 roadmap" framing of stateless servers / server cards: the relevant primitives are now locked in an RC, not aspirational. The concrete changes:
+The MCP Release Candidate was **announced 2026-05-21** and carries a **final publication date of 2026-07-28**, with a ~10-week SDK validation window between RC lock and final. This supersedes any earlier "H2-2026 roadmap" framing of stateless servers: the relevant primitives are now locked in an RC, not aspirational. (Correction, 2026-10-20: server cards were not part of the RC; see the 2026-10 Delta Update §C.) The concrete changes:
 
 1. **Stateless transport core.** The `initialize`/`initialized` handshake and the `Mcp-Session-Id` headers are ELIMINATED from the core. This is the load-bearing change: stateless servers route through standard load balancers and scale horizontally without session affinity. See §2.4 and the §3.2 superseded note.
 
@@ -396,6 +397,35 @@ The stateless core's practical payoff: a remote MCP server that previously neede
 - [ ] **Server (tools):** upgrade schemas to JSON Schema 2020-12; do NOT auto-dereference external `$ref`; bound schema depth/validation time (SEP-2106).
 - [ ] **Both:** migrate any `2025-11-25` experimental Tasks usage to the Tasks extension lifecycle; drop `tasks/list`.
 - [ ] **Both:** plan migration off Roots / Sampling / Logging within the 12-month deprecation window (SEP-2577).
+
+## 2026-10 Delta Update (as of 2026-10-20 — SDK lines, dual-era serving, server cards)
+
+**Sources consulted**: cycle 2026-10 evidence npm, `@modelcontextprotocol/sdk` 1.32.1 README, 2026-10-05; PyPI, `mcp` 2.2.0 of 2026-09-07 and 2.3.0 of 2026-10-02; modelcontextprotocol/servers releases, 2026-10-19; github/github-mcp-server 2.0.0, 2026-10-06; specification repository commits, 2026-10-06.
+**Source licence**: MIT per the cycle source registry, for all five; short quotes only.
+**Our determination**: describes-public-method
+**V2V refinements**: release-note facts turned into migration and design rules; corrects the 2026-06 delta on server cards.
+
+- **[BREAKING for TypeScript upgrade plans] The package decides the spec era.** `@modelcontextprotocol/sdk` now calls itself "the maintenance line" that "implements the MCP spec up to 2025-11-25"; `2026-07-28` support is only in v2, the separate packages `@modelcontextprotocol/server` and `@modelcontextprotocol/client`. Bumping the v1 package does not migrate you: §F is a package change, not a version bump. Record which package, and so which spec era, each server and client uses.
+- **Python defaults changed.** `mcp` 2.2.0 and 2.3.0: HTTP redirects are followed only within the endpoint's origin; idle legacy Streamable HTTP sessions are closed after 30 minutes; a tool with an invalid `x-mcp-header` annotation is refused at registration. The 30-minute close puts the §7.3 failure on a timer.
+- **Dual-era serving is the migration norm.** Reference servers 2.0.0 "support the modern era spec, while still answering legacy era clients", and 1.0.0 is "the final release of the legacy era servers". GitHub MCP Server 2.0.0's output schemas "are only advertised to clients advertising MCP 2026-07-28 spec support (or later)". Rule: a server serving both eras gates new-era capabilities (output schemas, `structuredContent`) on the protocol version the client declares, and keeps the legacy path until its own migration window closes; a client must not assume every client of a server is offered what it sees.
+- **Server cards are a merged proposal, not a released primitive.** The 2026-06 delta grouped them with primitives "locked in an RC"; the 2026-06-24 list of RC SEPs above does not include them, and the server-cards SEP was merged into the specification repository on 2026-10-06, after the `2026-07-28` final date. A `2026-07-28` design must not depend on them for server discovery until a dated spec version lists them.
+- **§F additions:** [ ] TypeScript: move from `@modelcontextprotocol/sdk` to the v2 packages to speak `2026-07-28`. [ ] Python: on `mcp` 2.2.0 or later, handle origin-only redirects and the 30-minute close of idle legacy sessions. [ ] Dual-era servers: advertise new-era capabilities only to clients declaring `2026-07-28` or later; test both paths. [ ] Move off the 1.x legacy-era reference servers; 1.0.0 is their final release.
+
+## 2026-12 Delta Update (as of 2026-12-22 — test suite default, SDK requirements, served skills, agents as servers)
+
+**Sources consulted**: cycle 2026-12 evidence MCP conformance suite 0.2.0, 2026-12-17; PyPI `mcp` 2.4.0 of 2026-12-18 and its release notes; npm `@modelcontextprotocol/sdk` 1.32.3 of 2026-12-17 and its upgrade notes; specification repository and docs, 2026-12-16 to 2026-12-19; modelcontextprotocol/servers v2.7.0 of 2026-12-05 to v2.9.0 of 2026-12-18; Claude Platform release notes, 2026-12-09 to 2026-12-18; Microsoft Copilot Studio what's new, October 2026, preview.
+**Source licence**: per each source's own terms as the cycle source registry records them; short quotes only.
+**Our determination**: describes-public-method
+**V2V refinements**: release-note facts turned into design and migration rules. The governance controls for the same facts live in `mcp-governance.md` §5.8.
+
+- **The conformance suite now defaults to `2026-07-28`.** Suite 0.2.0 tests only `2026-07-28` unless `--spec-version 2025-11-25` is passed, and its checks are stricter; a dual-era server runs it once per version, and the cross-app-access auth scenario is renamed `enterprise-managed-authorization`. A server that passed last month can fail now. Rule: CI runs the current suite once for each version the server serves, and the test record names the suite version.
+- **Python: `mcp` 2.4.0 needs Python 3.11 or later** (2.3.0 allowed 3.10), adds a built-in OAuth client and deprecates `OAuthClientProvider`. Plan the interpreter upgrade before the SDK bump; move custom OAuth providers to the built-in client.
+- **TypeScript maintenance line, 1.32.3: server behaviour changed.** Compressed request bodies now get HTTP 415, and EventStore stream ids changed, so a custom store must replay only the requested stream. A patch release on the v1 line can still change server behaviour; test custom EventStores before taking it.
+- **Reference servers: change the pin by hand.** v2.7.0 fixed 32 security advisories; because the servers moved from date versions to semantic versions, package managers rank 2.x below the old date builds and do not offer it. Further security fixes followed through v2.9.0 (2026-12-18) and earlier versions remain affected. Rule: pin reference-server dependencies to an explicit 2.x version no older than the latest security release (v2.9.0 as of 2026-12-18); a "latest" resolver keeps the vulnerable date build.
+- **Skills served over MCP — provisional.** `mcp` 2.4.0 adds a provisional Agent Skills extension (SEP-2640): servers can serve Agent Skills and clients consume them with size and SHA-256 checks; it also adds provisional public extension points and middleware (SEP-3371). The MCP docs now keep a support matrix for the Events, Tasks and Skills extensions, and the Swift SDK is now Tier 1. Design rule while the extension is provisional: negotiate it as an extension (§D, SEP-2133), keep a file-based path for the same skills, and check the matrix for every client you target before you depend on it.
+- **Agents behind a tool interface.** Copilot Studio (preview) exposes an agent as a remote MCP server or an A2A agent, authenticated with Entra ID. A called agent is a slow, stateful, non-deterministic tool: give those calls the long-running handling of the Tasks extension and an explicit timeout (§7.2), not the timeout of a lookup tool. The model API side now has the same shape: Claude's Messages API lets a tool answer `running` and deliver the result later, with a wait tool (async tools, 2026-12-09).
+- **Claude MCP connector (beta):** images returned by MCP tools now reach the model, and API tracing now covers the calls the API makes to your MCP servers as OpenTelemetry spans. Treat image outputs as model input like text outputs, and join those spans to the W3C Trace Context of §A (SEP-414).
+- **§F additions:** [ ] CI: the current conformance suite, once per served version. [ ] Python 3.11 or later before `mcp` 2.4.0. [ ] Reference servers pinned to an explicit 2.x version, v2.9.0 or later. [ ] Served skills: negotiated extension plus a file-based path.
 
 ## 9. Operating Principle
 

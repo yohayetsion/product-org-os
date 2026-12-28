@@ -15,7 +15,7 @@
 | `mode_declaration` | `mode-1` |
 | `cadence` | quarterly |
 | `re_decision_triggers` | 1 outcome (NPS Δ > 5pt) + 1 market (competitor major launch) |
-| `peer_reviewer_pool` | 3 named DPMM-level peers |
+| `peer_reviewer_pool` | 3 named Director-level peers |
 | `conformance_level_declared` | 3 |
 | Jurisdiction | US-DE |
 
@@ -29,12 +29,12 @@ Use to validate clean Mode 1 round-trip + Layer 2 hard gate + Layer 4 attestatio
 | `decision_class` | "Enterprise pricing exception approval" |
 | `accountable_owner` | "VP Product" |
 | `mode_declaration` | `mode-2` |
-| `disclosure_metadata_pointer` | populated (5 Article 50 fields) |
+| `disclosure_metadata_pointer` | populated (the five disclosure-block fields) |
 | `peer_reviewer_pool` | 4 named peers |
 | `conformance_level_declared` | 3 |
 | Jurisdiction | EU (German entity) |
 
-Use to validate Mode 2 disclosure block + EU jurisdictional variant in Layer 4 attestation + Article 50 disclosure metadata schema completeness.
+Use to validate Mode 2 disclosure block + EU jurisdictional variant in Layer 4 attestation + disclosure-block schema completeness.
 
 ## Charter 3 — `roadmap-cycle` (Mode 1 with embedded Mode 2 summary)
 
@@ -58,14 +58,14 @@ Use to validate per-record disclosure attachment for Mode 1 edge case + UK juris
 
 Use to validate escalation-driven Mode demotion + `prior_state_archive` population + reporter API `escalation_type: charter_escalation_rule_invoked`.
 
-## Charter 5 — `peer-reviewer-pool-underflow` (failure case)
+## Charter 5 — `peer-reviewer-pool-underflow` (escalation case)
 
 | Field | Value |
 |---|---|
 | `charter_id` | `peer-reviewer-pool-underflow` |
 | `peer_reviewer_pool` | Initially 3, reduces to 2 mid-Charter |
 
-Use to validate `peer_reviewer_pool_underflow` escalation emits when pool drops below 3.
+Use to validate `peer_reviewer_pool_underflow` escalation emits when pool drops below the recommended 3. The Charter itself stays valid: the text sets no pool size.
 
 ## Charter 6 — `idempotency-replay` (API contract failure case)
 
@@ -81,7 +81,7 @@ Charter for testing reporter API idempotency:
 |---|---|
 | `charter_id` | `israel-jurisdiction` |
 | Jurisdiction | IL |
-| Layer 4 attestation | Hebrew variant: "במסגרת תפקידי" + Israeli Companies Law §252-§254 reference |
+| Layer 4 attestation | Hebrew variant: "במסגרת תפקידי" |
 
 Use to validate IL jurisdictional variant in Layer 4 attestation.
 
@@ -109,4 +109,4 @@ Validates the load-bearing latent-influence catch the 4-question structure exist
 
 ---
 
-*Library locked for Stream E test apparatus. Additional fixtures may be added in v5.1.*
+*Library locked for the cross-stream conformance test apparatus. Additional fixtures may be added in v5.1.*

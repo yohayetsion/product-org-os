@@ -1,5 +1,20 @@
 # Changelog
 
+## [6.3.0] - 2026-12-28
+
+- Independent judgment in every agent brief: the agent gives its own pick first and says where it disagrees with you.
+- Four proof checks in /plan and /audit.
+- Two Charter starters (strategic bets, launch readiness). They stay off until you adopt them. The old Charter templates are removed.
+- Knowledge reviews of October and December: MCP, agent runtimes, agentic security, agentic commerce, evaluation, SEO for AI answers.
+- Decision Provenance Standard 5.2.0 reference files, with their own LICENSE and release notes.
+- The always-loaded rules are shorter; background text moved word for word into the companion reference files.
+- Installer: --backup-to also copies .pbaw, `tools/build/setup-skills.py --check` refuses an empty project, an upgrade lists the files it removed.
+- Telemetry and the report checker count agent reports left in files. The presentation builder no longer stalls on a large deck.
+- Role records: one short correction about how a role works can be saved in a feedback note. In this version it is saved but given to no agent; a later release switches it on. Legal, HR, compliance and privacy roles never get them.
+- Hiring skills (used to hire product managers): the HR AI Bias Controls pack is public; the four HR skills use it. The resume summarizer never shows protected words; the compensation benchmark and interview guide ask for the jurisdiction first.
+- EU AI Act dates follow Regulation (EU) 2026/1744 (Annex III from 2 Dec 2027). The UK regulator is named the Information Commission.
+- Known issue: `privacy-frameworks.md` still calls the California automated-decision rules pending; a later release corrects it.
+
 ## [6.2.0] - 2026-09-06
 
 - Removed per-file metadata versions. The package VERSION identifies the release.

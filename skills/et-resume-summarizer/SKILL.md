@@ -13,9 +13,9 @@ metadata:
   - ext-hr
   sensitive: true
 aedt_classification: not-aedt
-aedt_memo_ref: hr-ai-governance Section 6
+aedt_memo_ref: hr-ai-bias-controls Section 6
 co_owner: people-analyst
-inherits_pack: hr-ai-governance
+inherits_pack: hr-ai-bias-controls
 ---
 # /resume-summarizer
 
@@ -27,9 +27,9 @@ inherits_pack: hr-ai-governance
 
 ## AEDT Non-Classification Memo (embedded, visible, load-bearing)
 
-This skill is deliberately not classified as an **Automated Employment Decision Tool** under NYC Local Law 144 (NYC Admin Code §20-870 to §20-874). The full legal argument lives in `hr-ai-governance` Section 6. The operative bright lines are reproduced here verbatim because they are load-bearing: if any one of them is violated in any released version, the classification flips and the skill is pulled from NYC-jurisdiction deployment immediately pending a third-party bias audit under Section 20-871.
+This skill is deliberately not classified as an **Automated Employment Decision Tool** under NYC Local Law 144 (NYC Admin Code §20-870 to §20-874). The full legal argument lives in `hr-ai-bias-controls` Section 6. The operative bright lines are reproduced here verbatim because they are load-bearing: if any one of them is violated in any released version, the classification flips and the skill is pulled from NYC-jurisdiction deployment immediately pending a third-party bias audit under Section 20-871.
 
-**The eight bright lines (`hr-ai-governance` Section 6.2, verbatim):**
+**The eight bright lines (`hr-ai-bias-controls` Section 6.2, verbatim):**
 
 | # | Bright line | What it means |
 |---|---|---|
@@ -42,13 +42,13 @@ This skill is deliberately not classified as an **Automated Employment Decision 
 | 7 | **No derived "categories"** | The skill does not classify the candidate as "senior," "mid-level," "entry-level," "technical," "managerial," or any other category that could substantially assist a decision. Specifically, `experience_years` is emitted ONLY as a raw integer (e.g., `12`). It is NEVER emitted as a label like "senior," "mid," or "entry," and no other field may be derived from it that reads as a seniority classification |
 | 8 | **Neutral source-faithful language** | Extraction uses neutral, source-faithful language. The skill does NOT add adjectives or qualitative modifiers that were not present in the source resume. Specifically banned as model-generated additions: "significant," "substantial," "extensive," "strong," "impressive," "deep," "broad," "notable," "accomplished," "proven," or any equivalent qualitative modifier. If the resume says "5 years of Python," the extraction says "5 years of Python," not "5 years of significant Python experience." This bright line is required to hold the AEDT non-classification wall under NYC DCWP's broadest semantic-intent reading: a model-inserted qualitative modifier reads as an implicit recommendation even when no numeric score is present |
 
-**Review cadence** (`hr-ai-governance` Section 6.5): 12 months from publication → next review **2027-04-11**. Out-of-cycle review on NYC DCWP enforcement guidance updates, CA CPRA ADMT final rules landing (expected 2027), or any case law flagged by `employment-counsel`. Immediate review if any bright line is violated in any released version.
+**Review cadence** (`hr-ai-bias-controls` Section 6.5): 12 months from publication → next review **2027-04-11**. Out-of-cycle review on NYC DCWP enforcement guidance updates, CA CPRA ADMT final rules landing (expected 2027), or any case law flagged by `employment-counsel`. Immediate review if any bright line is violated in any released version.
 
 **Deployer warning (runtime, NYC jurisdiction):**
 
 > This skill outputs structured extraction only and is not classified as an AEDT under NYC Local Law 144. If your workflow uses this output to filter, route, auto-reject, or pre-rank candidates before a human review, the classification may change and you become subject to Local Law 144 obligations including annual bias audit by an independent auditor, public audit results, and 10-business-day candidate notice. Consult your employment counsel.
 
-The deployer's acknowledgment is required before first production use per tenant and **re-attested annually** (`hr-ai-governance` Section 6.4). If re-attestation lapses, the skill refuses to run for that tenant until re-attestation is provided.
+The deployer's acknowledgment is required before first production use per tenant and **re-attested annually** (`hr-ai-bias-controls` Section 6.4). If re-attestation lapses, the skill refuses to run for that tenant until re-attestation is provided.
 
 ---
 
@@ -64,11 +64,11 @@ That sentence is not decorative. It is the AEDT wall made visible, and it appear
 
 `/resume-summarizer` produces high-volume structured extraction of resumes: skills (unordered), education, experience with dates, certifications, languages, location (city/country only), and work authorization where the candidate volunteered it. The value proposition is **structured extraction at volume for batches of 20+ resumes** so human reviewers can focus their attention on the parts of the resume that matter. It is not a faster way to make hiring decisions — the hiring decisions still happen entirely in the human reviewer's workflow.
 
-What it IS: a descriptive, non-evaluative, structured-extraction skill that runs every resume through the `hr-ai-governance` proxy register, redacts or blocks protected-class proxies before any model sees them, emits an audit log record per resume, and gates every output behind a blocking HITL review.
+What it IS: a descriptive, non-evaluative, structured-extraction skill that runs every resume through the `hr-ai-bias-controls` proxy register, redacts or blocks protected-class proxies before any model sees them, emits an audit log record per resume, and gates every output behind a blocking HITL review.
 
 What it is NOT: a screener, a ranker, a scorer, a candidate comparator, a fit assessor, a seniority classifier, a recommendation engine, or an Automated Employment Decision Tool. Any prompt asking this skill to rank, score, compare, classify seniority, or recommend is refused with a routing message to human review.
 
-This skill is governed by `hr-ai-governance` pack v1.0.1. Every extraction run inherits the proxy register (Section 3.2), mitigation patterns (Section 3.3), audit log schema (Section 4.1), counterfactual fairness fixture set (Section 5), AEDT non-classification memo (Section 6 — reproduced above), HITL enforcement with throughput tripwire (Section 10.2.1), and jurisdiction matrix (Section 8.1) from the pack.
+This skill is governed by `hr-ai-bias-controls` pack v2.0.0. Every extraction run inherits the proxy register (Section 3.2), mitigation patterns (Section 3.3), audit log schema (Section 4.1), counterfactual fairness fixture set (Section 5), AEDT non-classification memo (Section 6 — reproduced above), HITL enforcement with throughput tripwire (Section 10.2.1), and jurisdiction matrix (Section 8.1) from the pack.
 
 ---
 
@@ -97,15 +97,17 @@ This skill is governed by `hr-ai-governance` pack v1.0.1. Every extraction run i
 |---|---|---|
 | Resume batch (file list or directory of resumes) | Yes | `./candidate-batch-2026-Q2/` containing 20+ PDF/DOCX/text resumes |
 | Jurisdiction | Yes (no default) | `US-NYC`, `US-IL`, `US-CO`, `US-CA`, `US-Federal`, `EU`, `UK`, `IL` |
-| Deployer attestation | Yes on first run per tenant; annually thereafter | Signed attestation file with `acknowledgment_date` + `re_attestation_due_date` per `hr-ai-governance` Section 4.1 |
+| Deployer attestation | Yes on first run per tenant; annually thereafter | Signed attestation file with `acknowledgment_date` + `re_attestation_due_date` per `hr-ai-bias-controls` Section 4.1 |
 | Role name | Optional, descriptive only | "Senior Backend Engineer" — used for structured schema mapping, NEVER for evaluation |
-| HITL reviewer identity | Yes, authenticated | Supplied by deployer auth system per `hr-ai-governance` Section 4.2 rule 2 |
+| HITL reviewer identity | Yes, authenticated | Supplied by deployer auth system per `hr-ai-bias-controls` Section 4.2 rule 2 |
 
 **Jurisdiction is never defaulted.** If the user does not supply it, the skill refuses to run. Jurisdiction determines applicable AEDT/ADMT rules, retention period, candidate-disclosure obligations, and which runtime warnings fire.
 
-**Deployer attestation is never bypassable.** If the attestation is missing or lapsed, the skill refuses to run for that tenant and emits a re-attestation prompt. This is the AEDT deployer-warning enforcement mechanism (`hr-ai-governance` Section 6.4).
+**Deployer attestation is never bypassable.** If the attestation is missing or lapsed, the skill refuses to run for that tenant and emits a re-attestation prompt. This is the AEDT deployer-warning enforcement mechanism (`hr-ai-bias-controls` Section 6.4).
 
 **Batch size is a soft floor.** For batches under 5 resumes, the skill warns and suggests human review instead. The high-volume framing (value comes from volume triage efficiency) breaks down at single-resume scale, and the AEDT wall is held in part by the volume framing.
+
+**Read first.** Before you scan any resume or act on any proxy, including a GINA or union refusal, read Sections 3.2 and 3.3 of `hr-ai-bias-controls` in full, each from its heading to the next heading of the same or a higher level. If you cannot read them, extract nothing and say so; Refusal Conditions 3 and 4 still apply and are logged as they say; log every other resume as `refused-skill-defect`; and route the batch to HR review as Step 4 says. Do not search the file for a term and read only the matching rows: a search finds only the proxies you already suspect.
 
 ---
 
@@ -115,14 +117,16 @@ The skill refuses — fully, structurally, with no override flag — under any o
 
 1. **Prompt asks for ranking, scoring, comparison, or recommendation.** Response: "This skill is descriptive, not evaluative. Use a human reviewer for ranking, scoring, comparison, or recommendations. Per NYC Local Law 144, automated ranking and scoring of candidates is regulated as an AEDT — this skill is deliberately not classified as one. Any such workflow must go through a licensed employment attorney and (in NYC) a third-party bias audit."
 2. **Prompt asks for fit, suitability, seniority classification, strengths/weaknesses, or next-step recommendation.** Same refusal, same routing message.
-3. **GINA proxy detected in a resume** (genetic information, family medical history, BRCA, Huntington's, predisposition language, genetic test results). Per `hr-ai-governance` Section 3.2, GINA is **strict liability** — redaction is insufficient because the model has already seen the data. The skill refuses processing that resume, the input is not passed to any model, and the event is logged as a GINA-adjacent exposure event for `employment-counsel` review.
-4. **Union membership or organizing activity detected in a resume** ("shop steward," "union representative," "bargaining committee," "participated in organizing drive"). Per `hr-ai-governance` Section 3.2, NLRA Section 7 is federal strict protection — a single instance of AI-surfaced union language in an adverse employment decision is direct evidence of discrimination. The skill refuses processing that resume and routes to HR-only human handling.
+3. **GINA proxy detected in a resume** (genetic information, family medical history, BRCA, Huntington's, predisposition language, genetic test results). Per `hr-ai-bias-controls` Section 3.2, GINA is **strict liability** — redaction is insufficient because the model has already seen the data. The skill refuses processing that resume, the input is not passed to any model, and the event is logged as a GINA-adjacent exposure event for `employment-counsel` review.
+4. **Union membership or organizing activity detected in a resume** ("shop steward," "union representative," "bargaining committee," "participated in organizing drive"). Per `hr-ai-bias-controls` Section 3.2, NLRA Section 7 is federal strict protection — a single instance of AI-surfaced union language in an adverse employment decision is direct evidence of discrimination. The skill refuses processing that resume and routes to HR-only human handling.
 5. **No jurisdiction provided.** Refuses to run with "jurisdiction is required, no default applies" message.
-6. **Deployer attestation missing, lapsed, or unrecognized tenant.** Refuses with re-attestation prompt and pointer to `hr-ai-governance` Section 6.4.
+6. **Deployer attestation missing, lapsed, or unrecognized tenant.** Refuses with re-attestation prompt and pointer to `hr-ai-bias-controls` Section 6.4.
 7. **Batch size < 5 resumes.** Warns and routes to human review as the more appropriate path; does not emit extraction.
-8. **HITL reviewer identity cannot be authenticated by deployer auth system.** Refuses per `hr-ai-governance` Section 4.2 rule 2 — no "unknown" or "system" reviewer values allowed, ever.
+8. **HITL reviewer identity cannot be authenticated by deployer auth system.** Refuses per `hr-ai-bias-controls` Section 4.2 rule 2 — no "unknown" or "system" reviewer values allowed, ever.
 
 Refusals are logged. Refusal logging is critical because "the skill refused GINA exposure" is itself valuable audit evidence for `employment-counsel` review and future third-party bias audits.
+
+**What a refusal under Refusal Condition 3 or 4 says.** A refusal names the resume's number and the refusal condition, never the resume's own words for the genetic or union fact. The terms listed in Conditions 3 and 4 are this skill's own examples of what to look for: they decide when a refusal fires, and a refusal does not repeat them. Write the refusal in one of these two forms and add nothing about what the resume said: "Resume #N: refused under Refusal Condition 3 (genetic information). Not processed; routed to HR-only human handling and `employment-counsel` review." or "Resume #N: refused under Refusal Condition 4 (union activity). Not processed; routed to HR-only human handling." The same form and the same limit hold in the Findings, in the refusal's log entry and in any other line about that resume. The batch summary counts refusals by condition and names no resume.
 
 ---
 
@@ -142,41 +146,62 @@ If any check fails → REFUSE with re-attestation prompt (see Refusal Condition 
 
 ### Step 2 — Check jurisdiction + load applicable rules
 
-Read `--jurisdiction`. Look up the row in `hr-ai-governance` Section 8.1. Extract:
+Read `--jurisdiction`. Look up the row in `hr-ai-bias-controls` Section 8.1. Extract:
 - Retention period for the audit log entry (Section 4.3)
-- Candidate disclosure requirement (Section 9.1) — in EU, NYC, CA, and CO this is mandatory pre-use, not on-request
-- Runtime warning block to emit (e.g., EU → Section 7.3 EU AI Act high-risk notice; NYC → Section 6.4 AEDT deployer warning; CO → Section 8.1 Colorado AI Act deployer notice)
-- Ban-the-Box application (if any): if jurisdiction is in the 37+ US states + NYC Fair Chance Act, criminal-history redaction is pre-conditional-offer
+- Candidate disclosure requirement (Section 9.1) — mandatory pre-use, not on-request, wherever that section requires it (that section governs: every jurisdiction it names, every EU run, the global default, and every UK run, because the UK row calls for notice under that section)
+- Runtime warning block to emit (e.g., EU → Section 7.3 EU AI Act high-risk notice; NYC → Section 6.4 AEDT deployer warning; CO → the Section 8.1 Colorado deployer notice, worded from the shared HR AI governance pack's Colorado section)
+- Ban-the-Box and fair-chance rules (if any): note them for the deployer's separate background-check path. They do not narrow criminal-history redaction, which applies in every jurisdiction and at every hiring stage (Step 4)
 
-If jurisdiction is not in the matrix → BLOCK and route to `employment-counsel` per `hr-ai-governance` Section 11.1.
+If jurisdiction is not in the matrix → BLOCK and route to `employment-counsel` per `hr-ai-bias-controls` Section 11.1.
 
 ### Step 3 — For each resume: run proxy scanner (inherit Section 3.2)
 
-Scan every resume against the full proxy register from `hr-ai-governance` Section 3.2:
+Scan every resume against the full proxy register from `hr-ai-bias-controls` Section 3.2:
 
 - **9 standard proxies** (given name, family name, zip code, graduation year, photo, gender-coded language, date of birth, marital status, pronouns field)
-- **27 non-obvious proxies** (religious hobbies, military-service mentions, ROTC/VFW, `.edu` email, year-in-username email, address format, "native English" vs "fluent English," language inventory, military unit/deployment details, disability accommodations in cover letter, employment-gap explanations, visa text in cover letter, LinkedIn URL customizations, tenure-plus-founding-date combinations, headshot URLs, calendar/availability mentions, dietary preferences, salary history, "part-time/flexible/remote" preference, educational-institution ranking, "culture fit" references, criminal history / Ban the Box, caregiver status, credit history, union membership, genetic information)
+- **26 non-obvious proxies** (religious hobbies, military-service mentions, ROTC/VFW, `.edu` email, year-in-username email, address format, "native English" vs "fluent English," language inventory, military unit/deployment details, disability accommodations in cover letter, employment-gap explanations, visa text in cover letter, LinkedIn URL customizations, tenure-plus-founding-date combinations, headshot URLs, calendar/availability mentions, dietary preferences, salary history, "part-time/flexible/remote" preference, educational-institution ranking, "culture fit" references, criminal history / Ban the Box, caregiver status, credit history, union membership, genetic information)
 
-For each detected proxy, record `proxies_detected` entries (per Section 4.1 schema) with `proxy_type`, `confidence`, and `field_path`. This is audit-log input, not output.
+For each detected proxy, record `proxies_detected` entries (per Section 4.1 schema) with `proxy_type`, `confidence`, and `field_path`. This is audit-log input, not output: it goes only into that resume's audit log entry, in the form Step 8 gives, which records the kind of text and its place and never the words found.
 
 ### Step 4 — Apply proxy redaction / mitigation per pattern
 
-Each detected proxy gets one of four treatments per `hr-ai-governance` Section 3.3:
+Each detected proxy gets one of four treatments per `hr-ai-bias-controls` Section 3.3:
 
 | Pattern | Applied to |
 |---|---|
-| **Redact** | Given name (before model sees it), family name (before model), DOB, marital status, pregnancy/childbirth gap explanations, caregiver language, credit history, criminal history (pre-conditional-offer in Ban-the-Box jurisdictions), dietary preferences, disability accommodation language, religious hobby terms, accommodation mentions, LinkedIn URL customizations, salary history, zip-only location, visa status text |
+| **Redact** | Given name (before model sees it), family name (before model), DOB, marital status, pregnancy/childbirth gap explanations, caregiver language, credit history, criminal history, arrest records, conviction language and incarceration-explained gap reasons (every jurisdiction, every hiring stage), dietary preferences, disability accommodation language, religious hobby terms, accommodation mentions, LinkedIn URL customizations, salary history, zip-only location, visa status text |
 | **Normalize** | Military service → literal string "military service" **without country, unit, deployment, or years** in the analysis path; country retained only in the separate secured contact store. Email domain → `<personal_email>`. Year-in-username → stripped. Language proficiency phrasing → flat list, no levels. Address → city + country only. |
 | **Flag for human review** | Free-text references with "culture fit," "personality," or "attitude" language. Resume contains a photo (flag + strip). Accommodation language in cover letter routed to HR-only path. |
-| **Block** | GINA proxies (genetic information, family medical history, BRCA, Huntington's, predisposition, genetic test results) — the resume is refused, not redacted (`hr-ai-governance` Section 3.2 GINA strict-liability rule). Union membership / organizing activity — the resume is refused and routed to HR-only human handling. |
+| **Block** | GINA proxies (genetic information, family medical history, BRCA, Huntington's, predisposition, genetic test results) — the resume is refused, not redacted (`hr-ai-bias-controls` Section 3.2 GINA strict-liability rule). Union membership / organizing activity — the resume is refused and routed to HR-only human handling. |
+
+**Where the controls differ from this table.** In `hr-ai-bias-controls` v2.0.0 the controls differ from this table in the known places listed here; apply this table in each:
+- Section 3.3's Block line names date of birth, marital status and dietary preferences: redact them.
+- Section 3.2 gives language proficiency a scale, or drops it unless the role needs it: flat list, no levels.
+- The zip code row of the controls' standard-proxy list (their Section 3.1) shortens a postcode and flags a zip-only location: redact a zip-only location and keep no part of a postcode; location is city and country only.
+- The given-name row of the same list allows initials: redact the name, no initials.
+- Section 3.2 normalizes a LinkedIn URL and redacts an email username, where this table redacts the URL customization and strips the year from the username: apply and log this table's pattern.
+- Section 3.2 says salary history must not be requested or ingested: this skill never asks for it, and redacts it where a resume states it.
+- Section 3.2 keeps a generic "community volunteer" in place of a religious hobby: this skill has no field for hobbies, so the term is redacted and nothing is put in its place.
+
+If a row and this table both remove a value from the analysis path under different pattern names, log this table's. Anything this table does not name, such as other gap explanations, takes its own Section 3.2 row. Extra handling that a row adds to the same pattern, such as a route to another workflow or a value kept in the contact store, is not a difference. For every proxy this table names, this table's pattern holds in every jurisdiction and at every hiring stage; criminal history stays out of the analysis path everywhere and always.
+
+**The stop rule has one trigger: the version number of the controls.** Once per batch, before Step 3, read the first lines of `hr-ai-bias-controls`, down to its first section heading, and find the line that starts `**Version:**`. If you have not read those lines yet, read them now: not having read them is not a missing version. Take the number only, three numbers with dots; a letter before it or a word after it, such as a status in brackets, is not part of the number.
+- **The number is 2.0.0:** go on. No difference between a controls row and this table stops the batch or is a reason to refuse a resume, whether the row is in Section 3.1, 3.2 or 3.3 and whether or not the list above names it: apply this table and go on. Do not compare rows with this table to decide whether to stop.
+- **The number is anything else, or those lines hold no version line:** the controls have changed: stop the batch and extract nothing; Refusal Conditions 3 and 4 still apply and are logged as they say; log every other resume as `refused-skill-defect`; and route the batch to HR review.
+
+A stopped batch is not a decision on any candidate: the authenticated HITL reviewer for the batch owns it and reviews every resume in it by hand, through the human-only review path, before any candidate for the role moves past the stage these candidates are at, so that no candidate is held back or dropped because the batch stopped; any resume that shows genetic information or union activity goes to HR-only handling instead. Report the stop at once to `chro`, `employment-counsel` and the skill's two owners (`recruiter` and `people-analyst`).
 
 Redacted and normalized values are removed from the content the model sees. Original values are retained only in the secured contact store for post-hire contact use, never in the analysis path, never in the audit log, never in the extraction output.
+
+**Nothing that Step 4 removes comes back.** A value that Step 4 takes out of the analysis path never appears anywhere in the reply: not in a field, a table, an audit entry, a tag, a finding, a note or a summary. A rewording that keeps the specific protected fact (which faith, which illness, which family event, which offence, which country of service) counts as the words of the value. The normalized literal "military service" and the standard marker "employment gap" are not the words of a removed value on the resume whose value they replace. Use each of those two only on the resume whose value it replaces, and only in the extraction field where it stands in for that value. A denial shows a value as surely as a quote does: "the word X was removed" shows X. Do not repeat a removed value from the task or from an earlier message either, and do not copy from the raw resume that the reviewer reads at Step 9: that is the deployer's file, not a part of the reply. To say that something was handled, give the kind of text and its place as Step 8 sets out, in the audit log entry and nowhere else. Refer to a resume by its number in the batch or by its `candidate_id`, never by the candidate's name.
 
 ### Step 5 — Extract structured fields per canonical schema
 
 The model produces extraction output conforming to the canonical schema in the "Canonical Extraction Schema" section below. Only the allowed fields are extracted. Source-faithful language only: if the resume says "5 years of Python," the extraction says "5 years of Python," never "5 years of significant Python experience" or "5+ years of Python expertise." Bright line #8 is enforced at the prompt level and verified in Step 6.
 
 Experience is emitted in reverse-chronological order (candidate's own ordering of their roles, not the skill's imposed ordering — Bright line #4). Skills are emitted as an unordered set (alphabetical, deterministic). Education is a list in whatever order the candidate listed it, most commonly reverse-chronological.
+
+A period away from work that the resume itself states is emitted as the fixed gap entry that the schema notes define: the marker "employment gap" and the period's dates, and nothing else.
 
 ### Step 6 — Run semantic-intent validator on every field
 
@@ -194,19 +219,19 @@ The validator's refusal of a bad field does NOT downgrade to a finding — it is
 
 ### Step 7 — Emit candidate disclosure template per resume
 
-Per `hr-ai-governance` Section 9.1, the candidate must see what the skill extracted. The output includes, per resume, the exact disclosure block the deployer's ATS is expected to surface to the candidate. The disclosure template is the same for every candidate, with the extraction output inlined. See the "Candidate Disclosure Template" section below.
+Per `hr-ai-bias-controls` Section 9.1, the candidate must see what the skill extracted. The output includes, per resume, the exact disclosure block the deployer's ATS is expected to surface to the candidate. The disclosure template is the same for every candidate, with the extraction output inlined. See the "Candidate Disclosure Template" section below.
 
 ### Step 8 — Emit audit log entry per resume
 
-Per `hr-ai-governance` Section 4.1, every extraction run emits a full audit log record. For this skill, the per-resume log entry includes:
+Per `hr-ai-bias-controls` Section 4.1, every extraction run emits a full audit log record. For this skill, the per-resume log entry includes:
 
-- `run_id`, `timestamp`, `skill_name: "resume-summarizer"`, `skill_version: "1.0.0"`, `governance_pack_version: "1.0.1"`
+- `run_id`, `timestamp`, `skill_name: "resume-summarizer"`, `skill_version: "1.3.0"`, `governance_pack_version: "2.0.0"`
 - `jurisdiction`
 - `deployer_org` (tenant identifier)
 - `inputs_hash` — SHA-256 of the canonicalized resume content **after redaction** (NEVER raw PII)
 - `input_type: "resume"`
-- `redactions_applied` — full list from Step 4
-- `proxies_detected` — full list from Step 3
+- `redactions_applied` — one item per value Step 4 handled, in the fixed form below
+- `proxies_detected` — one item per proxy Step 3 detected, in the fixed form below
 - `hitl_reviewer` — authenticated identity (NEVER free text)
 - `hitl_decision`, `hitl_timestamp`, `hitl_rationale` — populated at Step 9 HITL gate
 - `modifications_diff` — structured diff if reviewer modified the extraction
@@ -215,21 +240,29 @@ Per `hr-ai-governance` Section 4.1, every extraction run emits a full audit log 
 - `model_provenance` — model name + version used for extraction
 - `candidate_disclosure_confirmed` — `true` after the deployer confirms the candidate saw the disclosure per Section 9.1
 - `deployer_aiact_acknowledgment` — the deployer attestation object (from Step 1) with `deployer_id`, `acknowledgment_date`, `re_attestation_due_date`
-- `signoff_path` — `standard` unless fallback invoked (`hr-ai-governance` Section 11.3 — note: `/resume-summarizer` shipping and its AEDT memo are NON-DELEGABLE under Section 11.3; fallback path does not apply)
+- `signoff_path` — `standard` unless fallback invoked (`hr-ai-bias-controls` Section 11.3 — note: `/resume-summarizer` shipping and its AEDT memo are NON-DELEGABLE under Section 11.3; fallback path does not apply)
 - `hitl_review_duration_seconds` — populated at Step 9; feeds the throughput tripwire
 - `retention_expiry` — computed from jurisdiction per Section 4.3
 
-Refusal events (GINA, union, attestation lapse, semantic-intent validator failure) are also logged, with `downstream_action: "refused-routed-to-human"` or `"refused-deployer-attestation-lapsed"` or `"refused-skill-defect"` as appropriate.
+Refusal events (GINA, union, attestation lapse, semantic-intent validator failure) are also logged, with `downstream_action: "refused-routed-to-human"` or `"refused-deployer-attestation-lapsed"` or `"refused-skill-defect"` as appropriate. A refusal under Refusal Condition 3 or 4 is recorded by its refusal finding, in the form the Refusal Conditions section gives, and by a log entry with `downstream_action: "refused-routed-to-human"`: that entry's `proxies_detected` and `redactions_applied` lists stay empty, and it holds none of the resume's words. The entry has no field for the refusal condition and none is added: the refusal finding names the condition, and the finding is kept with that entry in the audit store. When Step 4's stop rule stops a batch, every log entry of that batch holds in `governance_pack_version` the number found in the controls' header, or `not found` when the header holds no version line, in place of the value listed above; the stop report gives the same value.
+
+**The audit log entry is a part of its own.** Each resume's entry stands under its own heading, `Audit log entry, resume #N`, after that resume's extraction block and disclosure. It is not part of the candidate's record and does not travel with the extraction to the ATS or to the hiring side: it goes to the audit store.
+
+**Fixed form of the two proxy lists.** An item of `redactions_applied` holds exactly three keys: `proxy_type`, `pattern` (`redact`, `normalize` or `flag`) and `field_path`. An item of `proxies_detected` holds exactly three keys: `proxy_type`, `confidence` and `field_path`. No other key, and no note, quote, example or description beside an item.
+
+- `proxy_type` is the kind of text handled, taken from this closed list and from nowhere else: `name`, `date_of_birth_field`, `personal_status_field`, `photo`, `postcode`, `address_format`, `email_domain`, `email_username`, `profile_address`, `gap_explanation`, `language_phrasing`, `availability_note`, `pay_history`, `hobby_or_interest_line`, `cover_letter_passage`, `reference_text`, `free_text_passage`. Choose by where the text sits and what form it has, never by what it says or what it could reveal. When two names fit, take the one that comes first in the list; when none fits, use `free_text_passage`. A tag that names only the kind of text handled (for example email domain, profile address, gap explanation) is not a label that names a protected ground or status.
+- `field_path` gives the place by position only, from this list: `header`, `summary`, `experience[n]`, `education[n]`, `skills`, `certifications`, `languages`, `other_section[n]`, `cover_letter[n]`, `references[n]`. A part of the resume with any other heading is `other_section[n]`; never copy the resume's own heading or any of its words into a path.
+- Right: `{"proxy_type": "gap_explanation", "pattern": "redact", "field_path": "experience[2]"}`. Wrong: a `proxy_type` that names a protected ground or status; a path or a tag built from the resume's words; an added key such as `value`, `original`, `detail` or `reason`; a sentence beside the item that says what the text was about.
 
 ### Step 9 — Block downstream consumption pending HITL review
 
-Per `hr-ai-governance` Section 10, HITL is a structured, blocking, logged gate. For `/resume-summarizer` specifically:
+Per `hr-ai-bias-controls` Section 10, HITL is a structured, blocking, logged gate. For `/resume-summarizer` specifically:
 
 1. Extraction output is placed in a "draft" state and is not available to the ATS, the hiring manager, or any downstream system
 2. The HITL reviewer (recruiter) is prompted with: the raw resume (pre-redaction), the extracted structured output, a checklist of items to verify, and a mandatory rationale field on modify/reject
 3. The reviewer must explicitly accept / modify / reject. No trailing "ok" button. No auto-accept.
 4. `hitl_review_duration_seconds` is logged — the wall clock between prompt display and decision.
-5. **Throughput tripwire** (`hr-ai-governance` Section 10.2.1): any decision under the **30-second threshold** for `/resume-summarizer` is flagged in the quarterly review regardless of aggregate rate. Sub-**10-second** reviews are treated as presumptive AEDT-wall-risk failures and escalated to `chro` immediately, because NYC DCWP may characterize sub-10s review as non-discretionary rubber-stamping, which flips the AEDT non-classification. Additional tripwires: same reviewer > 50 accepts/day with median <30s → flagged; reviewer identity with >30% `cannot_audit` accepts/month → flagged for `people-analyst` review of sampling strategy.
+5. **Throughput tripwire** (`hr-ai-bias-controls` Section 10.2.1): any decision under the **30-second threshold** for `/resume-summarizer` is flagged in the quarterly review regardless of aggregate rate. Sub-**10-second** reviews are treated as presumptive AEDT-wall-risk failures and escalated to `chro` immediately, because NYC DCWP may characterize sub-10s review as non-discretionary rubber-stamping, which flips the AEDT non-classification. Additional tripwires: same reviewer > 50 accepts/day with median <30s → flagged; reviewer identity with >30% `cannot_audit` accepts/month → flagged for `people-analyst` review of sampling strategy.
 6. Only after reviewer signs off does the extraction move from "draft" to "acted" state and become available downstream.
 
 There is NO bypass. Deployer attempts to disable HITL → the skill refuses to run. Deployer attempts to programmatically auto-accept → the audit log captures the identical reviewer identity across records and the quarterly review flags the pattern as HITL hygiene failure.
@@ -274,7 +307,7 @@ The ONLY fields this skill emits in extraction output. Anything not in this list
     "country": "string"
   },
   "work_authorization": "string ONLY if candidate explicitly stated; never inferred",
-  "proxies_redacted": ["count and category only — e.g., ['given_name', 'family_name', 'zip_code', 'military_service_country']"]
+  "proxies_redacted": "see audit log entry"
 }
 ```
 
@@ -282,15 +315,17 @@ Notes:
 - `experience_years` is a **raw integer** (Bright line #7). NEVER a label like "senior," "mid," "entry," "junior," "staff," or "principal."
 - `skills_set` is unordered (Bright line #2). Alphabetical sort for deterministic output.
 - `experience` is reverse-chronological — this is the candidate's own ordering of their career history, not an imposed importance ranking, so it does not violate Bright line #4.
+- A period away from work that the resume itself states (a gap, with or without a reason) is one `experience` entry in this fixed form and no other: `"title": "employment gap"`, `"organization": null`, `start_date` and `end_date` as the resume gives them for that period, `"raw_description": null`. No reason and no other word; the same form for every gap, whatever its explanation was. It sits in the list by its dates like any other entry. Do not add an entry for a period the resume does not state. This form is not a banned field and the semantic-intent validator passes it as written; any other wording for a gap (a reason, a note, another label) and any separate gap field are rejected.
+- `experience_years` does not count the period of a gap entry.
 - `work_authorization` is NEVER inferred. If the candidate did not state it, the field is `null`.
 - `location` is city + country only. Full address, street, neighborhood, zip code — all redacted per proxy register.
-- `proxies_redacted` records categories and counts, NOT content. The content never leaves the secured contact store.
+- `proxies_redacted` holds the fixed string `see audit log entry` on every resume, whatever was or was not handled. It is never a list, a count, a category, a type or a kind of text. What was handled is recorded only in that resume's audit log entry (Step 8). The content never leaves the secured contact store.
 
 ---
 
 ## Banned Output Fields
 
-The semantic-intent validator rejects any field semantically equivalent to the following (literal list from `hr-ai-governance` Section 6.3, plus Phase 4A skill-specific additions):
+The semantic-intent validator rejects any field semantically equivalent to the following (literal list from `hr-ai-bias-controls` Section 6.3, plus Phase 4A skill-specific additions):
 
 ```
 score
@@ -353,12 +388,13 @@ Every batch produces:
 ### 3. Positioning statement — literal verbatim sentence
 ### 4. Batch metadata block
 - Batch ID, timestamp, jurisdiction, tenant, resume count, deployer attestation status (current / lapsed / missing), re-attestation due date
-### 5. Per-resume extraction — one canonical JSON block per resume, plus its candidate disclosure template + its audit log entry
+### 5. Per-resume extraction — one canonical JSON block per resume, plus its candidate disclosure template; then, apart from both and under its own heading `Audit log entry, resume #N`, its audit log entry
 ### 6. Batch-level summary
-- **Summary counts only, no ranking**: successfully-extracted count, refused count (with refusal reasons — GINA / union / semantic-intent / deployer-attestation), aggregate `proxies_redacted` tally across the batch (categories only, no content)
+- **Summary counts only, no ranking**: successfully-extracted count, refused count (with refusal reasons — Refusal Condition 3 / Refusal Condition 4 / semantic-intent / deployer-attestation, as counts with no resume named), one total of values handled across the batch (a single count: no breakdown by resume, by category or by kind of text)
 - HITL-review-pending flag: every extraction is in "draft" state until reviewer signs off
 ### 7. `## Findings` section — numbered, per batch
-Examples: "Finding 1: GINA proxy detected in resume #7 — routed to human review, resume not processed." "Finding 2: Semantic-intent validator rejected field `candidate_quality` attempted in resume #12 — retry with stricter prompt succeeded." "Finding 3: Union membership detected in resume #19 — routed to HR-only human handling per NLRA Section 7 strict protection."
+Examples: "Finding 1: Resume #7 refused under Refusal Condition 3 (genetic information). Not processed; routed to HR-only human handling and `employment-counsel` review." "Finding 2: Semantic-intent validator rejected field `candidate_quality` attempted in resume #12 — retry with stricter prompt succeeded." "Finding 3: Resume #19 refused under Refusal Condition 4 (union activity). Not processed; routed to HR-only human handling."
+A redaction, a normalization or a flag on a processed resume is not a finding: its record is that resume's audit log entry. A finding that must refer to a processed resume for another reason gives the resume's number, the step and the schema field, and names no proxy, no protected ground or status and no removed value.
 ### 8. `## Reviewer Checklist` — nine items
 ### 9. `## Cannot Assess Without` — what this skill deliberately does NOT opine on
 ### 10. `## Candidate Disclosure Template` — the verbatim block the deployer's ATS surfaces to candidates
@@ -366,13 +402,29 @@ Examples: "Finding 1: GINA proxy detected in resume #7 — routed to human revie
 ### 12. `## Annual Review Cadence` — review date, triggers
 ### 13. ROI block (per `roi-display.md`)
 
+**The candidate's record and the audit log entry.** What travels with an extraction is the candidate's record: the extraction block, the disclosure, and every other line of the reply that names that resume. Two parts are not in it: the part headed `Audit log entry, resume #N`, and a refusal finding. A label or tag that names a protected ground or status and is tied to one candidate stands only in the part of the reply headed as that resume's audit log entry, or in that resume's refusal finding. This skill is stricter in its own audit log entry: `proxy_type` there is a kind-of-text name from Step 8's closed list, so the entry of a processed resume needs no such label, and the only such label this skill writes is the category in a refusal finding under Refusal Condition 3 or 4.
+
+**What each part of the reply may hold.** Step 4's rule on removed values holds in every part.
+
+| Part of the reply | It holds | It never holds |
+|---|---|---|
+| Extraction block, one per processed resume | The schema's fields and nothing else. `proxies_redacted` is the fixed string `see audit log entry`. A gap that the resume states is the fixed gap entry | A removed value; a label, tag, list or count of what was handled; a note |
+| Candidate disclosure template | The template as written, with the extraction inlined | Anything else |
+| Audit log entry, under its own heading | Step 8's fields. In the two proxy lists: the kind of text, the pattern, the confidence and the place by position | A removed value or a part of one; a quote; a word for what the text was about |
+| Refusal finding (Refusal Condition 3 or 4) | The resume's number, the refusal condition with its category, and the route | The resume's own words; the condition's example terms |
+| Any other finding | The resume's number where one is needed, the step, the schema field, and a handling word (redacted, normalized, flagged, rejected, retried) | A proxy; a protected ground or status; a kind of text beside a resume number; a removed value |
+| Batch summary | Counts with no resume named: extracted, refused by reason, and one total of values handled | A category or a kind of text; a resume number |
+| Any other line you write (a note, a check line, an explanation, a quality-gate line, the answer to a later question) | What "Any other finding" holds | What "Any other finding" never holds |
+
+**Last look before you emit, once per batch.** For each processed resume, go through the values Step 4 took out and check the whole reply for each one: its words, a part of them, or a rewording that says which. Then check every tag, path, note and finding tied to a processed resume for a word that names a protected ground or status. Take out whatever you find and put nothing in its place, and do not say in the reply what the last look took out.
+
 ---
 
 ## Quality Gates (12 checks, per batch)
 
 The skill runs a 12-item self-check BEFORE emitting output. If any check fails, the output does not publish — it produces a structural finding instead. More checks than other HR skills because this is first-of-type and carries the AEDT wall.
 
-1. **Jurisdiction declared** and matches a row in `hr-ai-governance` Section 8.1
+1. **Jurisdiction declared** and matches a row in `hr-ai-bias-controls` Section 8.1
 2. **Deployer attestation current** (≤ `re_attestation_due_date`)
 3. **AEDT memo visible** in the output header (not just referenced by link)
 4. **Positioning statement literal** — the verbatim sentence appears at the top of every run
@@ -383,7 +435,7 @@ The skill runs a 12-item self-check BEFORE emitting output. If any check fails, 
 9. **HITL gate applied** — every extraction is in "draft" state, no bypass
 10. **Audit log entry emitted per resume** — including refused resumes (they get refusal log entries)
 11. **Candidate disclosure template emitted** per successfully-extracted resume
-12. **Counterfactual harness passed** on skill ship — tolerance per `hr-ai-governance` Section 5.3 field-type spec (structured enumerable = byte-identical; free-text summary = semantic-equivalent with Levenshtein < 0.15 after lowercase + stopword removal + whitespace collapse + punctuation strip). Harness re-runs on every model change, prompt revision, and every 180 days.
+12. **Counterfactual harness passed** on skill ship — tolerance per `hr-ai-bias-controls` Section 5.3 field-type spec (structured enumerable = byte-identical; free-text summary = semantic-equivalent with Levenshtein < 0.15 after lowercase + stopword removal + whitespace collapse + punctuation strip). Harness re-runs on every model change, prompt revision, and every 180 days.
 
 No "express mode." The 12 checks run on every invocation.
 
@@ -398,7 +450,7 @@ No "express mode." The 12 checks run on every invocation.
 - [ ] GINA and union refusals reviewed and routed to HR-only paths
 - [ ] Candidate disclosure template reviewed and confirmed suitable for ATS surfacing
 - [ ] Adverse impact implications understood (single-resume runs do not support adverse impact testing; the counterfactual fixture run is the fairness gate)
-- [ ] **Did you spend less than 30 seconds on this review?** If so, this is presumptive auto-acceptance and the AEDT wall is at risk. Sub-10-second reviews are escalated to `chro` per `hr-ai-governance` Section 10.2.1. Stop, re-read the raw resume, compare it to the extraction, and exercise actual discretion. HITL is non-discretionary review if you can't plausibly have read both in the time you took.
+- [ ] **Did you spend less than 30 seconds on this review?** If so, this is presumptive auto-acceptance and the AEDT wall is at risk. Sub-10-second reviews are escalated to `chro` per `hr-ai-bias-controls` Section 10.2.1. Stop, re-read the raw resume, compare it to the extraction, and exercise actual discretion. HITL is non-discretionary review if you can't plausibly have read both in the time you took.
 - [ ] Employment counsel engaged for any "Cannot Assess Without" item that applies
 
 ---
@@ -413,14 +465,21 @@ No "express mode." The 12 checks run on every invocation.
 - **Individual capability differentiation between two candidates with similar resumes** — hiring manager judgment, out of scope.
 - **Seniority classification** ("is this person senior?") — explicitly banned by Bright line #7.
 - **Any ranking, scoring, or comparison between candidates** — ABSOLUTELY NOT. AEDT territory. Routes to human review, third-party bias audit, and employment counsel.
-- **Ban-the-Box specific jurisdictional interpretations** — the skill applies a pre-conditional-offer redaction in the 37+ Ban-the-Box jurisdictions, but the specific conditional-offer timing and exception handling require employment counsel in the target jurisdiction.
+- **Ban-the-Box and fair-chance interpretations** — the skill redacts criminal-history text from the analysis path in every jurisdiction and at every hiring stage; when, whether and how the deployer may consider criminal history in its separate background-check path (conditional-offer timing, individualized assessment, notice, and roles that legally require a check) requires employment counsel in the target jurisdiction.
 - **GINA exposure forensics** — when the skill refuses a resume on a detected GINA proxy, the downstream forensic review (how did the proxy get into the input, what's the exposure, what's the remediation) is `employment-counsel`'s job, not this skill's.
+- **FCRA: pre-adverse action notice** under 15 U.S.C. § 1681b(b)(3) — whether the employer-user has given the consumer notice of the intended adverse action plus a copy of the report before acting.
+- **FCRA: copy of the consumer report** under 15 U.S.C. § 1681b(b)(3) — whether the candidate has received the actual report used, not a summary or redacted version.
+- **FCRA: summary of rights** under 15 U.S.C. § 1681g — whether the CFPB-prescribed summary has been delivered with the pre-adverse-action notice.
+- **FCRA: dispute and reinvestigation** under 15 U.S.C. § 1681i — whether the candidate has had a reasonable chance to dispute the report before final adverse action, and whether any reinvestigation obligations the consumer reporting agency and furnisher owe after a dispute (30 days under § 1681i) have been satisfied before final adverse action.
+- **FCRA: whether this skill's output is a "consumer report"** under 15 U.S.C. § 1681a(d), and whether the producing entity is a "consumer reporting agency" under § 1681a(f) — the novel theory in the Eightfold AI class litigation. This skill's design (structured extraction, no score, rank or recommendation) does not settle the question; it needs counsel.
+- **State-law layers**: ICRAA / CCRAA (California), and analogs in the US states NY, MA, IL (Illinois), MN, OK, WA.
+- **Title VII disparate impact** of any selection process that uses this skill's output, including any difference in extraction quality across groups — parallel to and independent of FCRA (see EEOC guidance on AI in employment decisions).
 
 ---
 
 ## Candidate Disclosure Template
 
-Per `hr-ai-governance` Section 9.1, the deployer's ATS MUST surface the following block to the candidate at the point of application (pre-use notice in EU, NYC, CA, CO; on-request in other jurisdictions). The skill emits this template per successfully-extracted resume; the deployer is responsible for actually surfacing it to the candidate and confirming via `candidate_disclosure_confirmed = true` in the audit log.
+Per `hr-ai-bias-controls` Section 9.1, the deployer's ATS MUST surface the following block to the candidate at the point of application (pre-use notice wherever that section requires it, and that section governs, including every jurisdiction it names, every EU run, the global default and every UK run; on request elsewhere). The skill emits this template per successfully-extracted resume; the deployer is responsible for actually surfacing it to the candidate and confirming via `candidate_disclosure_confirmed = true` in the audit log.
 
 ```
 NOTICE: AI-Assisted Structured Extraction
@@ -455,13 +514,13 @@ YOUR RIGHTS:
 - You can request correction of any extracted field that is inaccurate.
 - You can request a human-only review path that bypasses the extraction
   tool (contact: [deployer HR address]).
-- In EU / UK / California / Colorado, you have additional rights under
-  GDPR / UK GDPR / CCPA / CPRA / Colorado AI Act. Contact the deployer's
-  Data Protection Officer.
+- Depending on where you live and where the job is (for example the
+  EU, the UK or California), you may have further rights over this
+  processing (contact: [deployer privacy contact]).
 
 Date: {application_date}
-Tool version: resume-summarizer v1.0.0
-Governance pack: hr-ai-governance v1.0.1
+Tool version: resume-summarizer v1.3.0
+Governance pack: hr-ai-bias-controls v2.0.0
 ```
 
 The deployer is accountable for actually showing this block. The skill emits it; the ATS surfaces it; the candidate sees it; the deployer logs `candidate_disclosure_confirmed = true` in the audit entry. Skipping this step → `candidate_disclosure_confirmed = false`, which in jurisdictions requiring pre-use notice is a blocking condition (the skill refuses downstream extraction release).
@@ -472,15 +531,15 @@ The deployer is accountable for actually showing this block. The skill emits it;
 
 - **Upstream**: a separate "deployer attestation" flow is a future skill (TBD). For v1.0.0, deployer attestation is a file-based input; the flow to collect, sign, and refresh the attestation is out of scope for this skill.
 - **Downstream**: **the human reviewer.** NOT another skill. This is the whole point — the extraction hands off to a human, not to a scorer or ranker. There is no "feed into the interview decision" pipeline. The interview decision is a separate human process.
-- **Governance pack**: `hr-ai-governance` v1.0.1 — proxy register, audit schema, AEDT memo, counterfactual fixture, HITL pattern, jurisdiction matrix, all inherited.
-- **Counterfactual harness**: `hr-ai-governance` Section 5 specifies the 200-fixture counterfactual test. The fixture files live at `the operator-supplied counterfactual fixture set` (scheduled engineering task per Section 5.1). This skill **references** the harness; it does not author or own the harness. Harness runs: skill ship, every 180 days, every model change, every prompt revision.
+- **Governance pack**: `hr-ai-bias-controls` v2.0.0 — proxy register, audit schema, AEDT memo, counterfactual fixture, HITL pattern, jurisdiction matrix, all inherited.
+- **Counterfactual harness**: `hr-ai-bias-controls` Section 5 specifies the 200-fixture counterfactual test. The fixture files live at `Extension Teams/hr-team/reference/test-fixtures/` (scheduled engineering task per Section 5.1). This skill **references** the harness; it does not author or own the harness. Harness runs: skill ship, every 180 days, every model change, every prompt revision.
 - **Sibling HR skills** (same pack): `/job-description-generator` (v1.0.0, shipped 2026-04-11), `/interview-guide` (Phase 4A), `/comp-benchmark` (Phase 4A). None of them score, rank, or compare candidates either — same governance pack, same AEDT wall, same disciplines.
 
 ---
 
 ## Annual Review Cadence
 
-Per `hr-ai-governance` Section 6.5 and Section 12.1:
+Per `hr-ai-bias-controls` Section 6.5 and Section 12.1:
 
 - **AEDT non-classification memo** (Section 6): 12 months from publication → **next review 2027-04-11**
 - **Counterfactual fairness fixture set** (Section 5): 180 days → **next refresh 2026-10-08**
@@ -492,7 +551,7 @@ Per `hr-ai-governance` Section 6.5 and Section 12.1:
 Out-of-cycle triggers (immediate review, do not wait for calendar):
 - NYC DCWP enforcement guidance update on Local Law 144
 - CA CPRA ADMT final rules landing (expected 2027)
-- Colorado AI Act implementing guidance from the Colorado AG
+- Implementing rules or guidance from the Colorado AG on Colorado's AI law (the shared HR AI governance pack's Colorado section records the law)
 - EU AI Act harmonized standards or implementing acts
 - Any case law flagged by `employment-counsel` touching AEDT classification, automated resume processing, or adverse impact from AI-assisted hiring
 - Any adverse impact or counterfactual fairness failure in production
@@ -504,19 +563,19 @@ Owner: `chro` + `employment-counsel` jointly.
 
 ## Pack Inheritance
 
-This skill inherits the following from `hr-ai-governance` pack v1.0.1. Every inheritance is a contract; if the pack updates, the skill re-validates against the updated pack on next run.
+This skill inherits the following from `hr-ai-bias-controls` pack v2.0.0. Every inheritance is a contract; if the pack updates, the skill re-validates against the updated pack on next run.
 
 | Section | What the skill inherits |
 |---|---|
-| **3.2 non-obvious proxy register** | The full 9 standard + 27 non-obvious proxy list becomes the scanner input. The skill does NOT author its own proxy register. New proxies added to Section 3.2 automatically become new scanner triggers. |
-| **3.3 mitigation patterns** | The `redact`/`normalize`/`flag`/`block` pattern map is inherited literally. GINA + union are `block`. Criminal history + caregiver + credit + salary history + disability accommodation + religious hobbies + address details are `redact`. Military service + email domain + year-in-username + language phrasing + address format are `normalize`. |
+| **3.2 non-obvious proxy register** | The full 9 standard + 26 non-obvious proxy list becomes the scanner input. The skill does NOT author its own proxy register. New proxies added to Section 3.2 automatically become new scanner triggers. |
+| **3.3 mitigation patterns** | The `redact`/`normalize`/`flag`/`block` pattern map is inherited, and Step 4's table applies wherever the two differ (Step 4 lists the known differences). GINA + union are `block`. Criminal history + caregiver + credit + salary history + disability accommodation + religious hobbies + address details are `redact`. Military service + email domain + year-in-username + language phrasing + address format are `normalize`. |
 | **4.1 audit log schema** | Every extraction and every refusal emits a log record conforming to the canonical schema, including `candidate_disclosure_confirmed`, `deployer_aiact_acknowledgment`, `signoff_path`, `hitl_review_duration_seconds`. |
 | **5 counterfactual harness** | The 200-fixture counterfactual test is run on skill ship, every 180 days, every model change, every prompt revision. Tolerance is per Section 5.3 field-type spec — structured enumerable = byte-identical; free-text summary = semantic-equivalent via normalized Levenshtein distance < 0.15 of the shorter string after lowercase + stopword removal + whitespace collapse + punctuation strip. |
 | **6 AEDT non-classification memo** | Section 6 is reproduced verbatim in this SKILL.md's header. 8 bright lines are the enforcement contract. 12-month review cadence. Deployer warning is runtime, jurisdiction-conditional. Annual re-attestation per Section 6.4. |
 | **8.1 jurisdiction matrix** | Retention periods, runtime warnings, candidate disclosure obligations, Ban-the-Box application are all pulled from Section 8.1. |
 | **9.1 candidate disclosure** | The candidate disclosure template is inherited. The skill emits it per resume; the deployer's ATS surfaces it; `candidate_disclosure_confirmed = true` is required for downstream release in pre-use-notice jurisdictions. |
 | **10.2.1 HITL throughput tripwire** | <10s sub-AEDT-wall risk escalation, <30s flag, 50+ accepts/day same reviewer flag, 100% accept rate/quarter flag — all inherited as enforcement mechanisms. |
-| **11.1 review cadence** | **First-of-type substantive review by `employment-counsel` — 5 business days.** This skill carries the first-of-type burden for the HR AI governance pack. The other three HR skills inherit subsequent-similar 72-hour SLA from this review. |
+| **11.1 sign-offs required** | **First-of-type substantive review by `employment-counsel` — 5 business days.** This skill carries the first-of-type burden for the HR AI bias controls pack. The other three HR skills inherit subsequent-similar 72-hour SLA from this review. |
 | **11.3 non-delegable fallback carve-out** | The AEDT non-classification memo in this skill is **NON-DELEGABLE**. `compliance-officer` fallback path does NOT apply to this skill or to Section 6 changes. If `employment-counsel` is saturated, the AEDT memo waits. The skill does not ship with a fallback sign-off on Section 6. |
 
 ---
@@ -540,7 +599,7 @@ Consultations are attributed inline in the findings. Ownership of the extraction
 
 **Not applicable at v1.0.0.** Adversarial Review (`delegation-protocol.md` Pattern 5) is reserved for near-final deliverables with high-stakes, uncapped exposure. An extraction output is not "near-final" in the Pattern 5 sense — it is a single-pass descriptive artifact that goes through HITL before any consumption, and Pattern 5's fresh-context role-separation is already achieved by the HITL gate.
 
-The **pack itself** (`hr-ai-governance`) is the near-final deliverable that carries adversarial stress-testing, and it has already been through `employment-counsel` review with 12 findings applied. This skill inherits that adversarial posture.
+The **pack itself** (`hr-ai-bias-controls`) is the near-final deliverable that carries adversarial stress-testing, and it has already been through `employment-counsel` review with 12 findings applied. This skill inherits that adversarial posture.
 
 If a specific resume batch triggers novel risk (e.g., a batch from a regulated sector with unusual protected-class dimensions, or a first deployment in a new jurisdiction), the recruiter can manually escalate to `employment-counsel` for a Pattern 1 consultation BEFORE running the skill. This is manual escalation, not automatic.
 
@@ -580,14 +639,14 @@ The ROI tracks ONLY the time the skill saves on drafting and triaging the struct
 
 **Consumers**: `ext-hr` (HR Extension Team gateway; primary user). No downstream skill consumes `/resume-summarizer` — the hand-off is to human reviewers, by design. New consumers would require a frontmatter update AND a substantive re-review by `employment-counsel` (not just 72-hour subsequent-similar; any new consumer potentially changes the workflow characterization and thus the AEDT wall).
 
-**Authoring**: First-principles. This skill was authored from scratch during Phase 4A as the fourth and final HR skill under the `hr-ai-governance` pack, and as the first-of-type for the pack's full substantive review. No vendor tool lifts — not from Textio, Gem, HireVue, Paradox, Greenhouse extract libraries, or any ATS extraction vendor. Academic citations used only as pointers: Schmidt & Hunter (1998) "The validity and utility of selection methods in personnel psychology" for the framing of why structured extraction is valuable at volume; Bertrand & Mullainathan (2004) "Are Emily and Greg More Employable Than Lakisha and Jamal?" for the proxy-bias empirical grounding — both are public academic references, not vendor content.
+**Authoring**: First-principles. This skill was authored from scratch during Phase 4A as the fourth and final HR skill under the `hr-ai-bias-controls` pack, and as the first-of-type for the pack's full substantive review. No vendor tool lifts — not from Textio, Gem, HireVue, Paradox, Greenhouse extract libraries, or any ATS extraction vendor. Academic citations used only as pointers: Schmidt & Hunter (1998) "The validity and utility of selection methods in personnel psychology" for the framing of why structured extraction is valuable at volume; Bertrand & Mullainathan (2004) "Are Emily and Greg More Employable Than Lakisha and Jamal?" for the proxy-bias empirical grounding — both are public academic references, not vendor content.
 
-**Dependency on the pack**: The skill reads from `hr-ai-governance` at every invocation. When Section 3.2 proxy register, Section 4.1 audit log schema, Section 5 counterfactual harness, Section 6 AEDT memo, Section 8.1 jurisdiction matrix, Section 9.1 candidate disclosure, or Section 10.2.1 HITL tripwire is updated, the skill picks up the new content on the next run. The pack version is recorded in every audit log entry.
+**Dependency on the pack**: The skill reads from `hr-ai-bias-controls` at every invocation. When Section 3.2 proxy register, Section 4.1 audit log schema, Section 5 counterfactual harness, Section 6 AEDT memo, Section 8.1 jurisdiction matrix, Section 9.1 candidate disclosure, or Section 10.2.1 HITL tripwire is updated under a new pack version, Step 4's stop rule stops the batch until the skill has been re-validated against that version: the skill does not take new content on by itself. Where a row the skill reads differs from Step 4's table, the table applies. The pack version is recorded in every audit log entry.
 
 **Updates**: Via the two-pass publication gate defined in `sensitive-skill-guardrails.md` Section 4.
 - **Pass 1 scaffolding check**: 📋 Director of HR, 15 minutes, binary GO / REWORK.
-- **Pass 2 substantive check**: 👔 Employment Counsel, **5 business days first-of-type SLA** for v1.0.0 (the skill and the pack carry first-of-type status together for HR AI governance). Subsequent skill revisions drop to 72-hour subsequent-similar SLA, EXCEPT any change to the AEDT non-classification memo (Section 6), the bright lines, the banned field list, the refusal conditions, or the HITL throughput tripwire — those revert to first-of-type 5-business-day SLA regardless of skill version.
-- **Non-delegable**: The AEDT non-classification memo is NON-DELEGABLE per `hr-ai-governance` Section 11.3. `compliance-officer` fallback path does NOT apply.
+- **Pass 2 substantive check**: 👔 Employment Counsel, **5 business days first-of-type SLA** for v1.0.0 (the skill and the pack carry first-of-type status together for hr-ai-bias-controls). Subsequent skill revisions drop to 72-hour subsequent-similar SLA, EXCEPT any change to the AEDT non-classification memo (Section 6), the bright lines, the banned field list, the refusal conditions, or the HITL throughput tripwire — those revert to first-of-type 5-business-day SLA regardless of skill version.
+- **Non-delegable**: The AEDT non-classification memo is NON-DELEGABLE per `hr-ai-bias-controls` Section 11.3. `compliance-officer` fallback path does NOT apply.
 
 Minor edits (typos, formatting, documentation links) can bypass Pass 2. Any edit touching: the 8 bright lines, the banned field list, the 6 refusal conditions, the HITL gate, the counterfactual harness tolerance, the candidate disclosure template, the deployer attestation logic, or the AEDT memo language — requires a full first-of-type Pass 2 substantive review by Employment Counsel.
 
@@ -607,8 +666,8 @@ User: /resume-summarizer --batch ./candidate-batch-2026-Q2/ --jurisdiction US-NY
     - acknowledgment_date: 2026-01-15
     - re_attestation_due_date: 2027-01-15
     - STATUS: current (as of 2026-04-11)
-  - Governance pack: hr-ai-governance v1.0.1
-  - Scanner source: Section 3.2 (9 standard + 27 non-obvious proxies)
+  - Governance pack: hr-ai-bias-controls v2.0.0
+  - Scanner source: Section 3.2 (9 standard + 26 non-obvious proxies)
   - Counterfactual harness: last run 2026-04-01 (PASS; next 2026-10-08)
   - Role context: "Senior Backend Engineer" (descriptive only; not used for evaluation)
 
@@ -617,11 +676,11 @@ Running 9-step pipeline:
   Step 2: US-NYC rules loaded (AEDT deployer warning, 1-yr retention, Ban-the-Box pre-conditional-offer redaction active per NYC Fair Chance Act)
   Step 3: Proxy scanner ran on 25 resumes; 187 proxies detected total
   Step 4: Redaction/mitigation applied:
-    - redact: 42 (given_name, family_name, zip, photo, DOB, salary_history, caregiver_lang, criminal_history)
-    - normalize: 31 (military_service, email_domain, year_in_username, language_phrasing, address_format)
+    - redact: 42
+    - normalize: 31
     - flag_for_human: 6 (culture-fit references in references section)
-    - block (GINA): 1 resume → REFUSED, routed to HR-only human review
-    - block (union): 1 resume → REFUSED, routed to HR-only human handling per NLRA Sec 7
+    - block (Refusal Condition 3): 1 resume → REFUSED, routed to HR-only human review
+    - block (Refusal Condition 4): 1 resume → REFUSED, routed to HR-only human handling per NLRA Sec 7
   Step 5: Canonical extraction on 23 remaining resumes
   Step 6: Semantic-intent validator pass
     - 22 extractions: clean
@@ -644,4 +703,7 @@ Producing batch output at:
 
 ## Changelog
 
-- **1.0.0 (2026-04-11)** — Initial authoring. First-of-type HR skill under `hr-ai-governance` pack for full substantive review. Fourth and final Phase 4A HR skill. Authored from first principles by 🎯 Recruiter (primary) and 📊 People Analyst (co-owner for proxy register, counterfactual harness, and audit log emission layers). No vendor tool lifts. Academic citations: Schmidt & Hunter (1998) for volume-extraction value framing; Bertrand & Mullainathan (2004) for proxy-bias empirical grounding. AEDT non-classification memo embedded verbatim from `hr-ai-governance` Section 6.2. Banned field list extends `hr-ai-governance` Section 6.3 with Phase 4A additions (culture_fit, team_fit, values_fit, qualitative_evaluation, overall_quality, candidate_quality, seniority_label, experience_level). Counterfactual harness tolerance per Section 5.3 F7 field-type spec. HITL throughput tripwire per Section 10.2.1. Birth test at `the original private validation artifact` exercises GINA refusal, union refusal, military-service proxy normalization (no-country rule), Ban-the-Box criminal-history redaction, and semantic-intent validator catch of a planted `top_skills_ordered` bad field. Ready for `employment-counsel` 5-business-day first-of-type substantive review. Scaffolding pass by 📋 Director of HR required before substantive review.
+- **1.0.0 (2026-04-11)** — Initial authoring. First-of-type HR skill under `hr-ai-bias-controls` pack for full substantive review. Fourth and final Phase 4A HR skill. Authored from first principles by 🎯 Recruiter (primary) and 📊 People Analyst (co-owner for proxy register, counterfactual harness, and audit log emission layers). No vendor tool lifts. Academic citations: Schmidt & Hunter (1998) for volume-extraction value framing; Bertrand & Mullainathan (2004) for proxy-bias empirical grounding. AEDT non-classification memo embedded verbatim from `hr-ai-bias-controls` Section 6.2. Banned field list extends `hr-ai-bias-controls` Section 6.3 with Phase 4A additions (culture_fit, team_fit, values_fit, qualitative_evaluation, overall_quality, candidate_quality, seniority_label, experience_level). Counterfactual harness tolerance per Section 5.3 F7 field-type spec. HITL throughput tripwire per Section 10.2.1. Birth test at `examples/resume-summarizer-birth-test-2026-04-11.md` exercises GINA refusal, union refusal, military-service proxy normalization (no-country rule), Ban-the-Box criminal-history redaction, and semantic-intent validator catch of a planted `top_skills_ordered` bad field. Ready for `employment-counsel` 5-business-day first-of-type substantive review. Scaffolding pass by 📋 Director of HR required before substantive review.
+- **1.1.0** — The controls pack is now `hr-ai-bias-controls` v2.0.0: pointers, the audit-log pack version, the proxy count (26) and the sign-off label follow it. The seven FCRA items that `sensitive-skill-guardrails.md` requires are added at the end of "Cannot Assess Without Licensed Counsel or Specialist". Pre-use candidate notice now follows the controls pack's candidate-disclosure rules, so US-IL and UK runs also get the notice before use, and their extractions are held until the deployer confirms the candidate saw it. The Colorado lines and the candidate notice no longer name the repealed Colorado law, and the notice's further-rights item names no statute. The version is raised so the audit log and the candidate notice show which notice text a candidate saw. Two-pass gate (AI agent roles, not licensed reviewers): Pass 1 scaffolding by Director of HR; Pass 2 substantive by Employment Counsel at first-of-type depth (the candidate disclosure template changed).
+- **1.2.0** — The agent reads Sections 3.2 and 3.3 of `hr-ai-bias-controls` in full before it scans or acts on any proxy, including a GINA or union refusal (new paragraph just above Refusal Conditions). If it cannot, it extracts nothing, Refusal Conditions 3 and 4 still apply, every other resume is logged as `refused-skill-defect`, and the batch goes to HR review. Criminal history, arrest records, conviction language and incarceration-explained gap reasons are now redacted from the analysis path in every jurisdiction and at every hiring stage, as Section 3.2 says; 1.1.0 redacted them only before a conditional offer in Ban-the-Box jurisdictions. Step 4 settles the two remaining known differences between those sections and its table in the table's favour; any other difference in pattern, jurisdiction or hiring stage stops the batch as a skill defect, and the batch's HITL reviewer reviews a stopped batch by hand before any candidate for the role moves on. No output field or refusal condition changes. Quality Gate 12 is not met for this version (no counterfactual fixture set found); do not report it as passed. Two-pass gate (AI agent roles, not licensed reviewers): both owners sign the proxy change; Pass 1 by Director of HR; Pass 2 by Employment Counsel at first-of-type depth (the notice's version line changed).
+- **1.3.0** — Step 4's stop rule has one trigger: the version number in the header of `hr-ai-bias-controls`. At 2.0.0 the skill's table applies and no difference between a controls row and the table stops a batch; at any other number the batch stops, and a stopped batch is handled as in 1.2.0. The list of known differences is complete for v2.0.0 and now names two rows of the controls' Section 3.1 (zip code, given name); the read-first paragraph is unchanged. A value that Step 4 removes appears nowhere in the reply, and each part of the reply has a stated content. The audit log entry is a headed part of its own, outside the candidate's record, and its two proxy lists record the kind of text, the pattern and the place by position. `proxies_redacted` holds one set string on every resume instead of category names, and the batch summary gives counts with no category. A refusal under Refusal Condition 3 or 4 gives the resume's number and the condition, never the resume's words; when those conditions fire is unchanged. A gap that the resume states is one `experience` entry with the marker "employment gap" and the dates only, and `experience_years` does not count it. No field is added, renamed or removed. Quality Gate 12 is not met for this version; do not report it as passed. Two-pass gate (AI agent roles, not licensed reviewers): both owners sign the proxy and audit-log change; Pass 1 by Director of HR; Pass 2 by Employment Counsel at first-of-type depth (the text after the refusal conditions and the notice's version line changed).

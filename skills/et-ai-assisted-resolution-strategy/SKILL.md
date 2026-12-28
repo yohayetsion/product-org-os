@@ -176,6 +176,8 @@ The rollback plan depends on measurement. Every deployment of AI-assisted resolu
 
 All seven instruments are required before launch, not optional. A deployment that cannot measure one of them cannot use this strategy.
 
+**Value case (only when the strategy reports AI value).** Before launch, record a baseline per segment: cost, ticket volume, CSAT and resolution rate (as defined in instrument 5). Report AI agent ROI by the TSIA method (2026-12-03): (total benefit - total cost) / total cost, over 12 months, against that baseline. Total cost has five parts: platform, knowledge, oversight, integration and change. Cost-per-resolved-ticket in `support-operations` covers only the platform fee and human handling, so it is not the total. Count as benefit only resolutions as defined in instrument 5: a deflected ticket is not a resolved problem. Report freed agent capacity as savings only if headcount, overtime or contractor spend actually fell. Otherwise, report it as capacity to redirect and say where it goes. If the deployment is already live and has no pre-launch baseline, say so in Confidence and Open Gaps and report no ROI figure. Never estimate a baseline.
+
 ### Step 6 — Write the Rollback Plan
 
 The rollback plan is NOT optional. Every output includes it.
@@ -293,7 +295,7 @@ Every new skill must be birth-tested against a real or synthetic context before 
 - 2 timezones: Europe/Berlin, America/New_York
 - Particular attention to the safety / vulnerable-customer category because «AI Platform» is an AI product and users may project distress onto the tool itself
 
-The birth test output lives at: `the original private validation artifact`
+The birth test output is not included in this package.
 
 The birth test validates:
 - Per-segment floor table (with fallback to 90% absolute where baselines were missing)
@@ -302,8 +304,6 @@ The birth test validates:
 - Segment-specific timeout differentiation (enterprise 6m/8t, PLG 3m/5t)
 - Rollback plan with N=3 and the S2 incident path
 - One edge case the skill handled and one it punted on
-
-See the birth test file for the full walkthrough.
 
 ---
 

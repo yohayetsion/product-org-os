@@ -72,7 +72,7 @@ Invoke `/ai-regulatory-audit` when:
 
 - **Quarterly regulatory posture review.** Standard cadence for any organization operating an AI system in production across multiple jurisdictions. The skill is designed for quarterly rhythm, not per-release cadence, because regulatory obligations change at regulator tempo.
 - **Entering a new jurisdiction.** Organization is about to deploy an existing AI system into a new jurisdiction (EU for the first time, Singapore, California, Israel banking). C1.2b produces the multi-framework posture view across the expanded jurisdiction list.
-- **New framework announcement.** A framework that applies to the organization enters a new phase (EU AI Act high-risk obligations applying 2026-08-02; GPAI Code of Practice landing; California CPRA ADMT rules finalized; Illinois HB 3773 effective date; Colorado AI Act entering force). Re-run C1.2b against the updated framework applicability set.
+- **New framework announcement.** A framework that applies to the organization enters a new phase (EU AI Act Annex III high-risk obligations applying 2027-12-02; GPAI Code of Practice landing; California CPRA ADMT rules finalized; Illinois HB 3773 effective date; Colorado AI Act entering force). Re-run C1.2b against the updated framework applicability set.
 - **Post-enforcement-action calibration.** A regulator takes public enforcement action under a framework in scope (EU AI Office action, DPA fine, CPPA enforcement). Re-run C1.2b to check whether the pattern in the enforcement action intersects the organization's current posture.
 - **M&A target AI governance assessment.** Diligence on an acquisition target's AI governance posture across the jurisdictions the target operates in. Produces a multi-framework posture exhibit for the deal team.
 - **Investor or board AI governance review.** Organization needs a credible cross-framework statement of AI governance posture for a board pack, investor update, or annual governance review.
@@ -176,6 +176,10 @@ For each control, the status is one of:
 - **Partial** — the control exists in some form but does not fully satisfy the obligation (e.g., incident response exists but does not address the 15-day AI Act Article 73 SLA).
 - **Absent** — no evidence of the control exists.
 
+Two evidence rules for agentic systems:
+- **Control #5 (evaluation; EU AI Act Article 15, NIST AI RMF MEASURE):** one benchmark score is not evidence that an agent is safe. Ask for multi-turn tests that state what they measure.
+- **Control #11 (human oversight; EU AI Act Article 14(3) ties oversight measures to the risks, level of autonomy and context of use):** where the system's functions sit at different autonomy levels (recommend, execute, decide) and oversight is not set per level, rate **Partial** unless the one design meets what the highest-autonomy function requires. Uniform human approval is not a gap under this rule; check it instead for rubber-stamping (Article 14(4)(b), automation bias).
+
 ### Step 6 — Build gap register
 
 Compile the gap register: every in-scope obligation where the required controls are **absent** or **partial** or **present but unvalidated**. Rank each finding by:
@@ -187,7 +191,7 @@ Compile the gap register: every in-scope obligation where the required controls 
 Output: the gap register as a numbered list, sorted by `regulatory enforcement risk × gap size`, with framework citations per finding.
 
 **Severity thresholds**:
-- **P0 (Blocker)** — gap creates material regulatory exposure; remediation required before the next audit cycle. Examples: EU AI Act high-risk system obligation absent after 2026-08-02; GDPR Article 22 automated decision-making with no human-in-the-loop; Article 73 incident response with no 15-day SLA.
+- **P0 (Blocker)** — gap creates material regulatory exposure; remediation required before the next audit cycle. Examples: EU AI Act high-risk system obligation absent after 2027-12-02 (Annex III systems); GDPR Article 22 automated decision-making with no human-in-the-loop; Article 73 incident response with no 15-day SLA.
 - **P1 (Important)** — gap creates meaningful exposure; remediation required in the current remediation cycle. Examples: partial DPIA coverage; incident response exists but has no AI-specific playbook; bias assessment exists but is documentation-only.
 - **P2 (Nice-to-have)** — gap is scaffolding-level; remediation improves posture but is not materially exposing. Examples: NIST AI RMF MEASURE documentation exists but is not continuously updated; ISO 42001 SoA exists but has not been reviewed in 12 months.
 
@@ -220,14 +224,14 @@ The applicability rules below are consumed at Step 1. They mirror `compliance-fr
 
 | Framework | Triggering signal |
 |---|---|
-| **EU AI Act (Regulation (EU) 2024/1689)** | EU deployment OR EU users (via Art. 3 territorial scope) OR output used in EU. Filter within EU AI Act to the risk tier: prohibited (Art. 5), high-risk (Art. 6 + Annex I/III), limited-risk transparency (Art. 52), or minimal-risk. |
+| **EU AI Act (Regulation (EU) 2024/1689)** | EU deployment OR EU users (via Art. 3 territorial scope) OR output used in EU. Filter within EU AI Act to the risk tier: prohibited (Art. 5), high-risk (Art. 6 + Annex I/III), limited-risk transparency (Art. 50), or minimal-risk. |
 | **GDPR (Regulation (EU) 2016/679)** | Personal data processing touching EU residents (Art. 3 territorial scope). Within GDPR, filter to the articles in scope — especially Articles 5, 6, 9, 22, 25, 30, 32, 33-34, 35. Article 22 (automated individual decision-making) is the primary AI-specific article. |
 | **Singapore Agentic AI Governance Framework (IMDA)** | Singapore deployment OR Singapore users. Voluntary but strongly expected for Singapore-deployed AI systems. Filter to the 7 risk categories (intended purpose misalignment, autonomy creep, deception, privacy violation, security compromise, discrimination, transparency failure). |
 | **Singapore Model AI Governance Framework (IMDA)** | Singapore deployment for any AI system (not just agentic). Voluntary. |
 | **NIST AI Risk Management Framework** | US federal agency context (directed) OR US federal contractor pathway OR voluntary US-market alignment. Filter to the four core functions (GOVERN, MAP, MEASURE, MANAGE) and, for generative AI, the Generative AI Profile. |
 | **ISO/IEC 42001** | Voluntary certification pursuit OR customer-required evidence of AI management system maturity. Applicability is business-driven, not jurisdictional. |
 | **ISO/IEC 27001** | Voluntary certification pursuit for underlying information security controls. Applicability is business-driven. Relevant to AI posture via Annex A.5 and A.8 controls that satisfy AI control obligations. |
-| **CCPA / CPRA (California)** | California consumer data processing. ADMT rules (automated decision-making) apply to AI systems making automated decisions about California consumers once finalized — see `knowledge/shared/compliance-frameworks.md` for current ADMT rulemaking status. |
+| **CCPA / CPRA (California)** | California consumer data processing. ADMT rules (automated decision-making; adopted, with staggered compliance dates) apply to AI systems making automated decisions about California consumers — see `knowledge/shared/compliance-frameworks.md` for status and dates. |
 | **HIPAA** | US healthcare data (PHI) processing under a covered entity or business associate relationship. Healthcare-sector only. |
 | **Illinois HB 3773 / Colorado AI Act / NYC Local Law 144** | Jurisdiction-specific employment context (hiring, promotion, termination decisions). Pointer to sector-specific `hr-ai-governance` analysis — this skill flags the applicability but does not deep-dive; refers to HR-specific counsel. |
 | **Israeli Protection of Privacy Law (PPL) 5741-1981** | Personal data processing touching Israeli residents. 2025 amendment expanded obligations; check `knowledge/shared/compliance-frameworks.md` for phased effective dates. |
@@ -347,7 +351,7 @@ Before the skill declares an audit complete, each of the following MUST pass. An
 5. **Overlap register populated.** Every framework pair has been checked for shared controls. High-leverage controls (≥3 obligations satisfied) are flagged.
 6. **Mitigation plan has P0/P1/P2 priorities.** Every mitigation item has a severity tag. P0 items are ordered by enforcement risk. High-leverage controls are called out even when individual findings are P1.
 7. **Posture assessment is a single sentence.** The one-sentence summary ("STRONG / PARTIAL / WEAK across {N} frameworks with {M} gaps") is present and supported by a one-paragraph rationale.
-8. **Next audit date is named.** Either the quarterly date or an earlier trigger date if a known trigger is imminent (e.g., EU AI Act high-risk obligations applying 2026-08-02).
+8. **Next audit date is named.** Either the quarterly date or an earlier trigger date if a known trigger is imminent (e.g., EU AI Act Annex III high-risk obligations applying 2027-12-02).
 9. **No invented enforcement positions.** The skill cites frameworks by article number and obligation bucket name only. It does NOT assert "regulators typically interpret X as Y" without a cited source. It does NOT invent counterparty or regulator behavior.
 10. **No vague language.** Words like "comprehensive," "robust," "industry-leading," "best-in-class," "adequate," "sufficient" are prohibited in the output unless quoted from a framework's own text. The skill uses specific language: "present and operating per C1.2a output dated {date}" or "partial — incident response exists but no AI Act Article 73 15-day SLA."
 
@@ -457,6 +461,8 @@ Any additional consumer gateway MUST be added by the Compliance Officer owner pe
 ## Version History
 
 - **v1.0.0** (2026-04-11) — Initial authoring. Phase 5A C1.2b. First real consumer of the `knowledge/shared/compliance-frameworks.md` sidecar pattern. Consumes `compliance-frameworks` v1.1.0 Section 3 mapping table top-down. Four-sided boundary against `/compliance-audit`, `/ai-control-audit`, `/privacy-policy-audit`, `/risk-analysis`. Birth test: «AI Platform» organizational regulatory posture.
+- **2026-11-03** (no version change) — EU AI Act names and dates: the Annex III high-risk date in the trigger, severity and next-audit examples is now 2027-12-02 (see `knowledge/shared/compliance-frameworks.md`); limited-risk transparency is cited as Art. 50, not Art. 52.
+- **2026-12-22** (no version change) — Step 5: two evidence rules for agentic systems (Controls #5 and #11), prompted by the cycle 2026-12 scan (a preprint review of agent-safety benchmarks; an analyst survey); the rules rest on Articles 14 and 15 and NIST MEASURE, not on those sources. CCPA applicability row: ADMT rules are adopted.
 
 ---
 

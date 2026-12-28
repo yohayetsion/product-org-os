@@ -60,6 +60,7 @@ This skill supports three modes: **Create**, **Update**, and **Find**.
 - Success criteria must be measurable — reject vague 'improve user experience' or 'better performance'
 - Problem statement must be from customer perspective with evidence, not internal assumptions
 - Scope boundaries (in/out) must be explicit — ambiguity in scope is the #1 cause of scope creep
+- For an AI feature, state what context each AI call gets and why (trim by what the answer needs, not by a blanket limit), the cost per successful outcome as a range with [TBD] inputs, and a cap on calls per task: a feature that is cheap in a demo can be expensive in production (Mind the Product, 15 Dec 2026; FinOps Foundation)
 
 
 

@@ -1,4 +1,4 @@
-# Install and Onboard Product Org OS 6.2.0
+# Install and Onboard Product Org OS 6.3.0
 
 ## Who this guide is for
 
@@ -16,7 +16,7 @@ The installer works on one **project**: the folder the user opens in Claude Code
 | `.claude/skills/` | Exactly four operating workflows: `plan`, `pbaw`, `audit`, and `context-harvest`, each marked as managed by the installer |
 | `.agents/skills/` | The same four workflows for Codex, marked the same way |
 | `.claude/rules/` | The governing rules, marked as managed; `.claude/rules-reference/` receives their companion documents |
-| `context/` | Empty folders for decisions, assumptions, feedback, learnings, documents, portfolio records, interactions, handoffs, and preferences, plus the context-id allocator. Created locally, never shipped, preserved byte for byte on every re-run |
+| `context/` | Empty folders for decisions, strategic bets, assumptions, feedback, learnings, documents, portfolio records, principles, interactions, agent activity logs, handoffs, and preferences. Created locally; your own records are never shipped and stay byte for byte the same on every re-run. The installer also places its context-id allocator there and refreshes it each time |
 
 Product roles, methods, and knowledge are loaded from `.pbaw/` during a governed run. They are deliberately not projected onto the host skill directories. Anything else in `.claude/skills/`, `.agents/skills/`, `.claude/rules/`, or `.claude/rules-reference/` is left untouched: the installer only ever replaces what it marked as its own.
 

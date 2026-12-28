@@ -320,9 +320,7 @@ Every new skill must be birth-tested against a real or synthetic portfolio befor
 - Shortlist rubric (blank — «AI Platform» will fill vendor columns during actual procurement)
 - Decision framework with «AI Platform»-specific non-scoreable factors
 
-The birth test output lives at: `the original private validation artifact`
-
-See the birth test file for the full tier-to-archetype mapping, the «AI Platform»-tuned weight calibration, and the framework confidence gaps specific to a pre-PMF first-CS-hire buyer.
+The birth test output is not included in this package.
 
 ---
 

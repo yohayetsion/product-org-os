@@ -1,6 +1,6 @@
 ---
 name: plan
-description: 'Plan a non-trivial piece of work before executing it, the ProductBeacon operator way — a plan MD, the right existing agents, phased with verification, the spawn protocol + telemetry; every material decision noted but NOT self-decided, settled with the owner in a Q&A session, recorded in a DR, folded back into the plan, and only then audited. Activate when: "plan this", "write a plan first", "/plan", or before executing any multi-step work. Can also be referenced as the planning step inside a larger prompt. Do NOT activate for: trivial one-step tasks, or recalling an existing plan.'
+description: 'Plan a non-trivial piece of work before executing it, the ProductBeacon operator way — a plan MD, the right existing agents, phased with verification, the spawn protocol + telemetry; every material decision noted but NOT self-decided, settled with the operator in a Q&A session, recorded in a DR, folded back into the plan, and only then audited. Activate when: "plan this", "write a plan first", "/plan", or before executing any multi-step work. Can also be referenced as the planning step inside a larger prompt. Do NOT activate for: trivial one-step tasks, or recalling an existing plan.'
 argument-hint: '[what to plan]'
 user-invocable: true
 metadata:
@@ -19,7 +19,7 @@ metadata:
     - name: Draft the plan
       description: Draft or update the plan MD, and write every material fork into the Open Decisions register WITHOUT deciding it. An empty register is a correct outcome.
     - name: Owner Q&A
-      description: Settle the register with the owner in one consolidated batched round. Record verdicts and the owner own wording; record supersessions rather than overwriting them.
+      description: Settle the register with the operator in one consolidated batched round. Record verdicts and the operator own wording; record supersessions rather than overwriting them.
     - name: Record the decisions
       description: Capture the rulings as drafted decision records, with a separate record for any ruling that supersedes or contradicts a standing one. Nothing survives only in chat.
     - name: Update the plan
@@ -38,7 +38,7 @@ It works two ways: as a standalone command (`/plan <what to plan>`) and as a **c
 
 ```
 1. DRAFT the plan MD          — and note every major decision WITHOUT making it
-2. Q&A SESSION with the owner — get the answers and clarifications
+2. Q&A SESSION with the operator — get the answers and clarifications
 3. RECORD the answers in a DR — including any that supersede a standing record
 4. UPDATE the plan MD         — fold the rulings in, with their consequences
 5. AUDIT the updated plan     — /audit Mode B pre-execution review
@@ -80,6 +80,8 @@ plan's MD of course. Open it in my notepad.
 2. **Backups first** where a step could overwrite or lose work.
 3. **Use the existing ProductBeacon agent teams — never invent agents.** The plan must hand each agent the *entire* context, details, and instructions it needs per execution (don't assume the agent shares this conversation's memory).
 4. **Phase it.** Break the work into phases; **update the plan MD after every phase**; the **executing agents verify the deliverables after each phase and at the end** (see `/audit` for the post-execution result audit).
+   - **Give each phase a check that would fail if the change did nothing.** Ask of every check: "would this still pass if the change did nothing at all?" If yes, it only shows that the step ran. Use a check whose result would be different.
+   - **Record the baseline before the phase runs.** Make it an explicit step: write down the "before" result of every check the phase will run afterwards. Without it, "did this break anything?" can only be guessed.
 5. **Spawn protocol + telemetry.** Each agent reads its full definition plus the skills / knowledge packs its tasks need (per `rules/agent-spawn-protocol.md`); agent telemetry is created per the instructions.
 6. **Right context window.** Decide whether to execute in this context window. If not, produce the hand-off prompt + instructions for the next window, referencing the plan MD.
 
@@ -133,42 +135,42 @@ Register it when **any** of these is true:
 | **More than one defensible mechanism**, and the choice is visible to the user or buyer | "Policies org-wide, or scoped by department?" |
 | **It trades against a standing affirmed record** (a DR, a rule, a prior ruling) | "This would make the model subject-aware at a band the DR calls subject-absent." |
 | **Hard or expensive to reverse** once built | "Which existing cases carry the policy-set severity" — moves pinned invariants |
-| **You'd otherwise pick a silent default the owner can't see** | persistence, ordering, naming, what a surface does when a dependency is unavailable |
-| **It costs a guarantee** the owner previously bought | "This gives up count-immobility; what's the consideration?" |
+| **You'd otherwise pick a silent default the operator can't see** | persistence, ordering, naming, what a surface does when a dependency is unavailable |
+| **It costs a guarantee** the operator previously bought | "This gives up count-immobility; what's the consideration?" |
 
 ### What does NOT belong (decide these yourself)
 
-Routine judgment calls with a conventional answer, file paths and naming inside existing conventions, which installed agent fits a phase, anything already settled in a standing record. **Registering everything is the same failure as registering nothing** — it hands the owner your job. If the register is long, you are probably not filtering; re-read the test.
+Routine judgment calls with a conventional answer, file paths and naming inside existing conventions, which installed agent fits a phase, anything already settled in a standing record. **Registering everything is the same failure as registering nothing** — it hands the operator your job. If the register is long, you are probably not filtering; re-read the test.
 
 ### How to write each entry
 
-- **State the question plainly** — plain language first, no unexplained acronyms. The owner should be able to answer without reading the build.
-- **Never leave the proposal cell blank** — silence is not neutrality. A recommendation the owner can reject beats a blank.
+- **State the question plainly** — plain language first, no unexplained acronyms. The operator should be able to answer without reading the build.
+- **Never leave the proposal cell blank** — silence is not neutrality. A recommendation the operator can reject beats a blank.
 - **Flag tensions with standing records by ID.** If the proposal contradicts an affirmed DR or rule, say so in the entry, quote the conflicting line, and do not resolve it yourself.
-- **Never mark anything decided that the owner has not answered.** No pre-filled ✅.
+- **Never mark anything decided that the operator has not answered.** No pre-filled ✅.
 
 ---
 
 ## Step 2 — The Q&A session (MANDATORY gate — the plan does not advance without it)
 
-Take the register to the owner and settle it **in conversation**, before the audit and before a single step executes.
+Take the register to the operator and settle it **in conversation**, before the audit and before a single step executes.
 
 ### How to run it
 
 - **One consolidated round, batched.** Present the whole register at once — not one question per turn. Drip-feeding approvals is its own failure mode.
 - Use **`AskUserQuestion`** for entries that are genuinely a choice among options (batch up to 4 per call, options carrying the consequence in the description) — **or the inline numbered register wherever that tool is not available in the harness.** Use the **inline numbered register** for open-ended entries, and for any round with more than a handful of questions. Mixing both in one round is fine.
 - **A second round only if an answer changes what the later questions are.** Two rounds is normal; a fourth means the register was badly built.
-- **Capture clarifications, not just verdicts.** The owner's framing sentence ("very simple to demo") is often more load-bearing than the yes/no, and becomes a constraint the plan quotes verbatim.
-- **Push back once where you see a real tension**, then accept the ruling. If the owner's answer conflicts with an affirmed record, show them the conflicting line and let them rule; their ruling governs. Do not re-litigate after they've ruled.
-- **Ask, don't assume, on anything you registered.** If the owner skips an entry, it stays ⬜ OPEN and the plan says so — an unanswered decision is never quietly resolved by the plan's default.
+- **Capture clarifications, not just verdicts.** The operator's framing sentence ("very simple to demo") is often more load-bearing than the yes/no, and becomes a constraint the plan quotes verbatim.
+- **Push back once where you see a real tension**, then accept the ruling. If the operator's answer conflicts with an affirmed record, show them the conflicting line and let them rule; their ruling governs. Do not re-litigate after they've ruled.
+- **Ask, don't assume, on anything you registered.** If the operator skips an entry, it stays ⬜ OPEN and the plan says so — an unanswered decision is never quietly resolved by the plan's default.
 
 ### Recording the answers in the register
 
-Update each row in place: **✅ APPROVED** / **✅ AMENDED** / **❌ DECLINED** / **↩️ YOURS** (the owner says this should not have been registered) / **⬜ OPEN**, with the owner's own words where they gave any.
+Update each row in place: **✅ APPROVED** / **✅ AMENDED** / **❌ DECLINED** / **↩️ YOURS** (the operator says this should not have been registered) / **⬜ OPEN**, with the operator's own words where they gave any.
 
-If the owner says an entry was not worth asking, record it **↩️ YOURS**. Those rows are the measurement of whether the filter is too loose — **do not omit them to look disciplined.**
+If the operator says an entry was not worth asking, record it **↩️ YOURS**. Those rows are the measurement of whether the filter is too loose — **do not omit them to look disciplined.**
 
-⛔ **Record supersessions, never overwrite them.** When the owner amends an earlier answer, keep the original answer, the tension that was flagged, and the ruling that replaced it — all three. A fresh context window that sees only the final answer re-discovers the tension and re-opens the question.
+⛔ **Record supersessions, never overwrite them.** When the operator amends an earlier answer, keep the original answer, the tension that was flagged, and the ruling that replaced it — all three. A fresh context window that sees only the final answer re-discovers the tension and re-opens the question.
 
 ⛔ **Write down the consequences that must not be "fixed" later by someone who wasn't in the room.** A deliberate inconsistency reads as a bug to the next reader. Say why it is deliberate, in the plan.
 
@@ -186,8 +188,8 @@ Mechanics:
 
 - Allocate the next free DR id with the workspace's id allocator; collision-check the id **before and after** the write; register the record in the decisions index.
 - **Follow `dr-affirmation-presentation.md`** — it is the format authority for how a DR is written and surfaced for affirmation. Do not restate its rules here; read it.
-- Dispatch Mode is typically **`mode-1-with-embedded-mode-2-summary`**: the owner authored the substance in the Q&A; you drafted the record.
-- The DR is **drafted** here. It closes only when the owner affirms it — never auto-close.
+- Dispatch Mode is typically **`mode-1-with-embedded-mode-2-summary`**: the operator authored the substance in the Q&A; you drafted the record.
+- The DR is **drafted** here. It closes only when the operator affirms it — never auto-close.
 - The plan MD links the DR by ID; the DR links back to the plan MD.
 
 ---
@@ -204,7 +206,7 @@ What comes back:
 
 - The agents who will do the work return a **confidence level per step** and **pre-execution mitigations** that raise it.
 - **Low confidence is not a blocker — it is where the mitigation goes.** Low-confidence steps get scoped down, human-checked, or given an explicit mitigation written into the plan, not discovered at runtime.
-- **Surface the confidence levels and mitigations to the owner** — don't just fold them into the plan silently.
+- **Surface the confidence levels and mitigations to the operator** — don't just fold them into the plan silently.
 - Only after this review does execution begin.
 
 ---
@@ -215,7 +217,7 @@ Every agent this skill uses MUST be spawned through the **full** spawn protocol 
 
 Use **only agents installed in this deployment's roster** (the ProductBeacon agent teams). **Never invent or create new agents**, and never call an agent that isn't installed here. If no installed agent fits the work, say so and ask — do not improvise one. The plan must name the specific installed agents per phase and hand each the entire context it needs.
 
-**Agents surface decisions; they do not settle them.** A planning agent that hits a fork adds it to the Open Decisions register and keeps going. Only the owner closes a register entry.
+**Agents surface decisions; they do not settle them.** A planning agent that hits a fork adds it to the Open Decisions register and keeps going. Only the operator closes a register entry.
 
 ## Output
 

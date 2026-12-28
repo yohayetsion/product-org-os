@@ -129,7 +129,7 @@ The practical implication: **AICM adoption is a Phase 3 + Phase 4 spike**. If a 
 
 ### Finding 2
 **What**: AICM is necessary but not sufficient for EU AI Act high-risk system compliance. AICM controls map cleanly to AI Act obligations at the *control* level, but the AI Act's Annex IV technical documentation, Article 27 Fundamental Rights Impact Assessment, and Article 72 post-market monitoring plan require evidence packaging beyond AICM's scope.
-**Why it matters**: Organizations relying on AICM coverage as their primary EU AI Act readiness posture will discover gaps under regulator review or notified body conformity assessment. The risk is regulatory exposure for high-risk system deployments in EU markets, with potential effective dates landing through 2027-08-02 (see Q2-1.A `ai-act-readiness.md`).
+**Why it matters**: Organizations relying on AICM coverage as their primary EU AI Act readiness posture will discover gaps under regulator review or notified body conformity assessment. The risk is regulatory exposure for high-risk system deployments in EU markets, with potential effective dates landing through 2028-08-02 (see Q2-1.A `ai-act-readiness.md`).
 **Severity**: P1
 **Suggested next step**: Reviewer cross-references AICM control coverage against Q2-3.4 `eu-ai-act-annex-iv.md` for any AI system in scope for EU deployment. Specifically: identify AI systems classified as high-risk under AI Act Annex III (Article 6) and verify Annex IV documentation completeness independent of AICM control assertions. Engage EU AI counsel for any system where Annex IV completeness is uncertain.
 

@@ -9,12 +9,12 @@ sensitive: false
      Kept out of `ai-architect` Tier-1 (already 27,247 tokens, over the 20k nominal cap per
      agent-metadata-schema.md D14). This pack must not be added to preload_knowledge_packs. -->
 
-# Agent Runtime Patterns — Memory Architecture & Framework Selection
+# Agent Runtime Patterns — Memory, Framework Selection & Run Controls
 
 **Adapted from**:
 - LangGraph (github.com/langchain-ai/langgraph) — stateful graph orchestration, checkpointer/persistence model
 - CrewAI (github.com/crewAIInc/crewAI) — role-based crew orchestration
-- Microsoft AutoGen (github.com/microsoft/autogen) — conversable multi-agent runtime
+- Microsoft AutoGen (github.com/microsoft/autogen) — conversable multi-agent runtime (the repository states it is archived and no longer maintained, commit dated 2026-10-16; see §2.2)
 - OpenAI Agents SDK (github.com/openai/openai-agents-python; openai.github.io/openai-agents-python) — lightweight agents + handoffs
 - MetaGPT (github.com/geekan/MetaGPT) — SOP-encoded software-company multi-agent
 - MemGPT / Letta (research + github.com/letta-ai/letta) — hierarchical/OS-style agent memory paging
@@ -106,7 +106,7 @@ Score a framework on these axes against your workload, not on GitHub stars:
 2. **Topology: graph vs conversation vs role-based.** *Graph* = nodes+edges you define (deterministic control flow, branching, loops). *Conversation* = agents exchange messages until a stop condition (emergent flow). *Role-based / crew* = you define roles + tasks and the framework sequences them.
 3. **Statefulness & checkpointing.** Does the runtime persist state natively (resume, replay, time-travel, human-in-the-loop pause), or is state your problem to bolt on? This is the axis most correlated with production-readiness for long or interruptible workflows (ties directly to §1.2).
 4. **Human-in-the-loop support.** First-class interrupt/approve/resume, or DIY? Matters for any workflow with an approval gate.
-5. **Maturity / lock-in / ecosystem.** How much of your architecture becomes coupled to the framework's abstractions, and how painful is exit? Lightweight libraries lock you in less than opinionated end-to-end frameworks.
+5. **Maturity / lock-in / ecosystem.** Check maintenance status first: an archived or unmaintained repository is out for new builds, whatever its fit on axes 1-4. Then: how much of your architecture becomes coupled to the framework's abstractions, and how painful is exit? Lightweight libraries lock you in less than opinionated end-to-end frameworks.
 
 ### 2.2 Framework map (qualitative, as of 2026)
 
@@ -114,7 +114,7 @@ Score a framework on these axes against your workload, not on GitHub stars:
 |---|---|---|---|---|---|
 | **LangGraph** | Graph (nodes + edges) | **High** — you draw the control flow | **Strong** — built-in checkpointer, resume/replay/time-travel, thread persistence | First-class (interrupt/resume) | Auditable, stateful, branching/looping workflows where control and durability matter. Trade: more upfront wiring; graph abstraction to learn. |
 | **CrewAI** | Role-based crew (roles + tasks; sequential or hierarchical process) | Medium | Lighter; add your own for durable long-term state | Supported, less central | Fast to stand up a "team of roles" for a bounded task. Trade: less explicit control than a graph; state/persistence is more your responsibility. |
-| **AutoGen** (Microsoft) | Conversation (conversable agents exchanging messages) | Lower — flow emerges from dialogue | Conversation state; durable persistence is your design | Supported (human proxy agent) | Research-y, flexible multi-agent conversations, group chat, code-writing loops. Trade: emergent flow is harder to make deterministic/auditable. |
+| **AutoGen** (Microsoft) — *archived* | Conversation (conversable agents exchanging messages) | Lower — flow emerges from dialogue | Conversation state; durable persistence is your design | Supported (human proxy agent) | **Not for new builds:** the repository states AutoGen is archived and no longer maintained (commit dated 2026-10-16), so it fails axis 5. Existing systems: treat it as frozen and plan an exit. The pattern it served (flexible multi-agent conversations, group chat, code-writing loops) is still valid; its trade (emergent flow is harder to make deterministic/auditable) applies to any conversation runtime. |
 | **OpenAI Agents SDK** | Lightweight agents + **handoffs** + guardrails | Medium (explicit handoffs, otherwise agent-driven) | Minimal/lightweight by design; sessions for short-term | Guardrails + tracing; HIL is DIY-ish | Small, clean primitive set; low lock-in; good when you want thin orchestration close to the model API. Trade: fewer batteries (durable state, complex graphs) included. |
 | **MetaGPT** | Role-based with **encoded SOPs** (software-company metaphor) | Medium-high *within its SOP* | Workflow-scoped | Limited | Opinionated, strong for its target domain (multi-agent software generation) where the SOP fits. Trade: high conceptual lock-in; bends other domains to its metaphor. |
 
@@ -128,7 +128,8 @@ Want a "team of named roles" to knock out a bounded task, fast, minimal wiring?
     → CrewAI
 
 Exploring emergent multi-agent conversation / group-chat / code-gen loops, control-flow rigor secondary?
-    → AutoGen
+    → NOT AutoGen (archived, no longer maintained since 2026-10-16). Build the conversation loop on a
+      maintained runtime from §2.2 (a LangGraph loop, or OpenAI Agents SDK handoffs) and own persistence.
 
 Want the thinnest orchestration primitive, low lock-in, hug the model API, add your own state?
     → OpenAI Agents SDK  (agents + handoffs + guardrails)
@@ -145,3 +146,35 @@ Cross-cutting rules:
 ```
 
 > **Boundary reminders.** This section selects a *runtime*; it does not restate the pattern taxonomy (see `ai-ml-patterns.md`) and it does not cover the *wire protocol* by which heterogeneous agents talk across a boundary — for agent-to-agent / A2A protocol design, MCP tool-calling, and interop, defer to `a2a-architecture.md` and `mcp-architecture.md`. Pick the pattern (ai-ml-patterns) → pick the framework (here) → design cross-agent protocol (a2a-architecture) → design memory (§1 here).
+
+---
+
+## 3. Run Limits, Built-In Checks and Oversight (2026-12 Delta, as of 2026-12-22)
+
+**Sources consulted**: cycle 2026-12 evidence openai-agents-python v1.0.0-alpha.6, 2026-12-09; microsoft/agent-framework Python 1.29.0 of 2026-12-18 and 1.25.0 of 2026-11-07; microsoft/autogen, archived 2026-11-20; LangGraph 1.3.x, 2026-12-08 to 2026-12-16; OpenAI API changelog and docs, Agents API public beta; Microsoft Copilot Studio, November 2026, preview; google/adk-python releases 2.15.0 and 2.16.0; OpenAI, human oversight of AI research, 2026-12-18; Microsoft Research and co-authors, CHI 2027; arXiv survey of 90 studies on agent logs, 2026-10-23; Deloitte, State of AI in the Enterprise, 2026-10-29; FinOps Foundation, FinOps for AI overview; Claude Platform release notes, 2026-11-23 and 2026-12-21.
+**Source licence**: per each source's own terms as the cycle source registry records them; short quotes only. Framework repositories as in the block at the top of this pack.
+**Our determination**: describes-public-method
+**V2V refinements**: framework releases and research findings turned into three runtime rules a design review can check, plus dated framework and model facts.
+
+### 3.1 Set your own cap on calls — the framework default may be gone
+
+- The OpenAI Agents SDK 1.0 pre-release (v1.0.0-alpha.6) removed the default limit on model calls per run (`max_turns=None`): a tool or handoff loop keeps running and adding cost unless `max_turns` is passed. Microsoft Agent Framework (Python 1.29.0) adds token, cost and time budgets on `AgentLoopMiddleware`, with signals to direct and stop a run.
+- **Rule:** every agent loop sets a call cap and a run budget in its own configuration, whatever the framework default is today; the loop limit is the `max_iterations` of the Agent Loop Template in `ai-ml-patterns.md`, and the run-level budget is rule 2 of `llm-production-engineering.md`. A design review asks "what stops this run?" and expects a configured limit, not a framework default.
+- Report AI cost per successful outcome of the use case, not per token, and as a range (FinOps Foundation). In Deloitte's survey, 71% track total AI inference and API spend but only 44% track per-unit cost (survey figures).
+
+### 3.2 Build the check — "a person reviews it" is not a control by itself
+
+- On the decisions its researchers rated most important, OpenAI found they picked what their coding agent actually did about half the time (51 percent, against 33 percent by chance) (the company's study of its own staff). Microsoft Research and co-authors found that the failures people rate as more severe are also the ones they report as harder to notice. A survey of 90 studies warns that detailed agent logs are not by themselves evidence of what an agent did.
+- The platforms now build the check in: the OpenAI Agents API (public beta) lets a session carry an outcome with criteria that a separate evaluator checks, with a bounded number of revisions; Copilot Studio (preview) defines success criteria for inline agents and tracks pass rates; Google ADK 2.16.0 adds an experimental plugin that checks responses against session- and turn-scoped facts.
+- **Rule:** for each agent output that matters, the design names its check — an evaluator with written criteria, a trace someone can query, or a required review point with a question the reviewer must answer — and says what happens when the check fails. "A human looks at it" without one of these is a gap in the design.
+
+### 3.3 Set oversight by what the agent may do
+
+- Deloitte recommends matching governance to the autonomy each AI system is actually given: set approval, monitoring, escalation and accountability by what it can recommend, execute or decide. In its survey, 40% let AI execute decisions or actions without human approval at least to a moderate degree, and for 23% accountability for a negative outcome is unclear (survey figures).
+- **Rule:** the design records each agent's level — recommends, acts with approval, acts alone, decides — and the level sets the controls: from "acts with approval" upward, approval gates that carry the question the approver must answer (section 3.2) and a named accountable human; per-tool permission policies where the platform has them (`mcp-governance.md` §5.8). Raising an agent's level is a design change, not a configuration change.
+
+### 3.4 Framework and model facts (as of 2026-12-22)
+
+- AutoGen's repository was archived (read-only) on 2026-11-20 and points new users to Microsoft Agent Framework; §2.2's "not for new builds" stands. Microsoft Agent Framework Python 1.25.0 and later need Python 3.11 or later.
+- LangGraph 1.3.x needs Python 3.11 or later, deprecates v3 event streaming (1.3.3) and `step_timeout` on `invoke()`/`stream()` (1.3.4), and adds transcript storage to the checkpoint saver interface (`TranscriptChannel`, checkpoint 4.4.0). The transcript channel bears on §1.2 persistence.
+- A model upgrade is a breaking change. With Claude Opus 5.6 and Sonnet 5.6 (2026-12-21), code written for 5.5 can break where it edits the system prompt, tools or earlier messages; thinking summaries now arrive after reasoning ends; and a new stop reason, `schema_enforcement_failed`, applies to structured outputs and strict tool calls. Pin the model id and re-run evals before switching. Claude Opus 4.5 retires on the Claude API on 2027-01-22.

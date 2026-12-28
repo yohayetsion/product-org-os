@@ -57,6 +57,10 @@ Detects:
     - Grammar-valid [Context Injected] IDs no real context store resolves
       (warn CONTEXT_INJECTED_ID_UNRESOLVED, carrying the resolution method;
       requires --context-dir <path>; read-only against the stores)
+    - No '- Local packs' line in [Pre-Execution Loads] while the workspace has a
+      local packs registry (warn LOCAL_PACKS_LINE_ABSENT; requires
+      --workspace-root <path>; silent when <path>/pbaw-local/local-packs.md does
+      not exist; local-knowledge-packs.md)
 """
 
 from __future__ import annotations
@@ -163,6 +167,7 @@ class BlockReport:
     # read as a pass. See AMBIENT_STAMP_RE above.
     ambient_stamp: str | None = None
     ambient_stamp_ok: bool | None = None
+    local_packs_absent: bool = False  # LOCAL_PACKS_LINE_ABSENT raised (S3)
 
     @property
     def ok(self) -> bool:
@@ -180,6 +185,27 @@ ROI_NON_APPLICABLE_TOKENS = ("non-deliverable", "not applicable", "n/a")
 # reads the filesystem). Set via --check-files + --workspace-root.
 CHECK_FILES = False
 WORKSPACE_ROOT = None
+
+# Local packs line. OPT-IN through the same
+# --workspace-root: when <root>/pbaw-local/local-packs.md exists (the registry;
+# an empty file or one with no rows still is one: the rule's off switch is a
+# rename, and the orchestrator then writes 'Local packs: checked, 0 apply'),
+# every new-format block must carry a '- Local packs' line in [Pre-Execution
+# Loads]. A warn, never an error. No root or no file: silent. (QA X2, 24 Dec.)
+LOCAL_PACKS_LINE_RE = re.compile(r"^\s*[-*]\s*\**\s*Local packs\b", re.IGNORECASE)
+_LOCAL_PACKS_TABLE = None  # path of the table when it exists; read once
+
+
+def _local_packs_table():
+    """Path of the workspace's local packs table, or '' when there is none."""
+    global _LOCAL_PACKS_TABLE
+    if _LOCAL_PACKS_TABLE is None:
+        _LOCAL_PACKS_TABLE = ""
+        if WORKSPACE_ROOT:
+            f = Path(WORKSPACE_ROOT) / "pbaw-local" / "local-packs.md"
+            if f.is_file():
+                _LOCAL_PACKS_TABLE = str(f)
+    return _LOCAL_PACKS_TABLE
 
 # ---------------------------------------------------------------------------
 # [Context Injected] context-store ID resolution (O5 — DR-2026-178).
@@ -628,6 +654,19 @@ def validate_block(block_text: str, source: str, block_index: int,
     if RULES_DIR:
         _check_ambient_stamp(block_text, report, start_line)
 
+    # --- local packs line (opt-in, --workspace-root) ---
+    if _local_packs_table():
+        loads = _section_body(block_text, "pre-execution loads")
+        if not any(LOCAL_PACKS_LINE_RE.match(ln) for ln in loads.split("\n")):
+            report.local_packs_absent = True
+            report.deviations.append(Deviation(
+                severity="warn", code="LOCAL_PACKS_LINE_ABSENT",
+                detail="[Pre-Execution Loads] has no '- Local packs' line, but this "
+                       f"workspace has a local packs table ({_local_packs_table()}); "
+                       "whether local packs were checked is unknown.",
+                line=start_line,
+            ))
+
     return report
 
 
@@ -776,6 +815,11 @@ def main():
               f"{total-len(reported)} reported none.")
         print("  Recorded only. A match grants nothing — this is a one-sided "
               "alarm, never a pass.\n")
+
+    if _local_packs_table():
+        absent = sum(1 for r in all_reports if r.local_packs_absent)
+        print(f"Local packs line (table: {_local_packs_table()}): "
+              f"{absent}/{total} block(s) without it (warn LOCAL_PACKS_LINE_ABSENT).\n")
 
     if fail_count == 0:
         print("All Audit Blocks pass schema. ✓")
