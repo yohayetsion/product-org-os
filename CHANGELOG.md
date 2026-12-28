@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.0] - 2026-12-28
+
+- Your own knowledge files (local knowledge packs, new): list your own files, such as your brand voice or product facts, in a table at `pbaw-local/local-packs.md`, and the roles you name read them when they run. Each role reports them on their own line. The files stay outside the package, and a local pack never relaxes a rule, a review or a required structure. New rule `rules/local-knowledge-packs.md` and a new checker, `tools/local-packs-check.py`, which checks your table and prints each pack's size. To switch it off, rename the table. Local knowledge packs work in Claude Code; Codex does not read them yet.
+- Cloud runs (new, switched off by default): when you switch them on, `/pbaw` can send a prepared research or analysis job to Anthropic's cloud agents and collect the result later. They need your own Anthropic API key and the `anthropic` Python package, and they cost money on your Anthropic account. Cloud runs send nothing while they are off. A never-cloud list, empty by default, refuses any run whose brief, job name or attached text files contain a word you put on it, as written. It is a word match only: it does not catch the same thing said another way, or words inside PDF, Word or other non-text files. New rule `rules/cloud-runs.md`, new tool `tools/cloud/pbaw_cloud.py`, and one new step in the `/pbaw` workflow that checks whether cloud runs are on.
+- How to switch each one on: `README.md`, "Optional features".
+- Package: 26 rules (was 24) and 9 tools (was 7), as measured in `COMPONENT-MANIFEST.md`. `NOTICE` section 4 now names the two optional parts that can send data.
+
 ## [6.3.0] - 2026-12-28
 
 - Independent judgment in every agent brief: the agent gives its own pick first and says where it disagrees with you.

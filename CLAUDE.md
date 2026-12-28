@@ -1,6 +1,6 @@
 # Operating Product Org OS
 
-This repository is Product Org OS 6.3.0: a public product organization for coding agents. It includes 11 product roles, their methods and controls, the knowledge packs they load, operating rules, and four governed workflows; the measured contents are in `COMPONENT-MANIFEST.md`.
+This repository is Product Org OS 6.4.0: a public product organization for coding agents. It includes 11 product roles, their methods and controls, the knowledge packs they load, operating rules, and four governed workflows; the measured contents are in `COMPONENT-MANIFEST.md`.
 
 Product Org OS is the open-source edition of the licensed ProductBeacon AI Agentic Workforce. It includes the PBAW harness and product team. Here, PBAW means the process for selecting a Product Org OS role, loading its instructions, knowledge, and relevant context, running the task, and reporting the evidence. Explain the method in ordinary language before using the acronym with a first-time user.
 
@@ -92,5 +92,6 @@ Before handing work back, include:
 
 - This public package contains Product Org OS. It does not contain ProductBeacon's private specialist teams or customer material.
 - Treat legal, security, privacy, employment, finance, and other regulated subjects as drafting or triage when qualified review is required.
+- Cloud runs are off by default. Only the user switches them on: never write their key, read it back, or set `"enabled": true` in `pbaw-local/cloud-runs.json` for them.
 - Search local context before consequential work, but treat records as evidence that may need reconciliation with newer sources.
 - Before completion, run the relevant verification and report observed evidence, changed files, and unresolved owner decisions.

@@ -17,7 +17,7 @@ This is a self-declaration for the product named here. The Standard&#39;s Stewar
 </details>
 <p><a href="https://decisionprovenancestandard.org/">Decision Provenance Standard</a></p>
 
-Version 6.3.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, the official Product Org OS logo, and the installation and release documents at the repository root.
+Version 6.4.0 is measured in `COMPONENT-MANIFEST.md`, which is generated from the runtime manifest. The package includes the product roles, their methods and controls, the knowledge packs they load, four operating workflows, the governing rules and companions, the installer and its engine, two optional features that stay off until you switch them on (local knowledge packs and cloud runs), the official Product Org OS logo, and the installation and release documents at the repository root.
 
 ## What it gives you
 
@@ -66,7 +66,7 @@ product-org-os/
 ├── harness/                         # The four operating workflows: plan, pbaw, audit, context-harvest
 ├── knowledge/                       # Knowledge packs the roles load
 ├── rules/                           # Governing rules, with their companions in rules/reference/
-└── tools/                           # The installer engine, hooks, and the context-id allocator
+└── tools/                           # The installer engine, hooks, the context-id allocator, the local-packs checker, and the cloud-runs tool
 ```
 
 The repository copy stays the installer's source: re-run `install.py` from it to upgrade. During product work, roles, knowledge packs, and governing instructions are resolved from the project's `.pbaw/` tree, never from the repository.
@@ -103,6 +103,35 @@ Small tasks do not require a large process. Planning and audit depth scale with 
 | `/context-harvest` | Saves durable decisions, assumptions, learnings, feedback, and document references after the work is complete |
 
 Start with the outcome you need. You do not need to know which role or workflow should handle it; the coding agent should route the request for you.
+
+## Optional features (off until you switch them on)
+
+Two features are installed but do nothing until you turn them on. When both are off, `/pbaw` runs exactly as described above.
+
+### Local knowledge packs
+
+Give chosen roles your own knowledge files, such as your brand voice, product facts or supplier facts. The files stay in your project, outside the package.
+
+- List them in a table at `pbaw-local/local-packs.md`, one row per file: `file | brand | for agents or teams | load | reason`. The rule `.claude/rules/local-knowledge-packs.md` explains each column.
+- Check the table with `python .pbaw/tools/local-packs-check.py`. It only reads, and it prints each pack's size.
+- Each role that reads a local pack reports it on its own line. A local pack is reference knowledge: it never relaxes a rule, a review or a required structure, and it is not for legal, HR, compliance or privacy roles.
+- To switch it off, rename `local-packs.md`.
+- Local knowledge packs work in Claude Code; Codex does not read them yet.
+
+### Cloud runs
+
+`/pbaw` can send a prepared research or analysis job to Anthropic's cloud agents (Managed Agents) and collect the result later. The rule is `.claude/rules/cloud-runs.md`; the tool is `.pbaw/tools/cloud/pbaw_cloud.py`.
+
+- Off by default. A new install has no settings file, and cloud runs send nothing while they are off. Your coding agent still sends what it reads to its own model provider, as it always does.
+- You need your own Anthropic API key and the `anthropic` Python package (`pip install anthropic`). Cloud runs cost money on your Anthropic account.
+- To switch them on, from the project folder:
+  1. Run `python .pbaw/tools/cloud/pbaw_cloud.py setup`. It writes `pbaw-local/cloud-runs.json` with cloud runs off and prints what leaves your computer when they are on. Read that text.
+  2. Put your API key, on one line, in `pbaw-local/anthropic-cloud.key`. Put any words, names, folder names and role names that must never leave your computer in `never_cloud`, which is empty by default.
+  3. Set `"enabled": true` in `pbaw-local/cloud-runs.json`, then run `setup` again.
+- To switch them off, set `"enabled": false` or delete `pbaw-local/cloud-runs.json`.
+- The never-cloud list is a word match only. It refuses a run when one of your words appears, as written, in the brief, the job name or an attached text file. It does not catch the same thing said another way, or words inside PDF, Word or other non-text files.
+- Briefs often carry other people's personal data: names, email addresses, quotes in feedback records, client and prospect notes. A cloud run passes it to Anthropic to process for you. Before you switch cloud runs on, check that your Anthropic account's terms cover this (a data-processing agreement, and where the data is processed), that your own privacy notices allow it, and, if the data belongs to your clients, that your contracts with them allow it. Otherwise keep it out of cloud briefs and put those names on `never_cloud`.
+- Keep `pbaw-local/` out of version control: it holds your key.
 
 ## What's included
 
@@ -206,7 +235,7 @@ disagreements and give me one synthesis organized around the decision I need to 
 - The public landing page and release page build on the proven version 5 visual and information architecture while using current, verified content.
 - Private specialist teams, customer material, and private memory remain outside the public package.
 
-See [What's new in Product Org OS 6](./whats-new-v6.html) for the full release story and [CHANGELOG.md](./CHANGELOG.md) for patch-level details.
+See [What's new in Product Org OS 6.4.0](https://yohayetsion.github.io/product-org-os/whats-new-v6.4.0.html) for the full release story and [CHANGELOG.md](./CHANGELOG.md) for patch-level details.
 
 ## Supported use
 
@@ -225,7 +254,7 @@ This repository contains the public product organization. It does not include Pr
 - [Install and onboard](./INSTALL-AND-ONBOARD.md): the complete setup path for a coding agent
 - [Agent guide](./agent-guide.md): how the system fits together and how to operate it
 - [Component manifest](./COMPONENT-MANIFEST.md): measured package contents
-- [What's new in version 6](./whats-new-v6.html): the release story
+- [What's new in version 6.4.0](https://yohayetsion.github.io/product-org-os/whats-new-v6.4.0.html): the release story
 - [Changelog](./CHANGELOG.md): release history
 
 ## License

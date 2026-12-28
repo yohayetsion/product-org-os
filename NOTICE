@@ -120,12 +120,19 @@ every jurisdiction-specific statement as a hypothesis to verify locally.
 
 4. WHAT IS NOT IN THIS REPOSITORY
 ---------------------------------
-No customer data, no telemetry, no analytics, and no network calls to the
-author. The agents run locally in your own environment against your own model
+No customer data, no analytics, and no network calls to the author. The
+telemetry hook writes its run records only into your own context/ folder and
+sends them nowhere. The agents run in your own environment against your own
+model provider, and what they read, your context memory included, goes to that
 provider.
 
-The context memory the agents use is created on your machine at install time
-and never leaves it. No part of this repository transmits anything anywhere.
+The context memory is created on your machine at install time. Two optional
+parts of this repository can send data, and both do nothing until you set
+them up: cloud runs (rules/cloud-runs.md) send a prepared brief, which can
+include your context records, to Anthropic's cloud agents under your own
+account; the presentation builder sends a Telegram notification only if you
+add your own bot settings. Nothing else in this repository transmits
+anything.
 
 
 5. COMPONENT INVENTORY

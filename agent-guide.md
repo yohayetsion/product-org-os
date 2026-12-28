@@ -103,6 +103,8 @@ Use the Product Manager role to review this requirements document. Do not edit i
 
 The coding agent runs that through `/pbaw`. Specialist selection happens inside `/pbaw`. The user does not need to supply any syntax.
 
+Two optional steps run inside `/pbaw` only when the user has switched them on. With local knowledge packs (`.claude/rules/local-knowledge-packs.md`), the run lists the user's matching files for the role and reports a `Local packs` line. Local knowledge packs work in Claude Code; Codex does not read them yet. With cloud runs (`.claude/rules/cloud-runs.md`, off by default), a prepared research or analysis job may go to Anthropic's cloud agents, and the run says so in one line before it sends. When neither is on, `/pbaw` runs as above.
+
 ### 3. Check a plan or result with `/audit`
 
 Audit has two modes:
@@ -164,7 +166,7 @@ Read the selected skill's `SKILL.md` completely before following it. If the envi
 
 ## Knowledge packs
 
-Version 6.3.0 ships the Product Org OS knowledge packs listed in `COMPONENT-MANIFEST.md`. They cover the core methodology and the specialist subjects named by public product roles, including:
+Version 6.4.0 ships the Product Org OS knowledge packs listed in `COMPONENT-MANIFEST.md`. They cover the core methodology and the specialist subjects named by public product roles, including:
 
 - prioritization, discovery, metrics, pricing, and stakeholder management;
 - user and market research;
@@ -227,6 +229,7 @@ A governed specialist run should open with a short audit block or equivalent rep
 - the knowledge packs loaded;
 - the context injected;
 - the task-specific skills used;
+- the local knowledge packs read, when the user has a local packs table;
 - any fallback or missing file;
 - the output files produced.
 
@@ -560,6 +563,9 @@ The measured inventory of product roles, operating workflows, product methods, a
 | `knowledge/` | Core method knowledge; installed under `.pbaw/knowledge/` |
 | `.claude/rules/agent-spawn-protocol.md` | Binding steps for a governed role invocation |
 | `.claude/rules/delegate-first.md` | Current routing guidance |
+| `.claude/rules/local-knowledge-packs.md` | Optional: the user's own knowledge files for chosen roles |
+| `.claude/rules/cloud-runs.md` | Optional, off by default: when `/pbaw` may send a prepared job to Anthropic's cloud agents |
+| `pbaw-local/` | The user's own settings for the two optional features; never shipped, and left unchanged by the installer |
 | `harness/pbaw/spawn-template.md` | Prompt payload used for a governed specialist run |
 | `context/` | User-owned local memory created at installation |
 | `COMPONENT-MANIFEST.md` | Measured release contents |
